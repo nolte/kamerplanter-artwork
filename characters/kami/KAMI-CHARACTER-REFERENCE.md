@@ -1,6 +1,6 @@
 # Kami — Verbindliche Charakter-Referenz fuer Bildgenerierung
 
-> **Version:** 1.2
+> **Version:** 1.3
 > **Erstellt:** 2026-03-09
 > **Zweck:** Einheitliche Kami-Darstellung ueber ALLE generierten Grafiken hinweg. Dieses Dokument ist die primaere Referenz fuer den Gemini-Graphic-Prompt-Generator-Agent und MUSS bei JEDER Bildgenerierung vollstaendig beruecksichtigt werden.
 > **Quellen:** Design Guide (style/design-guide.md), feature-kami-kernfunktionen.md, timeline-kami-phasen.md, ha-integration-icon-kami.md, banner-kami-hauptapplikation.md, illustration-kami-tankmanagement.md, illustration-kami-tank-fuellstaende.md
@@ -629,8 +629,16 @@ Groessenstufen 64px (kein Mund, keine Arme) und 32px (keine Gesichtszuege, keine
      Fokussiert → `ref-pose-bow`, Happy → `ref-pose-rest`). Der Prompt beschreibt die Arme
      **nicht**, sondern verlangt nur, sie aus der Referenz zu uebernehmen. So kopiert
      `flux-2-klein-4b` Stil und Anzahl der Arme, statt eigene hinzuzumalen (beschreibt der Prompt
-     zusaetzlich eine Armhaltung, entstehen 3–4 Arme). Requisiten liegen „in Kami's hand“.
+     zusaetzlich eine Armhaltung, entstehen 3–4 Arme).
      Die armlosen Groessenstufen 64/32px erhalten `ref-base-armless`.
+  4a. **Usecases mit gehaltenen Requisiten** (Giessen, Umtopfen, Mischen, Diagnose, Labor,
+     Ernte, Sommer): Sobald KAMI etwas greifen soll, malt FLUX Finger, einen dritten Arm oder
+     ein schwebendes Requisit. Diese Motive entstehen daher in zwei Stufen: Der Job
+     `ref-usecase-<x>-armless` erzeugt KAMI **ohne Arme** mit Ausstattung und dem Requisit
+     frei neben dem Topf (nur `.render/kami/`, kein Master). Der Job `ref-usecase-<x>`
+     zeichnet dann per `compose:` mit `reach` die Arme so, dass die Kugelhand am naechsten
+     Rand des Requisits liegt. Requisiten werden so vorgegeben, dass ihr Griff zum Topf zeigt;
+     Kittel werden durch Schuerzen ersetzt (Aermel erzeugen Menschenarme).
   5. Fehlt ein Referenzbild noch, meldet `render.py generate` den Job als `WAIT`.
 - Der Anatomie-Anker (`defaults.anatomy_anchor`) verlangt Arme; Jobs ohne Arme setzen
   `anatomy_anchor: false` und nennen die Gesicht-auf-dem-Topf-Regel im eigenen Prompt.
@@ -646,3 +654,4 @@ Groessenstufen 64px (kein Mund, keine Arme) und 32px (keine Gesichtszuege, keine
 | 1.0 | 2026-03-09 | Initiale Version. Konsolidierung aus Design Guide, allen bestehenden Prompt-Dokumenten. 13 Emotionen definiert, SVG-Optimierungsregeln, Prompt-Template. |
 | 1.1 | 2026-12-06 | §11 Referenzbild-Set: allgemeine Darstellung (Turnaround, Aktionsposen, Emotionsblatt, Groessenstufen) und Detailanzeige (Usecase-Ausstattung) inkl. Ausstattungsregeln und Referenz-Kette. |
 | 1.2 | 2026-12-07 | §11.3: Emotionen/Usecases nutzen eine gezeichnete Aktionspose (neu: Ruhe-Pose) als Arm-Referenz; Prompts beschreiben keine Arme mehr. |
+| 1.3 | 2026-12-07 | §11.3 Schritt 4a: Usecases mit gehaltenen Requisiten werden armlos generiert, die Arme greifen gezeichnet nach dem Requisit (`reach`). |

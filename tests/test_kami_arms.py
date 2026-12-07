@@ -106,3 +106,45 @@ def test_manifest_rejects_incomplete_compose(tmp_path: Path) -> None:
 
     with pytest.raises(render.RenderError):
         render.load_manifest(manifest)
+
+
+def test_find_pot_ignores_terracotta_coloured_props_beside_the_pot(tmp_path: Path) -> None:
+    base = _armless_pot(tmp_path / "base.png")
+    img = Image.open(base)
+    ImageDraw.Draw(img).ellipse((10, 200, 60, 250), fill=(255, 167, 38))  # orange fruit, left
+
+    assert arms.find_pot(img)[0] >= 116  # left edge is still the pot, not the fruit
+
+
+def test_reach_draws_the_hand_onto_the_prop(tmp_path: Path) -> None:
+    base = _armless_pot(tmp_path / "base.png")
+    img = Image.open(base)
+    ImageDraw.Draw(img).rectangle((320, 180, 360, 260), fill=(79, 195, 247))  # can, right
+    img.save(base)
+    out = tmp_path / "out.png"
+
+    arms.compose(base, {"arms": {"left": [[0.1, -0.1], [0.12, -0.3]], "right": "reach"}}, out)
+
+    result = Image.open(out)
+    assert _arm_pixels(result, (312, 170, 340, 270)) > 0  # ball hand on the prop's near edge
+    assert _arm_pixels(result, (345, 170, 400, 270)) == 0  # arm stops at the prop
+
+
+def test_reach_without_a_prop_fails(tmp_path: Path) -> None:
+    with pytest.raises(arms.ComposeError):
+        arms.compose(_armless_pot(tmp_path / "base.png"),
+                     {"arms": {"left": "reach", "right": "reach"}}, tmp_path / "out.png")
+
+
+def test_reach_finds_a_prop_that_touches_a_leaf(tmp_path: Path) -> None:
+    base = _armless_pot(tmp_path / "base.png")
+    img = Image.open(base)
+    draw = ImageDraw.Draw(img)
+    draw.polygon([(200, 150), (390, 60), (330, 140)], fill=(102, 187, 106))  # leaf reaching right
+    draw.rectangle((320, 120, 360, 260), fill=(158, 158, 158))  # gray prop touching the leaf
+    img.save(base)
+    out = tmp_path / "out.png"
+
+    arms.compose(base, {"arms": {"left": [[0.1, -0.1], [0.12, -0.3]], "right": "reach"}}, out)
+
+    assert _arm_pixels(Image.open(out), (312, 110, 340, 270)) > 0

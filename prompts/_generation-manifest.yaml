@@ -762,38 +762,77 @@ jobs:
     anatomy_anchor: false
     ref_images: [characters/kami/reference/base/ref-base-armless.png]
     out: characters/kami/reference/size/ref-size-32.png
+  - id: ref-usecase-watering-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U1a Usecase Giessen (ohne Arme)"
+    emotion: "Happy (§4.2)"
+    pose: "Graue Gaertnerschuerze; Giesskanne an der Hand, Tropfen aus der Tuelle; OHNE Arme, Requisiten schweben neben dem Topf"
+    size: "Referenz 1024px"
+    model: flux-2-klein-4b
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-watering
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U1 Usecase Giessen"
     emotion: "Happy (§4.2)"
-    pose: "Graue Gaertnerschuerze um den unteren Topf; haelt Giesskanne, drei Wassertropfen; Armhaltung aus Referenz `ref-pose-point`"
+    pose: "Graue Gaertnerschuerze; Giesskanne an der Hand, Tropfen aus der Tuelle; Arme gezeichnet, Haende greifen die Requisiten"
+    size: "Referenz 1024px"
+    compose:
+      base: .render/kami/ref-usecase-watering-armless.png
+      arms:
+        left: [[0.1, -0.12], [0.13, -0.32]]
+        right: reach
+    out: characters/kami/reference/usecase/ref-usecase-watering.png
+  - id: ref-usecase-repotting-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U2a Usecase Umtopfen und Anzucht (ohne Arme)"
+    emotion: "Happy (§4.2)"
+    pose: "Graue Gaertnerschuerze; Handschaufel mit Erde an der Hand; OHNE Arme, Requisiten schweben neben dem Topf"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-point.png]
-    out: characters/kami/reference/usecase/ref-usecase-watering.png
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-repotting
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U2 Usecase Umtopfen und Anzucht"
-    emotion: "Konzentriert/Fokussiert (§4.2)"
-    pose: "Graue Gaertnerschuerze um den unteren Topf; Handschaufel mit etwas Erde; Armhaltung aus Referenz `ref-pose-point`"
+    emotion: "Happy (§4.2)"
+    pose: "Graue Gaertnerschuerze; Handschaufel mit Erde an der Hand; Arme gezeichnet, Haende greifen die Requisiten"
+    size: "Referenz 1024px"
+    compose:
+      base: .render/kami/ref-usecase-repotting-armless.png
+      arms:
+        left: [[0.1, -0.12], [0.13, -0.32]]
+        right: reach
+    out: characters/kami/reference/usecase/ref-usecase-repotting.png
+  - id: ref-usecase-mixing-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U3a Usecase Naehrloesung mischen (ohne Arme)"
+    emotion: "Neugierig/Suchend (§4.2)"
+    pose: "Schutzbrille mit klaren Glaesern; Messbecher mit Naehrloesung an der Hand; OHNE Arme, Requisiten schweben neben dem Topf"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-point.png]
-    out: characters/kami/reference/usecase/ref-usecase-repotting.png
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-mixing
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U3 Usecase Naehrloesung mischen"
-    emotion: "Konzentriert/Fokussiert (§4.2)"
-    pose: "Schutzbrille mit KLAREN Glaesern (Augen sichtbar); Messbecher mit Naehrloesung; Armhaltung aus Referenz `ref-pose-point`"
+    emotion: "Neugierig/Suchend (§4.2)"
+    pose: "Schutzbrille mit klaren Glaesern; Messbecher mit Naehrloesung an der Hand; Arme gezeichnet, Haende greifen die Requisiten"
     size: "Referenz 1024px"
-    model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-point.png]
+    compose:
+      base: .render/kami/ref-usecase-mixing-armless.png
+      arms:
+        left: [[0.1, -0.12], [0.13, -0.32]]
+        right: reach
     out: characters/kami/reference/usecase/ref-usecase-mixing.png
   - id: ref-usecase-measuring
     gap: REF
@@ -806,38 +845,77 @@ jobs:
     model: flux-2-klein-4b
     ref_images: [characters/kami/reference/pose/ref-pose-wave.png]
     out: characters/kami/reference/usecase/ref-usecase-measuring.png
+  - id: ref-usecase-diagnosis-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U5a Usecase KI-Diagnose (ohne Arme)"
+    emotion: "Neugierig/Suchend (§4.2)"
+    pose: "Weisse Laborschuerze; Lupe rechts, loses Blatt mit Fleck links an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf"
+    size: "Referenz 1024px"
+    model: flux-2-klein-4b
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-diagnosis
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U5 Usecase KI-Diagnose"
     emotion: "Neugierig/Suchend (§4.2)"
-    pose: "Indigo-Fliege unter dem Topfrand (Kittel/Schuerze erzeugen Menschenarme bzw. verdecken den Mund); Lupe an der Kugelhand, loses Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`"
+    pose: "Weisse Laborschuerze; Lupe rechts, loses Blatt mit Fleck links an den Haenden; Arme gezeichnet, Haende greifen die Requisiten"
+    size: "Referenz 1024px"
+    compose:
+      base: .render/kami/ref-usecase-diagnosis-armless.png
+      arms:
+        left: reach
+        right: reach
+    out: characters/kami/reference/usecase/ref-usecase-diagnosis.png
+  - id: ref-usecase-lab-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U6a Usecase Labor und Analyse (ohne Arme)"
+    emotion: "Happy (§4.2)"
+    pose: "Weisse Laborschuerze; Reagenzglas links, leeres Klemmbrett rechts an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-point.png]
-    out: characters/kami/reference/usecase/ref-usecase-diagnosis.png
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-lab
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U6 Usecase Labor und Analyse"
-    emotion: "Stolz/Zufrieden (§4.2)"
-    pose: "Weisser Laborkittel mit Indigo-Kragen; Reagenzglas hochgehalten, leeres Klemmbrett; Armhaltung aus Referenz `ref-pose-hop`"
+    emotion: "Happy (§4.2)"
+    pose: "Weisse Laborschuerze; Reagenzglas links, leeres Klemmbrett rechts an den Haenden; Arme gezeichnet, Haende greifen die Requisiten"
+    size: "Referenz 1024px"
+    compose:
+      base: .render/kami/ref-usecase-lab-armless.png
+      arms:
+        left: reach
+        right: reach
+    out: characters/kami/reference/usecase/ref-usecase-lab.png
+  - id: ref-usecase-harvest-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U7a Usecase Ernte (ohne Arme)"
+    emotion: "Triumphierend/Feiernd (§4.2)"
+    pose: "Orangefarbenes Halstuch; Erntekorb links, Gartenschere rechts an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-hop.png]
-    out: characters/kami/reference/usecase/ref-usecase-lab.png
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-harvest
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U7 Usecase Ernte"
     emotion: "Triumphierend/Feiernd (§4.2)"
-    pose: "Orangefarbenes Halstuch unter dem Topfrand; Erntekorb mit Fruechten, Gartenschere; Armhaltung aus Referenz `ref-pose-hop`"
+    pose: "Orangefarbenes Halstuch; Erntekorb links, Gartenschere rechts an den Haenden; Arme gezeichnet, Haende greifen die Requisiten"
     size: "Referenz 1024px"
-    model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-hop.png]
+    compose:
+      base: .render/kami/ref-usecase-harvest-armless.png
+      arms:
+        left: reach
+        right: reach
     out: characters/kami/reference/usecase/ref-usecase-harvest.png
   - id: ref-usecase-winter
     gap: REF
@@ -850,14 +928,27 @@ jobs:
     model: flux-2-klein-4b
     ref_images: [characters/kami/reference/pose/ref-pose-rest.png]
     out: characters/kami/reference/usecase/ref-usecase-winter.png
+  - id: ref-usecase-summer-armless
+    gap: REF
+    doc: prompts/reference-kami-usecases.md
+    variant: light
+    motif_heading: "U9a Usecase Sommer (ohne Arme)"
+    emotion: "Gluecklich/Begeistert (§4.2)"
+    pose: "Sonnenbrille mit klaren Glaesern; Sonnenhut an der Hand, Sonnenakzent; OHNE Arme, Requisiten schweben neben dem Topf"
+    size: "Referenz 1024px"
+    model: flux-2-klein-4b
+    anatomy_anchor: false
+    ref_images: [characters/kami/reference/base/ref-base-armless.png]
   - id: ref-usecase-summer
     gap: REF
     doc: prompts/reference-kami-usecases.md
     variant: light
-    motif_heading: "U9 Usecase Sommer"
     emotion: "Gluecklich/Begeistert (§4.2)"
-    pose: "Sonnenhut in der Hand (wie ein Faecher), Sonnenbrille mit klaren Glaesern; Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`"
+    pose: "Sonnenbrille mit klaren Glaesern; Sonnenhut an der Hand, Sonnenakzent; Arme gezeichnet, Haende greifen die Requisiten"
     size: "Referenz 1024px"
-    model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-point.png]
+    compose:
+      base: .render/kami/ref-usecase-summer-armless.png
+      arms:
+        left: [[0.1, -0.12], [0.13, -0.32]]
+        right: reach
     out: characters/kami/reference/usecase/ref-usecase-summer.png

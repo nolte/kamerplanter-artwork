@@ -85,6 +85,20 @@ FLUX invents a new one per image and duplicates the arms of armed references.
       # rotate: 15                # optional tilt, degrees counter-clockwise
 ```
 
+A side may say `reach` instead of control points: the base image then shows a
+prop floating beside the pot on that side, and the arm is drawn to it so the ball
+hand lands on the prop's edge nearest the pot. KAMI is found as one connected
+figure (pot, outfit, leaves); the prop is the largest separate object on that side,
+or — when it touches a leaf — the largest non-green part of the figure beside the
+pot. Held-prop usecases use this with an armless FLUX job as base:
+
+```yaml
+  - id: ref-usecase-lab
+    compose:
+      base: .render/kami/ref-usecase-lab-armless.png   # FLUX job, no arms
+      arms: {left: reach, right: reach}
+```
+
 Composed images go through the same state machine (`generated` → review →
 `approved`); a missing base image is a `WAIT`.
 
@@ -215,7 +229,7 @@ motif.
   empty-state, loading, celebration, onboarding, dashboard (welcome+empty),
   phase (drying+curing). Logo/app-icons are brand-sourced (see above).
 - **Batch 2 (`doc:`+`motif_heading:` references):** feature illustrations (G-06).
-- **Batch 3 (reference set, 41 `ref-*` jobs):** model sheet (turnaround, action poses,
+- **Batch 3 (reference set, 48 `ref-*` jobs):** model sheet (turnaround, action poses,
   emotion sheet, size levels) and usecase outfits, rendered with `flux-2-klein-4b` +
   `ref_images:`. Action poses are drawn (`compose:`); each emotion/usecase job takes the
   drawn pose closest to its arm gesture as its only reference, and its prompt does not

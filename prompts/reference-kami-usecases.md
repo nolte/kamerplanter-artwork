@@ -41,25 +41,72 @@ REFERENZ-KETTE (§11.3):
 
 ## Pflege
 
-### U1 Usecase Giessen
+### U1a Usecase Giessen (ohne Arme)
 
-> **Job:** `ref-usecase-watering` | **Emotion:** Happy (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-watering.png`
+> **Job:** `ref-usecase-watering-armless` | **Emotion:** Happy (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
 
-**Pose:** Graue Gaertnerschuerze um den unteren Topf; haelt Giesskanne, drei Wassertropfen; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Graue Gaertnerschuerze; Giesskanne an der Hand, Tropfen aus der Tuelle; OHNE Arme, Requisiten schweben neben dem Topf
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase WATERING: Kami waters: a small watering can tilted forward in Kami's hand, three
-water drops falling from the spout. Kami has a Happy expression: leaves pointing straight
+Usecase WATERING: Kami without arms; a small LIGHT-BLUE watering can #4fc3f7 floats beside
+the pot on the viewer's right, with a clear gap to the pot, not touching it, at the height
+of the pot body, its handle facing the pot and its spout pointing away, three water drops
+#4fc3f7 falling from the spout. Kami has a Happy expression: leaves pointing straight
 upward, large round dot eyes with white highlight glints, small curved upward smile.
 
-Outfit: a simple gray gardening apron #bdbdbd tied around the lower half of the pot, below
-the face. Watering can #4fc3f7, water drops #4fc3f7.
+Outfit: a short gray gardening apron #bdbdbd covering only the bottom third of the pot; the
+eyes and the smile stay fully visible above it.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
+
+Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
+(stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
+mouth #1b5e20.
+
+Outlines: dark green #1b5e20, 2.5px outer, 1.5px inner, rounded line caps.
+Character only, centered on a plain flat white background, square 1:1, padding 12%.
+
+Style: flat vector character model sheet, solid colors, soft inner shading, clean shapes,
+every element at least 3px. Same design and proportions as the reference image.
+
+Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
+hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```
+
+### U1 Usecase Giessen
+
+> **Job:** `ref-usecase-watering` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-watering.png`
+
+**Pose:** Graue Gaertnerschuerze; Giesskanne an der Hand, Tropfen aus der Tuelle; Arme gezeichnet, Haende greifen die Requisiten
+
+```yaml
+left:  [[0.1, -0.12], [0.13, -0.32]]
+right: reach
+```
+
+### U2a Usecase Umtopfen und Anzucht (ohne Arme)
+
+> **Job:** `ref-usecase-repotting-armless` | **Emotion:** Happy (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
+
+**Pose:** Graue Gaertnerschuerze; Handschaufel mit Erde an der Hand; OHNE Arme, Requisiten schweben neben dem Topf
+
+```
+A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
+
+Usecase REPOTTING: Kami without arms; a small hand trowel floats beside the pot on the
+viewer's right, with a clear gap to the pot, not touching it, at the height of the pot body,
+lying horizontally: its wooden handle points toward the pot, its blade points away with a
+little scoop of soil on it. Kami has a Happy expression: leaves pointing straight upward,
+large round dot eyes with white highlight glints, small curved upward smile.
+
+Outfit: a simple gray gardening apron #bdbdbd around the lower pot, below the face. Trowel
+blade #9e9e9e, handle #795548, soil #795548.
+
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -77,63 +124,40 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 ### U2 Usecase Umtopfen und Anzucht
 
-> **Job:** `ref-usecase-repotting` | **Emotion:** Konzentriert/Fokussiert (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-repotting.png`
+> **Job:** `ref-usecase-repotting` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-repotting.png`
 
-**Pose:** Graue Gaertnerschuerze um den unteren Topf; Handschaufel mit etwas Erde; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Graue Gaertnerschuerze; Handschaufel mit Erde an der Hand; Arme gezeichnet, Haende greifen die Requisiten
 
-```
-A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
-
-Usecase REPOTTING: a small hand trowel with a little scoop of soil in Kami's hand, ready to
-plant. Kami has a Focused determined expression: leaves upright and slightly tilted forward,
-eyes narrowed with concentration, mouth as a tight determined line or with tiny tongue tip
-showing.
-
-Outfit: a simple gray gardening apron #bdbdbd around the lower pot, below the face. Trowel
-blade #9e9e9e, handle #795548, soil #795548.
-
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
-
-Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
-(stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
-mouth #1b5e20.
-
-Outlines: dark green #1b5e20, 2.5px outer, 1.5px inner, rounded line caps.
-Character only, centered on a plain flat white background, square 1:1, padding 12%.
-
-Style: flat vector character model sheet, solid colors, soft inner shading, clean shapes,
-every element at least 3px. Same design and proportions as the reference image.
-
-Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
-hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```yaml
+left:  [[0.1, -0.12], [0.13, -0.32]]
+right: reach
 ```
 
 ---
 
 ## Technik
 
-### U3 Usecase Naehrloesung mischen
+### U3a Usecase Naehrloesung mischen (ohne Arme)
 
-> **Job:** `ref-usecase-mixing` | **Emotion:** Konzentriert/Fokussiert (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-mixing.png`
+> **Job:** `ref-usecase-mixing-armless` | **Emotion:** Neugierig/Suchend (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
 
-**Pose:** Schutzbrille mit KLAREN Glaesern (Augen sichtbar); Messbecher mit Naehrloesung; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Schutzbrille mit klaren Glaesern; Messbecher mit Naehrloesung an der Hand; OHNE Arme, Requisiten schweben neben dem Topf
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase MIXING NUTRIENT SOLUTION: a measuring beaker filled with nutrient solution in Kami's
-hand, beside the pot. Kami has a Focused determined expression: leaves upright and slightly
-tilted forward, eyes narrowed with concentration, mouth as a tight determined line or with
-tiny tongue tip showing.
+Usecase MIXING NUTRIENT SOLUTION: Kami without arms; a plain glass beaker with nutrient
+solution #4dd0e1 floats beside the pot on the viewer's right, with a clear gap to the pot,
+not touching it, at the height of the pot body. The beaker is blank: no text, no labels, no
+numbers. Kami has a Curious searching expression: leaves tilted slightly forward and
+sideways, one eye slightly larger than the other with curiosity, small "oh" mouth or gentle
+smile.
 
-Outfit: safety goggles, indigo #5c6bc0 frame, clear lenses, eyes visible through them. Plain
-beaker #bdbdbd with nutrient solution #4dd0e1.
+Outfit: Kami WEARS safety goggles on its face, indigo #5c6bc0 frame, clear lenses over the
+eyes, eyes visible through them; the beaker has nothing on it.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -147,6 +171,17 @@ every element at least 3px. Same design and proportions as the reference image.
 
 Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
 hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```
+
+### U3 Usecase Naehrloesung mischen
+
+> **Job:** `ref-usecase-mixing` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-mixing.png`
+
+**Pose:** Schutzbrille mit klaren Glaesern; Messbecher mit Naehrloesung an der Hand; Arme gezeichnet, Haende greifen die Requisiten
+
+```yaml
+left:  [[0.1, -0.12], [0.13, -0.32]]
+right: reach
 ```
 
 ### U4 Usecase Messen pH EC
@@ -188,27 +223,73 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 ## Wissenschaft
 
-### U5 Usecase KI-Diagnose
+### U5a Usecase KI-Diagnose (ohne Arme)
 
-> **Job:** `ref-usecase-diagnosis` | **Emotion:** Neugierig/Suchend (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-diagnosis.png`
+> **Job:** `ref-usecase-diagnosis-armless` | **Emotion:** Neugierig/Suchend (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
 
-**Pose:** Indigo-Fliege unter dem Topfrand (Kittel/Schuerze erzeugen Menschenarme bzw. verdecken den Mund); Lupe an der Kugelhand, loses Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Weisse Laborschuerze; Lupe rechts, loses Blatt mit Fleck links an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase DIAGNOSIS: the handle of a magnifying glass sits exactly on the round ball hand at
-the end of Kami's outstretched arm, beside the pot at eye level; behind the glass floats a
-separate small loose leaf #66bb6a with one orange spot #ed6c02. Kami has a Curious searching
-expression: leaves tilted slightly forward and sideways, one eye slightly larger than the
-other with curiosity, small "oh" mouth or gentle smile.
+Usecase DIAGNOSIS: Kami without arms; a magnifying glass floats beside the pot on the
+viewer's right, with a clear gap to the pot, not touching it, at the height of the pot body,
+its handle facing the pot; a small loose leaf #66bb6a with one orange spot #ed6c02 floats on
+the viewer's left, with a clear gap to the pot, not touching it, at the height of the pot
+body. Kami has a Curious searching expression: leaves tilted slightly forward and sideways,
+one eye slightly larger than the other with curiosity, small "oh" mouth or gentle smile.
 
-Outfit: a small indigo bow tie #5c6bc0 on the pot just below the rim, above the eyes.
-Magnifying glass handle #9e9e9e, clear glass.
+Outfit: a white lab apron #fafafa with indigo trim #5c6bc0 around the lower pot, below the
+face. Magnifying glass handle #9e9e9e, clear glass.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
+
+Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
+(stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
+mouth #1b5e20.
+
+Outlines: dark green #1b5e20, 2.5px outer, 1.5px inner, rounded line caps.
+Character only, centered on a plain flat white background, square 1:1, padding 12%.
+
+Style: flat vector character model sheet, solid colors, soft inner shading, clean shapes,
+every element at least 3px. Same design and proportions as the reference image.
+
+Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
+hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```
+
+### U5 Usecase KI-Diagnose
+
+> **Job:** `ref-usecase-diagnosis` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-diagnosis.png`
+
+**Pose:** Weisse Laborschuerze; Lupe rechts, loses Blatt mit Fleck links an den Haenden; Arme gezeichnet, Haende greifen die Requisiten
+
+```yaml
+left:  reach
+right: reach
+```
+
+### U6a Usecase Labor und Analyse (ohne Arme)
+
+> **Job:** `ref-usecase-lab-armless` | **Emotion:** Happy (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
+
+**Pose:** Weisse Laborschuerze; Reagenzglas links, leeres Klemmbrett rechts an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf
+
+```
+A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
+
+Usecase LAB ANALYSIS: Kami without arms; a test tube with liquid #4dd0e1 floats upright
+beside the pot on the viewer's left and a small clipboard #bdbdbd with a blank page floats
+on the viewer's right, both with a clear gap to the pot, not touching it, at the height of
+the pot body. Kami has a Happy expression: leaves pointing straight upward, large round dot
+eyes with white highlight glints, small curved upward smile.
+
+Outfit: a white lab apron #fafafa with indigo trim #5c6bc0 around the lower pot, below the
+face.
+
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -226,61 +307,39 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 ### U6 Usecase Labor und Analyse
 
-> **Job:** `ref-usecase-lab` | **Emotion:** Stolz/Zufrieden (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-lab.png`
+> **Job:** `ref-usecase-lab` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-lab.png`
 
-**Pose:** Weisser Laborkittel mit Indigo-Kragen; Reagenzglas hochgehalten, leeres Klemmbrett; Armhaltung aus Referenz `ref-pose-hop`
+**Pose:** Weisse Laborschuerze; Reagenzglas links, leeres Klemmbrett rechts an den Haenden; Arme gezeichnet, Haende greifen die Requisiten
 
-```
-A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
-
-Usecase LAB ANALYSIS: a test tube in one of Kami's hands and a small clipboard in the other.
-Kami has a Proud content expression: leaves perked upward, eyes slightly narrowed with
-confidence, broad satisfied smile.
-
-Outfit: a white lab coat #fafafa wrapped around the pot below the face, indigo collar
-#5c6bc0 at the pot rim. Test tube with liquid #4dd0e1, clipboard #bdbdbd with a blank page.
-
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
-
-Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
-(stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
-mouth #1b5e20.
-
-Outlines: dark green #1b5e20, 2.5px outer, 1.5px inner, rounded line caps.
-Character only, centered on a plain flat white background, square 1:1, padding 12%.
-
-Style: flat vector character model sheet, solid colors, soft inner shading, clean shapes,
-every element at least 3px. Same design and proportions as the reference image.
-
-Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
-hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```yaml
+left:  reach
+right: reach
 ```
 
 ---
 
 ## Ernte & Saison
 
-### U7 Usecase Ernte
+### U7a Usecase Ernte (ohne Arme)
 
-> **Job:** `ref-usecase-harvest` | **Emotion:** Triumphierend/Feiernd (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-harvest.png`
+> **Job:** `ref-usecase-harvest-armless` | **Emotion:** Triumphierend/Feiernd (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
 
-**Pose:** Orangefarbenes Halstuch unter dem Topfrand; Erntekorb mit Fruechten, Gartenschere; Armhaltung aus Referenz `ref-pose-hop`
+**Pose:** Orangefarbenes Halstuch; Erntekorb links, Gartenschere rechts an den Haenden; OHNE Arme, Requisiten schweben neben dem Topf
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase HARVEST: a small basket full of round fruits in one of Kami's hands and garden
-shears in the other. Kami has a Triumphant celebrating expression: leaves standing straight
-and tall, eyes sparkling with star-shaped white highlights, big confident victory grin.
+Usecase HARVEST: Kami without arms; the pot is terracotta #8d6e63 as always and holds only
+soil and the stem. A separate small basket #795548 full of round orange fruits #ffa726
+floats beside the pot on the viewer's left and garden shears #9e9e9e float on the viewer's
+right, both with a clear gap to the pot, not touching it, at the height of the pot body.
+Kami has a Triumphant celebrating expression: leaves standing straight and tall, eyes
+sparkling with star-shaped white highlights, big confident victory grin.
 
-Outfit: an orange bandana #ffa726 tied just below the pot rim, above the eyes. Basket
-#795548, fruits #ffa726, shears #9e9e9e. Two small sparkle stars #fff9c4.
+Outfit: an orange bandana #ffa726 tied just below the pot rim, above the eyes.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -294,6 +353,17 @@ every element at least 3px. Same design and proportions as the reference image.
 
 Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
 hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```
+
+### U7 Usecase Ernte
+
+> **Job:** `ref-usecase-harvest` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-harvest.png`
+
+**Pose:** Orangefarbenes Halstuch; Erntekorb links, Gartenschere rechts an den Haenden; Arme gezeichnet, Haende greifen die Requisiten
+
+```yaml
+left:  reach
+right: reach
 ```
 
 ### U8 Usecase Ueberwinterung
@@ -331,26 +401,25 @@ Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outl
 hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
 ```
 
-### U9 Usecase Sommer
+### U9a Usecase Sommer (ohne Arme)
 
-> **Job:** `ref-usecase-summer` | **Emotion:** Gluecklich/Begeistert (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-summer.png`
+> **Job:** `ref-usecase-summer-armless` | **Emotion:** Gluecklich/Begeistert (§4.2) | **Ablage:** nur `.render/kami/` (Zwischenstufe fuer die gezeichneten Arme)
 
-**Pose:** Sonnenhut in der Hand (wie ein Faecher), Sonnenbrille mit klaren Glaesern; Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Sonnenbrille mit klaren Glaesern; Sonnenhut an der Hand, Sonnenakzent; OHNE Arme, Requisiten schweben neben dem Topf
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase SUMMER: Kami enjoys the sun; the brim of a small straw sun hat #ffb74d sits exactly
-on the round ball hand at the end of Kami's outstretched arm, beside the pot at eye level.
-Kami has a Joyful delighted expression: leaves spread outward energetically, eyes closed in
-happy anime-style crescents (^^), wide open bright smile.
+Usecase SUMMER: Kami without arms; a small straw sun hat #ffb74d floats beside the pot on
+the viewer's right, with a clear gap to the pot, not touching it, at the height of the pot
+body. A simple sun shape #ffb74d in a top corner. Kami has a Joyful delighted expression:
+leaves spread outward energetically, eyes closed in happy anime-style crescents (^^), wide
+open bright smile.
 
-Small orange sunglasses #ffb74d with clear lenses on the face, eyes visible. A simple sun
-shape #ffb74d in a top corner.
+Small orange sunglasses #ffb74d with clear lenses on the face, eyes visible.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. The
-hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
-feet, ground or shadow.
+Anatomy check: NO arms and NO hands at all, the pot sides are smooth and plain. No legs, no
+feet. Only two leaves. Nothing below the pot, no ground, no cast shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -364,6 +433,17 @@ every element at least 3px. Same design and proportions as the reference image.
 
 Avoid: text, numbers, letters, gradients, photorealism, 3D rendering, black outlines,
 hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing artifacts.
+```
+
+### U9 Usecase Sommer
+
+> **Job:** `ref-usecase-summer` | **Typ:** gezeichnet (`compose:`) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-summer.png`
+
+**Pose:** Sonnenbrille mit klaren Glaesern; Sonnenhut an der Hand, Sonnenakzent; Arme gezeichnet, Haende greifen die Requisiten
+
+```yaml
+left:  [[0.1, -0.12], [0.13, -0.32]]
+right: reach
 ```
 
 ---
