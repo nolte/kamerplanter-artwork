@@ -1,0 +1,9 @@
+# KAMI image-render pipeline — generated PNGs + per-run state (scripts/kami/render.py)
+.render/
+__pycache__/
+.pytest_cache/
+.venv/
+
+# MkDocs build output
+site/
+.env.local

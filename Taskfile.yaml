@@ -1,0 +1,43 @@
+version: "3"
+
+tasks:
+  test:
+    desc: Run the unit tests for the KAMI render pipeline.
+    cmds:
+      - uv run pytest {{.CLI_ARGS}}
+
+  docs:
+    desc: Build the MkDocs site (strict) — the same command CI runs.
+    cmds:
+      - uv run --group docs mkdocs build --strict
+
+  docs:serve:
+    desc: Serve the MkDocs site with live reload on localhost:8000.
+    cmds:
+      - uv run --group docs mkdocs serve
+
+  kami:status:
+    desc: |
+      Show the KAMI image render/review state for every job in
+      prompts/_generation-manifest.yaml. Needs no credentials.
+    cmds:
+      - uv run python scripts/kami/render.py status -v
+
+  kami:generate:
+    desc: |
+      Generate the pending/rejected KAMI images via the nolte-media generator
+      (FLUX.1-schnell via Cloudflare by default). Requires CLOUDFLARE_API_TOKEN
+      + CLOUDFLARE_ACCOUNT_ID (and optionally NOLTE_MEDIA_ROOT). Pass a filter
+      after --, e.g. `task kami:generate -- --only 'empty-state'`, or
+      `task kami:generate -- --dry-run` to preview without calling the API.
+      Review generated images with the kami-image-reviewer agent, then re-run.
+    cmds:
+      - uv run python scripts/kami/render.py generate {{.CLI_ARGS}}
+
+  kami:worklist:
+    desc: |
+      Emit the review worklist (images awaiting KAMI-conformance review) as JSON
+      for the kami-image-reviewer agent.
+    cmds:
+      - uv run python scripts/kami/render.py worklist --json
+    silent: true
