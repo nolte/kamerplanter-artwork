@@ -370,8 +370,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 expression: leaves pointing straight upward, large round dot eyes with white highlight
 glints, small curved upward smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -400,8 +401,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 content expression: leaves perked upward, eyes slightly narrowed with confidence, broad
 satisfied smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -430,8 +432,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 delighted expression: leaves spread outward energetically, eyes closed in happy anime-style
 crescents (^^), wide open bright smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -460,8 +463,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 Triumphant celebrating expression: leaves standing straight and tall, eyes sparkling with
 star-shaped white highlights, big confident victory grin.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -487,11 +491,13 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
 Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has a Worried
-uncertain expression: leaves angled slightly inward-downward, eyes slightly squinted with
-concern, mouth as a small uncertain wavy line.
+uncertain expression: eyebrows raised and tilted up in the middle like a worried puppy, NOT
+angry, big round eyes glancing to the side, mouth a small wavy line, leaves tilted slightly
+inward. One small sweat drop #4fc3f7 beside the pot.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -520,8 +526,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 thinking expression: leaves asymmetric (one perked up, one at neutral angle), eyes open and
 alert with one slightly higher than the other, mouth as a small diagonal line.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -547,11 +554,13 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
 Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has a Panicked
-alarmed expression: leaves drooping downward limply, eyes wide and large with shock, mouth
-as a small open circle.
+alarmed expression: eyes wide and large with shock, mouth a small open circle, the two
+leaves bent outward, smooth whole leaves with clean edges. Two tiny sweat drops #4fc3f7
+beside the pot rim.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -577,11 +586,13 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
 Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has a Sad
-disappointed expression: leaves drooping clearly downward, eyes looking down with a small
-teardrop on one eye, mouth as a downward curved arc.
+disappointed expression: the two leaves stay as in the reference, only tilted a little
+lower; eyebrows slanted sadly, eyes looking down, one small teardrop #4fc3f7 on one cheek,
+mouth a clear downward curved frown.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -610,8 +621,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 determined expression: leaves upright and slightly tilted forward, eyes narrowed with
 concentration, mouth as a tight determined line or with tiny tongue tip showing.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -640,8 +652,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 searching expression: leaves tilted slightly forward and sideways, one eye slightly larger
 than the other with curiosity, small "oh" mouth or gentle smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -670,8 +683,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 inviting expression: leaves perked upward and lively, large bright wide eyes with highlight
 glints, broad warm smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -697,11 +711,12 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
 Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has a Peaceful
-serene expression: leaves relaxed and gently spread outward, eyes half-closed in a dreamy
-content manner, soft gentle smile.
+serene expression: both eyes CLOSED, drawn as two soft downward-curved lines, rosy calm,
+soft gentle smile, leaves relaxed and gently spread outward.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -730,8 +745,9 @@ Emotion sheet entry, FRONT VIEW: Kami stands upright facing the viewer. Kami has
 powerful expression: leaves standing upright and taut, eyes wide open and gleaming with
 energy, confident broad smile.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -766,10 +782,9 @@ Size level 512px, FULL DETAIL: leaf highlights, pot shading, stripe bands, eyes 
 smile, both arms, visible soil. Kami has a Happy expression: leaves pointing straight
 upward, large round dot eyes with white highlight glints, small curved upward smile.
 
-Arm style, same in every image: EXACTLY TWO arms, each one thick dark-green #1b5e20 stroke
-ending in a small round ball hand. NO fingers, NO mittens, no filled tubes. Arms grow from
-the pot sides at eye level; only the stem grows from the soil. The reference has no arms on
-purpose: add exactly these two. Only two leaves. No legs, feet, ground, shadow or blush.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -799,10 +814,9 @@ shadow, soil as a single line, eyes with glints, smile, both arms. Kami has a Ha
 expression: leaves pointing straight upward, large round dot eyes with white highlight
 glints, small curved upward smile.
 
-Arm style, same in every image: EXACTLY TWO arms, each one thick dark-green #1b5e20 stroke
-ending in a small round ball hand. NO fingers, NO mittens, no filled tubes. Arms grow from
-the pot sides at eye level; only the stem grows from the soil. The reference has no arms on
-purpose: add exactly these two. Only two leaves. No legs, feet, ground, shadow or blush.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -832,10 +846,9 @@ one stripe band, eyes as plain dots, mouth as a simple line, short arms. Kami ha
 expression: leaves pointing straight upward, large round dot eyes with white highlight
 glints, small curved upward smile.
 
-Arm style, same in every image: EXACTLY TWO arms, each one thick dark-green #1b5e20 stroke
-ending in a small round ball hand. NO fingers, NO mittens, no filled tubes. Arms grow from
-the pot sides at eye level; only the stem grows from the soil. The reference has no arms on
-purpose: add exactly these two. Only two leaves. No legs, feet, ground, shadow or blush.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,

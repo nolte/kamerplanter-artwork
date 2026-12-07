@@ -714,7 +714,7 @@ jobs:
     pose: "Volle Details: Blatt-Highlights, Topf-Schatten, Dekostreifen, Augen mit Glanzpunkt, Mund, Arme, Erde"
     size: "512px+"
     model: flux-2-klein-4b
-    ref_images: [brand/logo@2x.png, characters/kami/reference/turnaround/ref-turnaround-front.png]
+    ref_images: [characters/kami/reference/pose/ref-pose-rest.png]
     out: characters/kami/reference/size/ref-size-512.png
   - id: ref-size-256
     gap: REF
@@ -725,7 +725,7 @@ jobs:
     pose: "Reduziert: ein heller Highlight-Bereich, vereinfachter Schatten, Erde als Linie"
     size: "256px"
     model: flux-2-klein-4b
-    ref_images: [brand/logo@2x.png, characters/kami/reference/turnaround/ref-turnaround-front.png]
+    ref_images: [characters/kami/reference/pose/ref-pose-rest.png]
     out: characters/kami/reference/size/ref-size-256.png
   - id: ref-size-128
     gap: REF
@@ -736,7 +736,7 @@ jobs:
     pose: "Stark reduziert: Blaetter/Topf einfarbig + ein Streifen, Augen als Punkte, Mund als Linie"
     size: "128px"
     model: flux-2-klein-4b
-    ref_images: [brand/logo@2x.png, characters/kami/reference/turnaround/ref-turnaround-front.png]
+    ref_images: [characters/kami/reference/pose/ref-pose-rest.png]
     out: characters/kami/reference/size/ref-size-128.png
   - id: ref-size-64
     gap: REF
@@ -812,7 +812,7 @@ jobs:
     variant: light
     motif_heading: "U5 Usecase KI-Diagnose"
     emotion: "Neugierig/Suchend (§4.2)"
-    pose: "Weisser Laborkittel um den Topf mit Indigo-Kragen am Topfrand; Lupe ueber einem losen Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`"
+    pose: "Indigo-Fliege unter dem Topfrand (Kittel/Schuerze erzeugen Menschenarme bzw. verdecken den Mund); Lupe an der Kugelhand, loses Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
     ref_images: [characters/kami/reference/pose/ref-pose-point.png]
@@ -845,10 +845,10 @@ jobs:
     variant: light
     motif_heading: "U8 Usecase Ueberwinterung"
     emotion: "Friedlich/Geniesserisch (§4.2)"
-    pose: "Schal am Topfrand (Augen frei), Muetze schraeg auf dem Topfrand (Blaetter frei); zwei Schneeflocken; Armhaltung aus Referenz `ref-pose-bow`"
+    pose: "Schmaler Schal am Topfrand (Augen und Arme frei), Blaetter frei; drei Schneeflocken; Armhaltung aus Referenz `ref-pose-rest`"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
-    ref_images: [characters/kami/reference/pose/ref-pose-bow.png]
+    ref_images: [characters/kami/reference/pose/ref-pose-rest.png]
     out: characters/kami/reference/usecase/ref-usecase-winter.png
   - id: ref-usecase-summer
     gap: REF
@@ -856,7 +856,7 @@ jobs:
     variant: light
     motif_heading: "U9 Usecase Sommer"
     emotion: "Gluecklich/Begeistert (§4.2)"
-    pose: "Sonnenhut schraeg auf dem Topfrand (Blaetter frei); Glas Wasser, Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`"
+    pose: "Sonnenhut in der Hand (wie ein Faecher), Sonnenbrille mit klaren Glaesern; Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`"
     size: "Referenz 1024px"
     model: flux-2-klein-4b
     ref_images: [characters/kami/reference/pose/ref-pose-point.png]

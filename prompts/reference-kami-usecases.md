@@ -57,8 +57,9 @@ upward, large round dot eyes with white highlight glints, small curved upward sm
 Outfit: a simple gray gardening apron #bdbdbd tied around the lower half of the pot, below
 the face. Watering can #4fc3f7, water drops #4fc3f7.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -91,8 +92,9 @@ showing.
 Outfit: a simple gray gardening apron #bdbdbd around the lower pot, below the face. Trowel
 blade #9e9e9e, handle #795548, soil #795548.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -129,8 +131,9 @@ tiny tongue tip showing.
 Outfit: safety goggles, indigo #5c6bc0 frame, clear lenses, eyes visible through them. Plain
 beaker #bdbdbd with nutrient solution #4dd0e1.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -155,15 +158,17 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase MEASURING pH/EC: a measuring pen in Kami's raised hand. Kami has a Skeptical
-thinking expression: leaves asymmetric (one perked up, one at neutral angle), eyes open and
-alert with one slightly higher than the other, mouth as a small diagonal line.
+Usecase MEASURING pH/EC: a slim measuring pen stuck to the round ball hand of Kami's raised
+arm. Kami has a Skeptical thinking expression: leaves asymmetric (one perked up, one at
+neutral angle), eyes open and alert with one slightly higher than the other, mouth as a
+small diagonal line.
 
 Outfit: a tool belt #795548 around the lower pot with a small wrench #9e9e9e. Measuring pen
-#bdbdbd with a blank empty display, tip dipped in a drop of solution #4dd0e1.
+#bdbdbd with a blank empty display.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -187,21 +192,23 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 > **Job:** `ref-usecase-diagnosis` | **Emotion:** Neugierig/Suchend (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-diagnosis.png`
 
-**Pose:** Weisser Laborkittel um den Topf mit Indigo-Kragen am Topfrand; Lupe ueber einem losen Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Indigo-Fliege unter dem Topfrand (Kittel/Schuerze erzeugen Menschenarme bzw. verdecken den Mund); Lupe an der Kugelhand, loses Blatt mit Fleck; Armhaltung aus Referenz `ref-pose-point`
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase DIAGNOSIS: a magnifying glass in Kami's hand above a separate small loose leaf, the
-loose leaf #66bb6a has one orange spot #ed6c02. Kami has a Curious searching expression:
-leaves tilted slightly forward and sideways, one eye slightly larger than the other with
-curiosity, small "oh" mouth or gentle smile.
+Usecase DIAGNOSIS: the handle of a magnifying glass sits exactly on the round ball hand at
+the end of Kami's outstretched arm, beside the pot at eye level; behind the glass floats a
+separate small loose leaf #66bb6a with one orange spot #ed6c02. Kami has a Curious searching
+expression: leaves tilted slightly forward and sideways, one eye slightly larger than the
+other with curiosity, small "oh" mouth or gentle smile.
 
-Outfit: a white lab coat #fafafa wrapped around the pot below the face, indigo collar
-#5c6bc0 at the pot rim. Magnifying glass handle #9e9e9e, clear glass.
+Outfit: a small indigo bow tie #5c6bc0 on the pot just below the rim, above the eyes.
+Magnifying glass handle #9e9e9e, clear glass.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -233,8 +240,9 @@ confidence, broad satisfied smile.
 Outfit: a white lab coat #fafafa wrapped around the pot below the face, indigo collar
 #5c6bc0 at the pot rim. Test tube with liquid #4dd0e1, clipboard #bdbdbd with a blank page.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -270,8 +278,9 @@ and tall, eyes sparkling with star-shaped white highlights, big confident victor
 Outfit: an orange bandana #ffa726 tied just below the pot rim, above the eyes. Basket
 #795548, fruits #ffa726, shears #9e9e9e. Two small sparkle stars #fff9c4.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -291,21 +300,22 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 > **Job:** `ref-usecase-winter` | **Emotion:** Friedlich/Geniesserisch (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-winter.png`
 
-**Pose:** Schal am Topfrand (Augen frei), Muetze schraeg auf dem Topfrand (Blaetter frei); zwei Schneeflocken; Armhaltung aus Referenz `ref-pose-bow`
+**Pose:** Schmaler Schal am Topfrand (Augen und Arme frei), Blaetter frei; drei Schneeflocken; Armhaltung aus Referenz `ref-pose-rest`
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase OVERWINTERING: Kami is cozy and warm. Kami has a Peaceful serene expression: leaves
-relaxed and gently spread outward, eyes half-closed in a dreamy content manner, soft gentle
-smile.
+Usecase OVERWINTERING: Kami is cozy and warm in the cold. Kami has a Peaceful serene
+expression: leaves relaxed and gently spread outward, eyes half-closed in a dreamy content
+manner, soft gentle smile.
 
-Outfit: a plain indigo scarf #5c6bc0 wrapped around the pot just below the rim, above the
-eyes, leaving the face free; a plain orange beanie #ffa726 sitting tilted on one side of the
-pot rim, NOT on the leaves. Two simple snowflake shapes #4fc3f7 nearby.
+Outfit: a narrow indigo scarf #5c6bc0 tied around the pot just below the rim, above the
+eyes, one short end hanging; face and both arms stay free. Three simple snowflake shapes
+#4fc3f7 around Kami.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
@@ -325,21 +335,22 @@ hard drop shadows, complex backgrounds, elements smaller than 3px, anti-aliasing
 
 > **Job:** `ref-usecase-summer` | **Emotion:** Gluecklich/Begeistert (§4.2) | **Ablage:** `characters/kami/reference/usecase/ref-usecase-summer.png`
 
-**Pose:** Sonnenhut schraeg auf dem Topfrand (Blaetter frei); Glas Wasser, Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`
+**Pose:** Sonnenhut in der Hand (wie ein Faecher), Sonnenbrille mit klaren Glaesern; Sonnenakzent; Armhaltung aus Referenz `ref-pose-point`
 
 ```
 A cute comic-style mascot character reference image for a plant management app, square 1:1 format.
 
-Usecase SUMMER: Kami enjoys the sun, a glass of water in Kami's hand. Kami has a Joyful
-delighted expression: leaves spread outward energetically, eyes closed in happy anime-style
-crescents (^^), wide open bright smile.
+Usecase SUMMER: Kami enjoys the sun; the brim of a small straw sun hat #ffb74d sits exactly
+on the round ball hand at the end of Kami's outstretched arm, beside the pot at eye level.
+Kami has a Joyful delighted expression: leaves spread outward energetically, eyes closed in
+happy anime-style crescents (^^), wide open bright smile.
 
-Outfit: a wide-brimmed sun hat #ffb74d sitting tilted on one side of the pot rim, NOT
-covering the leaves or the face. Glass #bdbdbd outline with water #4fc3f7. A simple sun
+Small orange sunglasses #ffb74d with clear lenses on the face, eyes visible. A simple sun
 shape #ffb74d in a top corner.
 
-Keep Kami's two arms exactly as in the reference image, same style and same position. No
-other arms or hands. Only two leaves. No legs, feet, ground or shadow.
+Keep Kami's two arms exactly as in the reference image, same style and same position. The
+hands are plain round balls, no fingers. No other arms or hands. Only two leaves. No legs,
+feet, ground or shadow.
 
 Kami: leaves #66bb6a (highlight #98ee99, shadow #2e7d32), stem #43a047, pot #8d6e63
 (stripe #a1887f, shadow #6d4c41), soil #795548. Eyes black with white highlight glints,
