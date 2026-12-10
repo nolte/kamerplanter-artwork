@@ -4,10 +4,10 @@ Illustrations that the [`kamerplanter`](https://github.com/nolte/kamerplanter) w
 ships today, taken from commit `548cb76d5` and cleaned with `scripts/kami/vectorize.py`.
 File names and folders are unchanged, so each file maps back one to one.
 
-Exception: `errors/`, `features/` and `phases/` hold the new vector series from
-`scripts/kami/errors.py`, `features.py` and `phases.py` (copies of the matching folders under
-`sources/illustrations/`), built on `characters/kami/reference/base/kami-base.svg`. They replace
-the shipped images under the same file names.
+All five folders now hold the new vector series from `scripts/kami/errors.py`, `features.py`,
+`phases.py` and `states.py` (copies of the matching folders under `sources/illustrations/`), built
+on `characters/kami/reference/base/kami-base.svg`. They replace the shipped images under the same
+file names; the cleanup described below was the intermediate step before.
 
 The cleanup keeps every motif and its detail (shading, highlights, drawn structure) and changes:
 

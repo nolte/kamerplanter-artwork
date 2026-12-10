@@ -249,6 +249,16 @@ uv run python scripts/kami/phases.py [--only germination,flowering]
 cp sources/illustrations/phases/*.svg exports/illustrations/phases/
 ```
 
+`states.py` composes the five state images and the onboarding welcome hero
+(`prompts/illustration-kami-{empty-state,loading,erfolg-celebration,dashboard-willkommen,onboarding-willkommen}.md`).
+Motifs shown at <= 180 px are square, hero motifs 4:3:
+
+```bash
+uv run python scripts/kami/states.py [--only empty,loading]
+cp sources/illustrations/states/*.svg exports/illustrations/states/
+cp sources/illustrations/onboarding/*.svg exports/illustrations/onboarding/
+```
+
 ## Logo & app-icons come from brand/, not FLUX
 
 The app logo and PWA icons are hand-crafted brand marks that already exist under

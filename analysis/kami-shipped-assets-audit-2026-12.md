@@ -198,3 +198,12 @@ Die 16 `timeline-kami-phase-*`-Bilder sind durch Vektorkompositionen ersetzt
 `exports/illustrations/phases/`). Je Phase ersetzt die Phasenpflanze Stiel und Blaetter des
 Grundbilds; Topf, Gesicht und Arme sind in allen 16 Bildern identisch. Die FLUX-Jobs
 `phase-drying-light`, `phase-curing-light` und `phase-germination-light` sind entfernt.
+
+## Nachtrag 2026-12-10: States und Onboarding ersetzt
+
+Die fuenf `state-kami-*`-Bilder und `illustration-kami-willkommen.svg` sind ebenfalls durch
+Vektorkompositionen ersetzt (`scripts/kami/states.py`). Damit sind alle 53 ausgelieferten
+Illustrationen neu aufgebaut. Ein FLUX-Durchgang fuer diese sechs Motive (2026-12-10) wurde
+verworfen: weiche Verlaeufe (§8), lachsfarbene statt Terracotta-Toepfe, bei `dashboard-empty`
+eine bepflanzte statt leere Anzuchtschale und ein fehlender Arm. Die zugehoerigen FLUX-Jobs sind
+aus dem Manifest entfernt.
