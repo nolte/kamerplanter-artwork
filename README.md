@@ -61,11 +61,14 @@ kamerplanter-artwork/
 | [`prompts/midjourney-prompts.md`](prompts/midjourney-prompts.md) | Original Midjourney prompts for logo and identity variants |
 | `prompts/*-kami-*.md` | One prompt document per motif or motif series |
 | [`analysis/kami-illustration-audit-2026-07.md`](analysis/kami-illustration-audit-2026-07.md) | Illustration audit with the prioritised gaps G-01…G-17 |
+| [`analysis/kami-shipped-assets-audit-2026-12.md`](analysis/kami-shipped-assets-audit-2026-12.md) | Quality audit of every shipped icon and illustration against the Kami reference v1.3 |
 | [`brand/logo@2x.png`](brand/logo@2x.png), [`brand/icon@2x.png`](brand/icon@2x.png) | Canonical brand mark (512×512, transparent); app icons and the logo are derived from it |
+| [`exports/icons/`](exports/icons/README.md) | Icons currently shipped by `kamerplanter` (PWA icons, docs logo) with their target paths |
+| [`exports/illustrations/`](exports/illustrations/README.md) | Illustrations currently shipped by the `kamerplanter` frontend (features, phases, states, onboarding, errors) |
 | [`scripts/kami/README.md`](scripts/kami/README.md) | Render pipeline: providers, models, prerequisites, review loop |
 | [`.claude/agents/kami-image-reviewer.md`](.claude/agents/kami-image-reviewer.md) | Reviewer agent that approves or rejects one generated image |
 
-`sources/` and `exports/` are created as soon as the first approved assets land; the
+`sources/` and the rest of `exports/` are filled as soon as the first approved assets land; the
 render jobs in the manifest already target `sources/illustrations/…`. Raw,
 unreviewed generations do not belong in this repository — only reviewed results go into
 `sources/`.

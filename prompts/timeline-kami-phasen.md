@@ -10,6 +10,13 @@
 
 ---
 
+> **Umsetzung (2026-12):** Die Phasenbilder werden nicht mehr generiert, sondern als Vektor aus
+> dem Grundbild `characters/kami/reference/base/kami-base.svg` zusammengesetzt
+> (`scripts/kami/phases.py` → `sources/illustrations/phases/timeline-kami-phase-<phase>.svg`,
+> 1024×1024). Die Phasenpflanze ersetzt Stiel und Blaetter des Grundbilds; Topf, Gesicht und Arme
+> bleiben. Die Beschreibungen unten bleiben die inhaltliche Vorgabe. Muetzen sitzen nach §11.2
+> schraeg am Topfrand.
+
 ## Kontext
 
 Fuenf Illustrationen von Kami (dem Kamerplanter-Maskottchen), die jeweils eine Wachstumsphase

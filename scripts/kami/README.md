@@ -194,12 +194,60 @@ session performs each round:
 specify and is out of this pipeline's scope:
 
 1. Crop to the target size in each job's `out:` / the doc checklist.
-2. `nolte-media:png-to-transparent-svg` for the transparent motifs (app-icons stay
-   opaque PNGs); vectorise conservatively.
+2. `scripts/kami/vectorize.py` for the transparent motifs (app-icons stay opaque PNGs):
+   it cuts the flat background away, maps every colour onto the palette (§3, each colour
+   with one shade and one light step, pot ramp around `#8d6e63`, blush removed) and traces
+   a detailed SVG with a `viewBox`:
+
+   ```bash
+   uv run python scripts/kami/vectorize.py .render/kami/<id>.png --out sources/illustrations/<group>/<name>.svg
+   ```
+
+   The same tool cleaned the shipped illustrations under `exports/illustrations/`.
 3. Place the approved master under the job's `out:` path in `sources/`.
 4. Wiring the asset into a consuming application (in `kamerplanter`: barrel
    `index.ts`, `Sidebar.tsx`, `manifest.json`, `KAMI_PHASE_IMAGES`, …) happens in that
    repository.
+
+## Vector base and leaf poses
+
+`characters/kami/reference/base/kami-base.svg` is the hand-drawn vector base image (emotion
+"happy"). `leaves.py` derives the six leaf poses of reference §4.1 from it into
+`characters/kami/reference/leaves/`; rerun it after editing the base:
+
+```bash
+uv run python scripts/kami/leaves.py
+```
+
+`errors.py` composes the nine HTTP error illustrations of
+`prompts/illustration-kami-http-errors.md` from the same base: leaf pose, emotion face, two
+drawn arms and a hand-drawn prop per status code. It writes
+`sources/illustrations/errors/error-<status>.svg` (1024×768, transparent); no FLUX job is
+involved:
+
+```bash
+uv run python scripts/kami/errors.py [--only 404,500]
+```
+
+`features.py` does the same for the 22 feature illustrations
+(`prompts/feature-kami-kernfunktionen.md`, `prompts/feature-kami-fachmodule.md`) and writes
+`sources/illustrations/features/feature-kami-<name>.svg`. Both build on `compose.py`, which holds
+the KAMI builder (base + leaf pose + face + arms), the emotion faces and shared props. Copy the
+results to `exports/illustrations/` after a change:
+
+```bash
+uv run python scripts/kami/features.py [--only dashboard,care]
+cp sources/illustrations/features/*.svg exports/illustrations/features/
+```
+
+`phases.py` composes the 16 growth-phase images (`prompts/timeline-kami-phase*.md`) as squares
+(1024×1024). In a phase KAMI's own plant changes: the phase foliage replaces the stem and the two
+leaves of the base drawing (`kami(..., foliage=...)`), pot, face and arms stay.
+
+```bash
+uv run python scripts/kami/phases.py [--only germination,flowering]
+cp sources/illustrations/phases/*.svg exports/illustrations/phases/
+```
 
 ## Logo & app-icons come from brand/, not FLUX
 

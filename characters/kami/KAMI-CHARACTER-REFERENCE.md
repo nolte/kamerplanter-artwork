@@ -1,6 +1,6 @@
 # Kami — Verbindliche Charakter-Referenz fuer Bildgenerierung
 
-> **Version:** 1.3
+> **Version:** 1.5
 > **Erstellt:** 2026-03-09
 > **Zweck:** Einheitliche Kami-Darstellung ueber ALLE generierten Grafiken hinweg. Dieses Dokument ist die primaere Referenz fuer den Gemini-Graphic-Prompt-Generator-Agent und MUSS bei JEDER Bildgenerierung vollstaendig beruecksichtigt werden.
 > **Quellen:** Design Guide (style/design-guide.md), feature-kami-kernfunktionen.md, timeline-kami-phasen.md, ha-integration-icon-kami.md, banner-kami-hauptapplikation.md, illustration-kami-tankmanagement.md, illustration-kami-tank-fuellstaende.md
@@ -159,6 +159,14 @@ KANAL 3 — MUND:
   ─    Gerade Linie ................. Ernst, konzentriert, neutral
   ◠    Abwaerts-Bogen ............... Traurig, enttaeuscht
 ```
+
+**Vektor-Vorlagen fuer Kanal 1:** `characters/kami/reference/leaves/kami-leaves-<stellung>.svg`
+(`aufrecht`, `entspannt`, `gespreizt`, `haengend`, `asymmetrisch`, `steif`) zeigen jede
+Blattstellung auf dem Grundbild `characters/kami/reference/base/kami-base.svg`. Erzeugt werden sie
+mit `scripts/kami/leaves.py`: Die Blaetter drehen um ihren Stielansatz; bei `haengend` biegen
+sich die Stielzweige nach aussen und die Blaetter haengen vorn ueber den Topfrand, ohne das
+Gesicht zu verdecken. `steif` unterscheidet sich von `aufrecht` durch schmalere, senkrecht
+stehende Blaetter.
 
 ### 4.2 Emotions-Katalog (verbindlich)
 
@@ -484,11 +492,11 @@ Diese Regeln stellen sicher, dass generierte PNGs sauber zu SVGs konvertiert wer
 | **Minimale Elementgroesse** | Kein Element unter 3px bei Zielgroesse 320px |
 | **Flaechige Farben** | Solide Fills, KEINE Gradienten, KEINE Texturen |
 | **Klare Kanten** | Deutliche Farbgrenzen zwischen allen Elementen |
-| **Farbanzahl** | Maximal 8–10 distinkte Farben pro Bild |
+| **Farbanzahl** | Nur Palettenfarben (§3), je Farbe hoechstens eine Schatten- und eine Lichtstufe fuer die weiche Innenschattierung; `scripts/kami/vectorize.py` setzt das um |
 | **Keine feinen Muster** | Keine Schraffuren, Punkte, Linien-Muster |
 | **Outline-Konsistenz** | Gleichmaessige Strichstaerke, keine Ausfransung |
 | **Kontrastgrenzen** | Benachbarte Flaechen muessen sich im Hex-Wert um mindestens 30% unterscheiden |
-| **Pathcount-Ziel** | Gesamtes Bild < 100 Pfade, Kami allein < 25 Pfade |
+| **Detailgrad** | Detail vor Pfadsparsamkeit: Schattierung, Glanzlichter und gezeichnete Strukturen der Vorlage (Korbgeflecht, Holzmaserung) bleiben erhalten (Richtwert 100–300 Pfade pro Illustration). Die Pfadbudgets aus §5 gelten nur fuer Icons ab 128 px abwaerts |
 
 ---
 
@@ -655,3 +663,5 @@ Groessenstufen 64px (kein Mund, keine Arme) und 32px (keine Gesichtszuege, keine
 | 1.1 | 2026-12-06 | §11 Referenzbild-Set: allgemeine Darstellung (Turnaround, Aktionsposen, Emotionsblatt, Groessenstufen) und Detailanzeige (Usecase-Ausstattung) inkl. Ausstattungsregeln und Referenz-Kette. |
 | 1.2 | 2026-12-07 | §11.3: Emotionen/Usecases nutzen eine gezeichnete Aktionspose (neu: Ruhe-Pose) als Arm-Referenz; Prompts beschreiben keine Arme mehr. |
 | 1.3 | 2026-12-07 | §11.3 Schritt 4a: Usecases mit gehaltenen Requisiten werden armlos generiert, die Arme greifen gezeichnet nach dem Requisit (`reach`). |
+| 1.4 | 2026-12-09 | §7: Illustrationen duerfen detailreich sein; statt 8–10 Farben und < 100 Pfaden gelten Palettenfarben mit je einer Schatten- und Lichtstufe und ein Richtwert von 100–300 Pfaden. |
+| 1.5 | 2026-12-10 | §4.1: Vektor-Grundbild `kami-base.svg` (Erde im Topf) und sechs Blattstellungen als SVG-Vorlagen (`scripts/kami/leaves.py`). |

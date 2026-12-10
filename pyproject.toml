@@ -5,8 +5,12 @@ description = "Tooling for the Kamerplanter artwork pipeline (KAMI image render 
 requires-python = ">=3.11"
 license = "MIT"
 dependencies = [
+    "cairosvg>=2.9.1",
+    "numpy>=2.4.6",
     "pillow>=11",
     "pyyaml>=6",
+    "scipy>=1.17.1",
+    "vtracer>=1.0.0",
 ]
 
 [dependency-groups]
