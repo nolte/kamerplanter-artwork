@@ -37,7 +37,7 @@ from compose import (
     write_all,
 )
 
-OUT_DIR = ROOT / "sources/illustrations/features"
+OUT_DIR = ROOT / "exports/illustrations/features"
 
 CURIOUS = leaves.Pose("neugierig", "", "", 6, -22)
 HIP_L = Arm((288, 744), (284, 806), (332, 816))  # hand resting on the pot side

@@ -35,7 +35,7 @@ from compose import (
     zz,
 )
 
-OUT_DIR = ROOT / "sources/illustrations/errors"
+OUT_DIR = ROOT / "exports/illustrations/errors"
 
 
 # ---------------------------------------------------------------- props (scene coordinates)

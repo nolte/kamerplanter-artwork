@@ -9,7 +9,7 @@
 
 > **Umsetzung (2026-12):** Die Serie wird nicht mehr generiert, sondern als Vektor aus dem
 > Grundbild `characters/kami/reference/base/kami-base.svg` zusammengesetzt
-> (`scripts/kami/errors.py` → `sources/illustrations/errors/error-<status>.svg`). Die Szenen
+> (`scripts/kami/errors.py` → `exports/illustrations/errors/error-<status>.svg`). Die Szenen
 > unten bleiben die inhaltliche Vorgabe; die Prompts dienen nur noch als Beschreibung.
 > Abweichung: Den Bauhelm (503) traegt Kami nach §11.2 Regel 4 schraeg am Topfrand, nicht auf
 > den Blaettern; bei 502 liegen die Stecker rechts neben Kami, statt in beiden Haenden.

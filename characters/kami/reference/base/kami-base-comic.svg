@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  KAMI base image, comic variant (emotion "happy", light mode).
+  Same shapes and palette as kami-base.svg, drawn as a comic: heavy outer ink contour with thin
+  inner lines, hard-edged cel shadows, halftone dots in the shadows, ink hatching, crisp gloss
+  highlights, larger eyes, open laughing mouth and small "pop" lines. Flat fills, no gradients.
+  An feTurbulence/feDisplacementMap filter makes every line slightly wavy, like hand inking
+  (browsers render it; cairosvg ignores filters and shows the smooth lines).
+  The vector compositions keep using kami-base.svg; this file is a standalone variant.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Kami – Grundbild Comic (happy)</title>
+  <defs>
+    <path id="leaf-shape" d="M468 388 C400 420 260 402 215 300 C182 228 184 152 192 100 C262 110 382 140 442 202 C502 262 500 340 468 388 Z"/>
+    <clipPath id="leaf-clip"><use href="#leaf-shape"/></clipPath>
+    <path id="body-shape" d="M326 640 L704 640 L669 878 Q664 905 637 905 L393 905 Q366 905 361 878 Z"/>
+    <clipPath id="body-clip"><use href="#body-shape"/></clipPath>
+    <path id="body-shade" d="M622 640 C652 745 630 850 520 905 L740 905 L740 640 Z"/>
+    <clipPath id="body-shade-clip"><use href="#body-shade"/></clipPath>
+    <path id="rim-front" d="M290 553 L290 612 C290 634 300 646 322 650 Q515 676 708 650 C730 646 740 634 740 612 L740 553 Z"/>
+    <clipPath id="rim-clip"><use href="#rim-front"/></clipPath>
+    <ellipse id="opening" cx="515" cy="553" rx="198" ry="27"/>
+    <clipPath id="opening-clip"><use href="#opening"/></clipPath>
+    <!-- leaf half facing away from the light -->
+    <path id="leaf-lower" d="M468 388 C400 420 260 402 215 300 C182 228 184 152 192 100 C322 188 432 300 468 388 Z"/>
+    <clipPath id="leaf-lower-clip"><use href="#leaf-lower"/></clipPath>
+
+    <!-- halftone screens for the comic shadows -->
+    <pattern id="dots-pot" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="8" cy="8" r="3.2" fill="#4e342e"/>
+    </pattern>
+    <pattern id="dots-leaf" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="7" cy="7" r="2.6" fill="#2e7d32"/>
+    </pattern>
+
+    <g id="leaf">
+      <use href="#leaf-shape" fill="#66bb6a"/>
+      <g clip-path="url(#leaf-clip)">
+        <!-- lit half: crisp highlight band along the upper edge -->
+        <path d="M200 106 C276 118 386 150 440 208 C470 240 486 276 488 312 C452 236 352 160 200 106 Z" fill="#98ee99"/>
+        <!-- shadow half with a hard terminator -->
+        <use href="#leaf-lower" fill="#43a047"/>
+        <g clip-path="url(#leaf-lower-clip)">
+          <path d="M480 400 C400 430 270 410 214 300 C196 262 190 222 190 186 C222 300 330 380 480 360 Z" fill="url(#dots-leaf)"/>
+          <path d="M470 392 C410 422 312 418 254 368 C330 394 414 388 464 356 Z" fill="#2e7d32"/>
+        </g>
+        <!-- ink hatching on the shadow side -->
+        <g fill="none" stroke="#1b5e20" stroke-width="3.5" stroke-linecap="round">
+          <path d="M226 290 l-14 10"/><path d="M240 318 l-14 12"/><path d="M258 344 l-12 14"/><path d="M282 366 l-10 14"/>
+        </g>
+        <!-- veins -->
+        <g fill="none" stroke="#1b5e20" stroke-width="4" stroke-linecap="round">
+          <path d="M420 318 C436 296 446 276 450 256"/><path d="M362 252 C380 228 392 212 404 196"/><path d="M302 194 C318 174 330 160 344 148"/>
+          <path d="M420 318 C398 336 378 348 352 356"/><path d="M362 252 C340 270 316 282 290 288"/><path d="M302 194 C282 208 262 216 240 220"/>
+        </g>
+      </g>
+      <!-- gloss: a bold white streak and a dot -->
+      <path d="M232 124 C298 140 356 168 398 202" fill="none" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
+      <circle cx="420" cy="222" r="6" fill="#ffffff"/>
+      <path d="M466 382 C430 300 322 190 226 124" fill="none" stroke="#1b5e20" stroke-width="6" stroke-linecap="round"/>
+      <use href="#leaf-shape" fill="none" stroke="#1b5e20" stroke-width="7" stroke-linejoin="round"/>
+    </g>
+    <!-- hand-drawn wobble: low-frequency noise nudges every line and edge a little -->
+    <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="2" seed="11" result="noise"/>
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#wobble)">
+  <!-- INK CONTOUR: every silhouette once more, much heavier, behind the drawing -->
+  <g fill="#1b5e20" stroke="#1b5e20" stroke-width="26" stroke-linejoin="round" stroke-linecap="round">
+    <use href="#leaf-shape"/>
+    <use href="#leaf-shape" transform="rotate(5 562 388) translate(1030 0) scale(-1 1)"/>
+    <use href="#body-shape"/>
+    <use href="#rim-front"/>
+    <ellipse cx="515" cy="553" rx="225" ry="38"/>
+    <g fill="none" stroke-width="40">
+      <path d="M515 560 C513 520 510 478 517 442"/>
+      <path d="M517 446 C504 414 488 394 462 374"/>
+      <path d="M517 446 C532 414 548 394 572 372"/>
+    </g>
+  </g>
+
+  <!-- POP LINES (comic joy accents beside the leaf tips) -->
+  <g fill="none" stroke="#1b5e20" stroke-width="9" stroke-linecap="round">
+    <path d="M140 176 L100 160"/><path d="M146 230 L104 234"/><path d="M162 124 L134 94"/>
+    <path d="M884 176 L924 160"/><path d="M878 230 L920 234"/><path d="M862 124 L890 94"/>
+  </g>
+
+  <!-- ARMS (behind the pot) -->
+  <g fill="none" stroke="#1b5e20" stroke-width="14" stroke-linecap="round">
+    <path d="M340 736 C314 768 300 806 296 842"/>
+    <path d="M690 736 C716 768 730 806 734 842"/>
+  </g>
+  <g fill="#1b5e20"><circle cx="294" cy="858" r="25"/><circle cx="736" cy="858" r="25"/></g>
+  <g fill="#43a047"><circle cx="285" cy="849" r="7"/><circle cx="727" cy="849" r="7"/></g>
+
+  <!-- POT BODY -->
+  <use href="#body-shape" fill="#8d6e63"/>
+  <g clip-path="url(#body-clip)">
+    <rect x="300" y="694" width="440" height="42" fill="#a1887f"/>
+    <rect x="300" y="790" width="440" height="40" fill="#a1887f"/>
+    <!-- hard cel shadow on the right, stripes continue darker, halftone on top -->
+    <use href="#body-shade" fill="#6d4c41"/>
+    <g clip-path="url(#body-shade-clip)">
+      <rect x="300" y="694" width="440" height="42" fill="#87726b"/>
+      <rect x="300" y="790" width="440" height="40" fill="#87726b"/>
+      <rect x="600" y="640" width="160" height="280" fill="url(#dots-pot)"/>
+    </g>
+    <!-- ink hatching along the terminator -->
+    <g fill="none" stroke="#1b5e20" stroke-width="4" stroke-linecap="round">
+      <path d="M618 700 l18 -12"/><path d="M624 740 l18 -12"/><path d="M626 780 l18 -12"/><path d="M622 820 l18 -12"/><path d="M610 858 l18 -12"/>
+    </g>
+    <!-- rim shadow and base shadow, hard edged -->
+    <path d="M300 640 L740 640 L740 668 Q515 690 300 668 Z" fill="#6d4c41"/>
+    <path d="M330 876 Q515 892 720 876 L720 910 L330 910 Z" fill="#6d4c41"/>
+    <!-- gloss on the lit flank -->
+    <path d="M378 684 C368 740 368 800 380 860" fill="none" stroke="#d7ccc8" stroke-width="12" stroke-linecap="round"/>
+    <path d="M404 688 L402 712" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+  </g>
+  <use href="#body-shape" fill="none" stroke="#1b5e20" stroke-width="6" stroke-linejoin="round"/>
+
+  <!-- FACE: bigger eyes with two glints, brows, laughing mouth -->
+  <g fill="none" stroke="#1b5e20" stroke-width="7" stroke-linecap="round">
+    <path d="M420 694 Q446 680 472 692"/>
+    <path d="M562 692 Q588 680 614 694"/>
+  </g>
+  <g fill="#000000"><ellipse cx="447" cy="740" rx="31" ry="35"/><ellipse cx="588" cy="740" rx="31" ry="35"/></g>
+  <g fill="#ffffff">
+    <circle cx="436" cy="726" r="12"/><circle cx="459" cy="756" r="5.5"/>
+    <circle cx="577" cy="726" r="12"/><circle cx="600" cy="756" r="5.5"/>
+  </g>
+  <path d="M484 768 Q517 822 550 768 Z" fill="#1b5e20" stroke="#1b5e20" stroke-width="7" stroke-linejoin="round"/>
+  <path d="M498 790 Q517 778 536 790 Q528 806 517 806 Q506 806 498 790 Z" fill="#e57373"/>
+
+  <!-- RIM -->
+  <use href="#rim-front" fill="#8d6e63"/>
+  <g clip-path="url(#rim-clip)">
+    <path d="M290 626 Q515 650 740 626 L740 680 L290 680 Z" fill="#6d4c41"/>
+    <path d="M640 553 C660 590 668 620 664 662 L740 662 L740 553 Z" fill="#6d4c41"/>
+    <path d="M640 553 C660 590 668 620 664 662 L740 662 L740 553 Z" fill="url(#dots-pot)"/>
+    <path d="M330 584 Q420 598 500 602" fill="none" stroke="#d7ccc8" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="520" cy="603" r="5" fill="#ffffff"/>
+  </g>
+  <use href="#rim-front" fill="none" stroke="#1b5e20" stroke-width="6" stroke-linejoin="round"/>
+  <ellipse cx="515" cy="553" rx="225" ry="38" fill="#a1887f" stroke="#1b5e20" stroke-width="6"/>
+  <path d="M330 545 C380 522 450 516 515 515" fill="none" stroke="#d7ccc8" stroke-width="8" stroke-linecap="round"/>
+
+  <use href="#opening" fill="#795548"/>
+  <g clip-path="url(#opening-clip)">
+    <!-- thin strip of inner wall at the back, soil shade below it -->
+    <path d="M317 553 A198 27 0 0 1 713 553 A198 21 0 0 0 317 553 Z" fill="#6d4c41"/>
+    <path d="M322 556 A193 21 0 0 1 708 556 A193 15 0 0 0 322 556 Z" fill="#66473c"/>
+    <!-- lighter, slightly heaped surface -->
+    <path d="M360 562 C400 550 450 547 515 548 C580 547 636 551 676 562 C630 570 580 574 515 574 C450 574 400 571 360 562 Z" fill="#967a70"/>
+    <path d="M402 560 C440 554 480 552 515 553 C470 557 436 560 402 560 Z" fill="#a68e85"/>
+    <!-- darker clods and furrows -->
+    <g fill="#66473c">
+      <path d="M392 568 q10 -6 22 -2 q-8 6 -22 2 Z"/>
+      <path d="M612 570 q12 -7 26 -1 q-12 6 -26 1 Z"/>
+      <path d="M548 562 q8 -4 18 -1 q-8 4 -18 1 Z"/>
+      <ellipse cx="452" cy="566" rx="9" ry="4"/>
+      <ellipse cx="660" cy="557" rx="7" ry="3"/>
+      <ellipse cx="364" cy="554" rx="7" ry="3"/>
+      <circle cx="430" cy="556" r="4"/>
+      <circle cx="584" cy="555" r="4"/>
+      <circle cx="634" cy="561" r="3.5"/>
+      <circle cx="476" cy="571" r="3.5"/>
+      <circle cx="342" cy="560" r="3"/>
+      <circle cx="688" cy="560" r="3"/>
+    </g>
+    <!-- crumbs catching the light -->
+    <g fill="#b6a29b">
+      <circle cx="420" cy="562" r="3.5"/>
+      <circle cx="465" cy="553" r="3"/>
+      <circle cx="568" cy="568" r="3.5"/>
+      <circle cx="600" cy="558" r="3"/>
+      <circle cx="646" cy="566" r="3"/>
+      <circle cx="380" cy="557" r="3"/>
+      <ellipse cx="540" cy="551" rx="5" ry="2.5"/>
+    </g>
+    <!-- perlite grains and a pebble -->
+    <g fill="#ffffff" stroke="#9e9e9e" stroke-width="2">
+      <circle cx="404" cy="564" r="4"/>
+      <circle cx="626" cy="553" r="3.5"/>
+      <circle cx="498" cy="572" r="3.5"/>
+    </g>
+    <ellipse cx="590" cy="566" rx="8" ry="5" fill="#bdbdbd" stroke="#9e9e9e" stroke-width="2"/>
+    <path d="M585 564 q4 -2 8 -1" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <use href="#opening" fill="none" stroke="#1b5e20" stroke-width="6"/>
+
+  <!-- STEM -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#43a047" stroke-width="16">
+      <path d="M515 566 C513 520 510 478 517 442"/>
+      <path d="M517 446 C504 414 488 394 462 374"/>
+      <path d="M517 446 C532 414 548 394 572 372"/>
+    </g>
+    <path d="M523 548 C521 512 520 482 524 456" stroke="#2e7d32" stroke-width="6"/>
+    <path d="M509 548 C507 512 505 482 510 456" stroke="#ffffff" stroke-width="4"/>
+  </g>
+  <path d="M484 570 C492 558 504 554 515 556 C526 554 538 558 546 570 C530 575 500 575 484 570 Z" fill="#795548" stroke="#1b5e20" stroke-width="4" stroke-linejoin="round"/>
+
+  <!-- LEAVES -->
+  <use href="#leaf"/>
+  <use href="#leaf" transform="rotate(5 562 388) translate(1030 0) scale(-1 1)"/>
+  </g>
+</svg>

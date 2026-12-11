@@ -44,9 +44,8 @@ kamerplanter-artwork/
 ├── style/            # Style rules that apply to every motif (design guide)
 ├── prompts/          # Generator-ready prompt documents per motif, register, render manifest
 ├── analysis/         # Audits that derive which assets are missing
-├── sources/          # Approved master files (SVG, high-resolution PNG)
-├── exports/          # Derived sizes and formats per target platform
-├── scripts/kami/     # Render pipeline: generate, track, and re-roll KAMI images
+├── exports/          # Files the applications take over (icons, illustrations)
+├── scripts/kami/     # Vector composition of the illustrations, FLUX render pipeline
 ├── tests/            # Unit tests for the render pipeline
 └── .claude/agents/   # kami-image-reviewer: Claude-vision conformance check per image
 ```
@@ -68,10 +67,8 @@ kamerplanter-artwork/
 | [`scripts/kami/README.md`](scripts/kami/README.md) | Render pipeline: providers, models, prerequisites, review loop |
 | [`.claude/agents/kami-image-reviewer.md`](.claude/agents/kami-image-reviewer.md) | Reviewer agent that approves or rejects one generated image |
 
-`sources/` and the rest of `exports/` are filled as soon as the first approved assets land; the
-render jobs in the manifest already target `sources/illustrations/…`. Raw,
-unreviewed generations do not belong in this repository — only reviewed results go into
-`sources/`.
+The illustrations under `exports/illustrations/` are generated directly there by the vector
+scripts in `scripts/kami/`. Raw, unreviewed FLUX generations do not belong in this repository.
 
 The design documents are written in German. They were copied from the `kamerplanter`
 repository; paths such as `src/frontend/…` or `docs/…` inside them still refer to that
@@ -132,8 +129,7 @@ flowchart LR
     C --> D{Review against<br/>character reference}
     D -- rejected --> C
     D -- approved --> E[Remove background &<br/>vectorise]
-    E --> F[Master in sources/]
-    F --> G[Exports in exports/]
+    E --> G[File in exports/]
 ```
 
 1. **Brief** — define motif, placement, target size, and emotion.
@@ -147,8 +143,11 @@ flowchart LR
    (`kami-image-reviewer` agent). Rejected images are regenerated with a new seed.
 5. **Background removal and vectorisation** — remove fake transparency (checkerboard
    background), vectorise with `vtracer`, clean up paths and snap colors to the palette.
-6. **Store the master** — put the approved SVG into `sources/`.
-7. **Exports** — derive sizes and formats per target platform from the master.
+6. **Store the file** — put the approved SVG under its target path in `exports/`.
+
+The illustrations under `exports/illustrations/` skip steps 3 to 5: `scripts/kami/errors.py`,
+`features.py`, `phases.py` and `states.py` compose them as vectors from the base drawing and
+write them there directly.
 
 ### Running the render pipeline
 
@@ -165,8 +164,8 @@ task test                                 # unit tests
 ```
 
 Generated PNGs and the per-job state land in `.render/kami/` and are not committed. The
-pipeline stops at an approved PNG; background removal, vectorisation, and placing the master
-in `sources/` follow the steps above.
+pipeline stops at an approved PNG; background removal, vectorisation, and placing the file
+in `exports/` follow the steps above.
 
 ## Quality criteria
 
@@ -204,7 +203,7 @@ Dark-mode variants get the suffix `-dark`.
 | `kamerplanter-android` | App icons, adaptive icons |
 | `kamerplanter-ha` | Home Assistant integration icon and banners |
 
-Application repositories take files from `exports/` or `sources/` only and do not modify them
+Application repositories take files from `exports/` only and do not modify them
 locally. Corrections happen here and are distributed from here.
 
 ## License

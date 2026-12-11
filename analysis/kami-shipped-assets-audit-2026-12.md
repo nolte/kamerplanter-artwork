@@ -207,3 +207,9 @@ Illustrationen neu aufgebaut. Ein FLUX-Durchgang fuer diese sechs Motive (2026-1
 verworfen: weiche Verlaeufe (§8), lachsfarbene statt Terracotta-Toepfe, bei `dashboard-empty`
 eine bepflanzte statt leere Anzuchtschale und ein fehlender Arm. Die zugehoerigen FLUX-Jobs sind
 aus dem Manifest entfernt.
+
+## Nachtrag 2026-12-10: eine Ablage statt zwei
+
+`sources/illustrations/` ist entfernt. Die Skripte `errors.py`, `features.py`, `phases.py` und
+`states.py` schreiben direkt nach `exports/illustrations/`. Die Angaben "Master unter
+`sources/illustrations/…`, Kopie in `exports/…`" in den Nachtraegen oben gelten damit nicht mehr.

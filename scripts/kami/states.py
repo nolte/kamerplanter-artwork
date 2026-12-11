@@ -28,7 +28,7 @@ from compose import (
 )
 from features import CURIOUS, OPEN_L, OPEN_R, WAVE_UP_L, WAVE_UP_R
 
-OUT_DIR = ROOT / "sources/illustrations"
+OUT_DIR = ROOT / "exports/illustrations"
 SQUARE, WIDE = (1024, 1024), (1024, 768)
 
 

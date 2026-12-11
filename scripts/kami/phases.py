@@ -36,7 +36,7 @@ from compose import (
 )
 from features import WAVE_UP_L, WAVE_UP_R, storage_jar
 
-OUT_DIR = ROOT / "sources/illustrations/phases"
+OUT_DIR = ROOT / "exports/illustrations/phases"
 SIZE = 1024
 SOIL = (515, 562)  # where the plant leaves the soil, local KAMI coordinates
 CENTER = Placement(512, scale=0.92, baseline=930)

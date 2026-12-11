@@ -13,7 +13,7 @@
 
 > **Umsetzung (2026-12):** Die Serie wird nicht mehr generiert, sondern als Vektor aus dem
 > Grundbild `characters/kami/reference/base/kami-base.svg` zusammengesetzt
-> (`scripts/kami/features.py` → `sources/illustrations/features/feature-kami-<name>.svg`,
+> (`scripts/kami/features.py` → `exports/illustrations/features/feature-kami-<name>.svg`,
 > 1024×768). Die Szenen unten bleiben die inhaltliche Vorgabe. Abweichungen nach §11.2:
 > Bauhelm schraeg am Topfrand statt auf den Blaettern, Schuerze statt Laborkittel, Vlies nur um
 > die untere Topfhaelfte; Kami haelt keinen "Daumen hoch" (Kugelhaende), sondern hebt den Arm.

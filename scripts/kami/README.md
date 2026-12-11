@@ -200,11 +200,11 @@ specify and is out of this pipeline's scope:
    a detailed SVG with a `viewBox`:
 
    ```bash
-   uv run python scripts/kami/vectorize.py .render/kami/<id>.png --out sources/illustrations/<group>/<name>.svg
+   uv run python scripts/kami/vectorize.py .render/kami/<id>.png --out exports/illustrations/<group>/<name>.svg
    ```
 
    The same tool cleaned the shipped illustrations under `exports/illustrations/`.
-3. Place the approved master under the job's `out:` path in `sources/`.
+3. Place the approved result under the job's `out:` path.
 4. Wiring the asset into a consuming application (in `kamerplanter`: barrel
    `index.ts`, `Sidebar.tsx`, `manifest.json`, `KAMI_PHASE_IMAGES`, …) happens in that
    repository.
@@ -222,7 +222,7 @@ uv run python scripts/kami/leaves.py
 `errors.py` composes the nine HTTP error illustrations of
 `prompts/illustration-kami-http-errors.md` from the same base: leaf pose, emotion face, two
 drawn arms and a hand-drawn prop per status code. It writes
-`sources/illustrations/errors/error-<status>.svg` (1024×768, transparent); no FLUX job is
+`exports/illustrations/errors/error-<status>.svg` (1024×768, transparent); no FLUX job is
 involved:
 
 ```bash
@@ -231,13 +231,12 @@ uv run python scripts/kami/errors.py [--only 404,500]
 
 `features.py` does the same for the 22 feature illustrations
 (`prompts/feature-kami-kernfunktionen.md`, `prompts/feature-kami-fachmodule.md`) and writes
-`sources/illustrations/features/feature-kami-<name>.svg`. Both build on `compose.py`, which holds
-the KAMI builder (base + leaf pose + face + arms), the emotion faces and shared props. Copy the
-results to `exports/illustrations/` after a change:
+`exports/illustrations/features/feature-kami-<name>.svg`. Both build on `compose.py`, which holds
+the KAMI builder (base + leaf pose + face + arms), the emotion faces and shared props. All four
+scripts write straight into `exports/illustrations/`; there is no second copy to keep in sync:
 
 ```bash
 uv run python scripts/kami/features.py [--only dashboard,care]
-cp sources/illustrations/features/*.svg exports/illustrations/features/
 ```
 
 `phases.py` composes the 16 growth-phase images (`prompts/timeline-kami-phase*.md`) as squares
@@ -246,7 +245,6 @@ leaves of the base drawing (`kami(..., foliage=...)`), pot, face and arms stay.
 
 ```bash
 uv run python scripts/kami/phases.py [--only germination,flowering]
-cp sources/illustrations/phases/*.svg exports/illustrations/phases/
 ```
 
 `states.py` composes the five state images and the onboarding welcome hero
@@ -255,8 +253,6 @@ Motifs shown at <= 180 px are square, hero motifs 4:3:
 
 ```bash
 uv run python scripts/kami/states.py [--only empty,loading]
-cp sources/illustrations/states/*.svg exports/illustrations/states/
-cp sources/illustrations/onboarding/*.svg exports/illustrations/onboarding/
 ```
 
 ## Logo & app-icons come from brand/, not FLUX

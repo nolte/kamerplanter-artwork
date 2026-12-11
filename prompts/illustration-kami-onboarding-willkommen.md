@@ -13,7 +13,7 @@
 
 > **Umsetzung (2026-12):** Das Motiv wird nicht mehr generiert, sondern als Vektor aus dem
 > Grundbild `characters/kami/reference/base/kami-base.svg` zusammengesetzt
-> (`scripts/kami/states.py` → `sources/illustrations/states/` bzw. `onboarding/`). Motive fuer
+> (`scripts/kami/states.py` → `exports/illustrations/states/` bzw. `onboarding/`). Motive fuer
 > ≤180 px sind quadratisch (1024×1024), Hero-Motive 4:3 (1024×768). Die Beschreibung unten
 > bleibt die inhaltliche Vorgabe.
 
