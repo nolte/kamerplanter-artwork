@@ -11,6 +11,9 @@
 > Grundbild `characters/kami/reference/base/kami-base.svg` zusammengesetzt
 > (`scripts/kami/errors.py` → `exports/illustrations/errors/error-<status>.svg`). Die Szenen
 > unten bleiben die inhaltliche Vorgabe; die Prompts dienen nur noch als Beschreibung.
+> Seit 2026-12-11 im 3D-Look: Kami aus `kami-base-3d.svg` (mehr Konturen, Licht- und
+> Schattenverlaeufe, Kontaktschatten), die Requisiten mit derselben Licht-/Schattenauflage. Das
+> ist eine bewusste Ausnahme von §8 (keine Verlaeufe, kein Bodenschatten) fuer alle komponierten Serien.
 > Abweichung: Den Bauhelm (503) traegt Kami nach §11.2 Regel 4 schraeg am Topfrand, nicht auf
 > den Blaettern; bei 502 liegen die Stecker rechts neben Kami, statt in beiden Haenden.
 

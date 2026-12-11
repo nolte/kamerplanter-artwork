@@ -15,6 +15,7 @@ from pathlib import Path
 
 import leaves
 from compose import (
+    ground,
     g,
     outlined,
     plant_leaf,
@@ -537,7 +538,7 @@ def lightbulb(x: float, y: float, s: float = 1.0) -> str:
 
 def scene_dashboard() -> str:
     place = Placement(290)
-    return whiteboard() + kami("proud", HIP_L, Arm((770, 720), (840, 660), (890, 610)), pose("aufrecht"), place)
+    return ground(740, 150) + whiteboard() + kami("proud", HIP_L, Arm((770, 720), (840, 660), (890, 610)), pose("aufrecht"), place)
 
 
 def scene_care() -> str:
@@ -557,7 +558,7 @@ def scene_calendar() -> str:
 def scene_plants() -> str:
     place = Placement(512)
     return (
-        mini_pot(170, BASELINE, 1.05, "bushy") + mini_pot(860, BASELINE, 1.05, "flower")
+        ground(170, 68) + ground(860, 68) + mini_pot(170, BASELINE, 1.05, "bushy") + mini_pot(860, BASELINE, 1.05, "flower")
         + kami("joyful", OPEN_L, OPEN_R, pose("gespreizt"), place)
     )
 
@@ -572,7 +573,7 @@ def scene_tasks() -> str:
 def scene_masterdata() -> str:
     place = Placement(300)
     right = Arm((760, 750), (820, 790), (868, 820))
-    return book(680, BASELINE - 10, 1.05, "flower") + kami("proud", REST_L, right, pose("entspannt"), place, extra=glasses())
+    return ground(680, 224) + book(680, BASELINE - 10, 1.05, "flower") + kami("proud", REST_L, right, pose("entspannt"), place, extra=glasses())
 
 
 def scene_locations() -> str:
@@ -584,7 +585,7 @@ def scene_fertilizer() -> str:
     place = Placement(330)
     right = Arm((760, 730), (830, 690), (860, 640))
     hx, hy = place.to_scene(right.hand)
-    return fertilizer_bottle(800) + kami("amazed", REST_L, right, pose("gespreizt"), place, extra=apron()) + test_tube(hx, hy)
+    return ground(800, 84) + fertilizer_bottle(800) + kami("amazed", REST_L, right, pose("gespreizt"), place, extra=apron()) + test_tube(hx, hy)
 
 
 def scene_ipm() -> str:
@@ -602,20 +603,20 @@ def scene_ipm() -> str:
 def scene_harvest() -> str:
     place = Placement(330)
     sparks = "".join(sparkle(x, y, r) for x, y, r in [(130, 180, 22), (540, 120, 18), (630, 330, 16), (900, 330, 20), (110, 470, 14)])
-    return basket(760) + kami("joyful", WAVE_UP_L, WAVE_UP_R, pose("gespreizt"), place) + sparks
+    return ground(760, 120) + basket(760) + kami("joyful", WAVE_UP_L, WAVE_UP_R, pose("gespreizt"), place) + sparks
 
 
 def scene_planting_runs() -> str:
     place = Placement(250)
     return (
-        "".join(mini_pot(x, BASELINE, 0.78, "seedling") for x in (560, 720, 880))
+        "".join(ground(x, 55) + mini_pot(x, BASELINE, 0.78, "seedling") for x in (560, 720, 880))
         + kami("proud", REST_L, WAVE_UP_R, pose("aufrecht"), place)
     )
 
 
 def scene_tanks() -> str:
     place = Placement(300, tilt=-4)
-    return water_tank(780) + kami("amazed", REST_L, WAVE_UP_R, pose("aufrecht"), place) + sparkle(560, 160, 18, "#4fc3f7")
+    return ground(780, 134) + water_tank(780) + kami("amazed", REST_L, WAVE_UP_R, pose("aufrecht"), place) + sparkle(560, 160, 18, "#4fc3f7")
 
 
 def scene_aquaponik() -> str:
@@ -624,7 +625,7 @@ def scene_aquaponik() -> str:
     px, py = place.to_scene((700, 560))
     return (
         pipe(f"M780 {BASELINE - 210} C780 {BASELINE - 330} {px + 120} {py - 160} {px + 10} {py - 40}")
-        + tank + kami("energetic", FLEX_L, FLEX_R, pose("steif"), place)
+        + ground(750, 160) + tank + kami("energetic", FLEX_L, FLEX_R, pose("steif"), place)
         + water_drop(px - 4, py - 10, 1.0)
     )
 
@@ -656,12 +657,12 @@ def scene_ki_recognition() -> str:
 def scene_post_harvest() -> str:
     place = Placement(300)
     right = Arm((760, 720), (830, 640), (880, 600))
-    return drying_line() + storage_jar(780) + kami("peaceful", REST_L, right, pose("entspannt"), place)
+    return drying_line() + ground(780, 104) + storage_jar(780) + kami("peaceful", REST_L, right, pose("entspannt"), place)
 
 
 def scene_propagation() -> str:
     place = Placement(300)
-    return cutting_glass(780) + kami("energetic", FLEX_L, FLEX_R, pose("steif"), place)
+    return ground(780, 76) + cutting_glass(780) + kami("energetic", FLEX_L, FLEX_R, pose("steif"), place)
 
 
 def scene_ueberwinterung() -> str:
@@ -673,14 +674,14 @@ def scene_ueberwinterung() -> str:
 def scene_inventree() -> str:
     place = Placement(290)
     right = Arm((760, 750), (820, 760), (866, 760))
-    return crate(770) + kami("happy", REST_L, right, pose("aufrecht"), place)
+    return ground(770, 164) + crate(770) + kami("happy", REST_L, right, pose("aufrecht"), place)
 
 
 def scene_glossar() -> str:
     place = Placement(300)
     right = Arm((760, 750), (820, 790), (868, 820))
     lx, ly = place.to_scene((240, 160))
-    return book(690, BASELINE - 10, 1.05, "leaf") + kami("happy", REST_L, right, pose("aufrecht"), place) + lightbulb(lx, ly, 1.0)
+    return ground(690, 224) + book(690, BASELINE - 10, 1.05, "leaf") + kami("happy", REST_L, right, pose("aufrecht"), place) + lightbulb(lx, ly, 1.0)
 
 
 SCENES = {

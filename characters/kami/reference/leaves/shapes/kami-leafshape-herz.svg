@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  KAMI base image, rich variant with a light 3D effect (emotion "happy", light mode).
+  kami-base-rich.svg plus translucent light/shade gradients over the flat colours: the pot and
+  rim read as a cylinder, the leaves curve, stem and hands are round, the eyes have depth, the
+  soil sinks into the pot, and a soft contact shadow grounds the pot.
+  Deliberately breaks KAMI-CHARACTER-REFERENCE §8 (no gradients, no ground shadow): a
+  presentation variant, not a template for the composed illustrations.
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <title>Kami – Blattform herzfoermig (Philodendron, Pothos)</title>
+  <defs>
+    <path id="leaf-shape" d="M468.0 388.0 C466.5 394.1 465.6 412.4 458.8 424.5 C451.9 436.6 441.2 454.2 427.0 460.5 C412.7 466.8 392.5 467.7 373.3 462.2 C354.2 456.6 331.3 446.2 312.0 427.0 C292.7 407.8 272.6 378.2 257.3 346.8 C242.0 315.5 229.3 271.5 220.1 238.8 C210.9 206.2 206.9 174.1 202.2 151.0 C197.5 127.9 193.7 108.5 192.0 100.0 L192.0 100.0 C200.4 102.1 219.6 106.7 242.5 112.4 C265.4 118.0 297.3 123.4 329.5 134.0 C361.7 144.5 405.2 159.1 435.8 175.7 C466.5 192.4 495.2 213.7 513.6 233.8 C532.0 253.9 541.4 277.2 546.1 296.6 C550.9 315.9 549.0 336.1 542.2 350.1 C535.3 364.0 517.2 374.0 504.8 380.3 C492.5 386.6 474.1 386.7 468.0 388.0 Z"/>
+    <clipPath id="leaf-clip"><use href="#leaf-shape"/></clipPath>
+    <path id="body-shape" d="M326 640 L704 640 L669 878 Q664 905 637 905 L393 905 Q366 905 361 878 Z"/>
+    <clipPath id="body-clip"><use href="#body-shape"/></clipPath>
+    <path id="body-shade" d="M640 640 C668 745 640 850 530 905 L740 905 L740 640 Z"/>
+    <clipPath id="body-shade-clip"><use href="#body-shade"/></clipPath>
+    <path id="rim-front" d="M290 553 L290 612 C290 634 300 646 322 650 Q515 676 708 650 C730 646 740 634 740 612 L740 553 Z"/>
+    <clipPath id="rim-clip"><use href="#rim-front"/></clipPath>
+    <ellipse id="opening" cx="515" cy="553" rx="198" ry="27"/>
+    <clipPath id="opening-clip"><use href="#opening"/></clipPath>
+
+    <g id="leaf">
+      <use href="#leaf-shape" fill="#4caf50"/>
+      <g clip-path="url(#leaf-clip)"><path d="M468.0 388.0 C479.0 359.1 536.1 252.7 533.8 214.5 C531.4 176.2 485.9 173.8 453.7 158.6 C421.5 143.4 375.0 131.8 340.5 123.5 C305.9 115.1 271.3 112.4 246.6 108.5 C221.8 104.6 201.1 101.4 192.0 100.0 L192.0 100.0 C215.0 124.0 284.0 196.0 330.0 244.0 C376.0 292.0 445.0 364.0 468.0 388.0 Z" fill="#66bb6a"/><path d="M457.2 365.2 C461.9 347.8 493.1 288.4 485.4 260.8 C477.6 233.3 439.4 218.4 410.8 199.7 C382.3 181.0 343.2 162.3 314.2 148.6 C285.2 135.0 249.8 122.9 236.9 117.8 L225.4 123.3 C244.2 142.0 300.0 195.4 338.6 235.7 C377.3 276.0 437.4 343.6 457.2 365.2 Z" fill="#81c784"/><path d="M468.0 388.0 C438.6 397.7 329.9 450.3 291.8 446.3 C253.7 442.3 253.2 396.8 239.4 364.0 C225.6 331.1 216.0 284.2 209.1 249.3 C202.3 214.5 201.0 179.8 198.2 154.9 C195.3 130.0 193.0 109.1 192.0 100.0 L192.0 100.0 C195.2 107.1 202.5 123.1 211.3 142.3 C220.1 161.5 230.3 187.6 244.7 215.2 C259.1 242.9 278.7 280.3 297.5 308.3 C316.2 336.4 328.9 370.3 357.4 383.5 C385.8 396.8 449.6 387.3 468.0 388.0 Z" fill="#43a047"/><path d="M468.0 388.0 C438.6 397.7 329.9 450.3 291.8 446.3 C253.7 442.3 248.2 377.7 239.4 364.0 L245.9 357.8 C259.6 366.8 291.1 406.5 328.1 411.5 C365.2 416.6 444.7 391.9 468.0 388.0 Z" fill="#2e7d32"/><ellipse cx="192.0" cy="100.0" rx="27.9" ry="27.9" fill="#aed581"/><path d="M457.2 276.8 C448.2 268.9 422.2 244.1 403.2 229.1 C384.2 214.1 362.5 199.9 343.3 187.1 C324.0 174.3 296.8 158.0 287.5 152.1" fill="none" stroke="#e8f5e9" stroke-width="4" stroke-linecap="round"/><path d="M326.1 413.5 C316.7 400.4 286.2 365.2 269.8 334.9 C253.4 304.5 238.5 262.6 227.7 231.5 C216.9 200.4 208.8 162.2 205.0 148.3" fill="none" stroke="#2e7d32" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M499.5 247.3 C486.8 237.4 452.9 205.4 423.3 187.7 C393.7 170.0 352.5 153.4 321.9 141.3 C291.3 129.2 253.4 119.4 239.7 115.1" fill="none" stroke="#c8f7c5" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><g fill="none" stroke-linecap="round"><g stroke="#2e7d32" stroke-width="4"><path d="M418.3 336.2 C421.9 327.2 434.5 299.5 440.0 282.3 C445.5 265.0 449.3 241.1 451.2 232.8"/><path d="M418.3 336.2 C409.2 339.4 381.0 350.8 363.6 355.5 C346.1 360.2 322.0 363.1 313.7 364.6"/><path d="M374.2 290.1 C377.1 281.8 387.5 256.2 391.7 240.1 C396.0 224.1 398.4 201.5 399.7 193.8"/><path d="M374.2 290.1 C365.7 292.6 339.7 301.9 323.5 305.5 C307.3 309.1 284.6 310.5 276.9 311.5"/><path d="M330.0 244.0 C331.5 237.0 337.3 215.8 339.0 202.2 C340.8 188.6 340.0 169.0 340.2 162.4"/><path d="M330.0 244.0 C323.0 245.2 301.5 250.1 287.8 251.3 C274.2 252.4 254.7 250.8 248.0 250.7"/><path d="M285.8 197.9 C285.6 192.6 286.0 176.6 284.6 165.9 C283.2 155.3 278.7 139.3 277.6 134.0"/><path d="M285.8 197.9 C280.5 197.5 264.5 197.2 253.9 195.3 C243.4 193.5 227.6 188.3 222.3 186.9"/><path d="M247.2 157.6 C245.3 153.9 240.2 143.1 235.8 135.4 C231.3 127.7 223.1 115.3 220.6 111.3"/><path d="M247.2 157.6 C243.6 155.5 233.0 150.0 225.5 145.2 C218.0 140.5 206.0 131.7 202.1 129.0"/></g><g stroke="#a5d6a7" stroke-width="2"><path d="M418.5 329.4 C421.6 321.1 432.7 294.6 437.2 279.4 C441.7 264.2 444.1 245.2 445.5 238.3"/><path d="M374.3 283.3 C376.7 275.6 385.6 251.3 389.0 237.2 C392.3 223.1 393.6 205.1 394.6 198.7"/><path d="M330.1 237.2 C331.2 230.9 335.3 211.2 336.3 199.3 C337.3 187.4 336.4 171.6 336.4 166.1"/><path d="M286.0 191.2 C285.3 186.5 283.6 172.2 281.9 163.1 C280.1 153.9 276.4 140.7 275.3 136.2"/><path d="M247.3 150.8 C245.0 147.8 237.6 139.0 233.0 132.5 C228.4 126.1 222.0 115.5 219.8 112.0"/></g></g></g>
+      <use href="#leaf-shape" fill="url(#g-leaf)"/>
+      <path d="M463.9 383.7 C442.7 363.9 375.5 305.9 336.6 265.3 C297.7 224.7 248.3 161.1 230.6 140.3" fill="none" stroke="#1b5e20" stroke-width="6" stroke-linecap="round"/>
+      <path d="M457.7 370.3 C438.2 352.1 376.5 297.9 340.9 261.2 C305.3 224.4 260.1 168.2 244.0 149.6" fill="none" stroke="#c8f7c5" stroke-width="2.5" stroke-linecap="round"/>
+      <use href="#leaf-shape" fill="none" stroke="#1b5e20" stroke-width="9" stroke-linejoin="round"/>
+    </g>
+    <!-- 3D: soft light and shade laid over the flat colours -->
+    <linearGradient id="g-cylinder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="0.18" stop-color="#ffffff" stop-opacity="0.30"/>
+      <stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.66" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.32"/>
+    </linearGradient>
+    <linearGradient id="g-body-vertical" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.18"/>
+      <stop offset="0.25" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="0.85" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.2"/>
+    </linearGradient>
+    <radialGradient id="g-rimtop" cx="0.4" cy="0.75" r="0.7">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.25"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="g-hollow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000000" stop-opacity="0.45"/>
+      <stop offset="0.55" stop-color="#000000" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="g-leaf" cx="0.62" cy="0.32" r="0.78">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.32"/>
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="0.72" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.3"/>
+    </radialGradient>
+    <linearGradient id="g-stem" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.35"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </linearGradient>
+    <radialGradient id="g-ball" cx="0.35" cy="0.3" r="0.75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.35"/>
+    </radialGradient>
+    <radialGradient id="g-eye" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#90a4ae" stop-opacity="0.55"/>
+      <stop offset="0.5" stop-color="#90a4ae" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g-contact">
+      <stop offset="0" stop-color="#1b5e20" stop-opacity="0.32"/>
+      <stop offset="0.6" stop-color="#1b5e20" stop-opacity="0.14"/>
+      <stop offset="1" stop-color="#1b5e20" stop-opacity="0"/>
+    </radialGradient>
+    <!-- light zones of the pot, following its round form -->
+    <clipPath id="pot-lit"><path d="M280 630 L368 630 C356 720 360 820 384 915 L280 915 Z"/></clipPath>
+    <clipPath id="pot-shade"><path d="M632 630 C652 740 642 830 604 915 L760 915 L760 630 Z"/></clipPath>
+    <clipPath id="pot-core"><path d="M680 630 C694 740 680 840 644 915 L760 915 L760 630 Z"/></clipPath>
+    <clipPath id="rim-lit"><path d="M280 540 L324 540 C314 580 314 620 326 660 L280 660 Z"/></clipPath>
+    <clipPath id="rim-shade"><path d="M652 540 C670 580 676 620 672 660 L760 660 L760 540 Z"/></clipPath>
+    <clipPath id="rim-core"><path d="M698 540 C712 580 716 620 710 660 L760 660 L760 540 Z"/></clipPath>
+  </defs>
+
+  <!-- CONTACT SHADOW (3D variant) -->
+  <ellipse cx="515" cy="912" rx="250" ry="30" fill="url(#g-contact)"/>
+
+  <!-- ARMS (behind the pot, attached at eye height) -->
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#1b5e20" stroke-width="12">
+      <path d="M340 736 C314 768 300 806 296 842"/>
+      <path d="M690 736 C716 768 730 806 734 842"/>
+    </g>
+    <g stroke="#2e7d32" stroke-width="4">
+      <path d="M336 744 C314 772 303 804 299 834"/>
+      <path d="M694 744 C716 772 727 804 731 834"/>
+    </g>
+  </g>
+  <g fill="#1b5e20"><circle cx="294" cy="858" r="22"/><circle cx="736" cy="858" r="22"/></g>
+  <g fill="#2e7d32"><circle cx="290" cy="853" r="14"/><circle cx="732" cy="853" r="14"/></g>
+  <g fill="#43a047"><circle cx="286" cy="849" r="7"/><circle cx="728" cy="849" r="7"/></g>
+  <g fill="#c8f7c5"><circle cx="284" cy="847" r="2.5"/><circle cx="726" cy="847" r="2.5"/></g>
+  <g fill="url(#g-ball)"><circle cx="294" cy="858" r="22"/><circle cx="736" cy="858" r="22"/></g>
+
+  <!-- POT BODY -->
+  <use href="#body-shape" fill="#8d6e63"/>
+  <g clip-path="url(#body-clip)">
+    <!-- raised bands, curved with the pot -->
+    <path d="M290 694 Q515 736 740 694 L740 736 Q515 778 290 736 Z" fill="#a1887f"/><path d="M290 790 Q515 832 740 790 L740 830 Q515 872 290 830 Z" fill="#a1887f"/>
+    <g fill="none" stroke="#c4b2ab" stroke-width="3"><path d="M290 699 Q515 741 740 699"/><path d="M290 795 Q515 837 740 795"/></g>
+    <!-- lit flank -->
+    <g clip-path="url(#pot-lit)">
+      <rect x="280" y="630" width="120" height="290" fill="#a68e85"/>
+      <path d="M290 694 Q515 736 740 694 L740 736 Q515 778 290 736 Z" fill="#bcaaa4"/><path d="M290 790 Q515 832 740 790 L740 830 Q515 872 290 830 Z" fill="#bcaaa4"/>
+    </g>
+    <!-- shadow side and core shadow -->
+    <g clip-path="url(#pot-shade)">
+      <rect x="600" y="630" width="160" height="290" fill="#6d4c41"/>
+      <path d="M290 694 Q515 736 740 694 L740 736 Q515 778 290 736 Z" fill="#87726b"/><path d="M290 790 Q515 832 740 790 L740 830 Q515 872 290 830 Z" fill="#87726b"/>
+    </g>
+    <g clip-path="url(#pot-core)">
+      <rect x="640" y="630" width="120" height="290" fill="#5d4037"/>
+      <path d="M290 694 Q515 736 740 694 L740 736 Q515 778 290 736 Z" fill="#6d4c41"/><path d="M290 790 Q515 832 740 790 L740 830 Q515 872 290 830 Z" fill="#6d4c41"/>
+    </g>
+    <!-- shadow line under each band -->
+    <g fill="none" stroke="#5d4037" stroke-width="4"><path d="M290 736 Q515 778 740 736"/><path d="M290 830 Q515 872 740 830"/></g>
+    <!-- bounce light along the right edge -->
+    <path d="M699 650 L691 650 L662 884 L670 884 Z" fill="#7a5a4f"/>
+    <!-- clay grain -->
+    <g fill="#7a5a4f">
+      <circle cx="420" cy="676" r="3"/><circle cx="560" cy="672" r="2.5"/><circle cx="610" cy="684" r="3"/>
+      <circle cx="404" cy="852" r="3"/><circle cx="470" cy="862" r="2.5"/><circle cx="560" cy="858" r="3"/>
+      <circle cx="606" cy="846" r="2.5"/><circle cx="508" cy="846" r="2"/>
+    </g>
+    <g fill="#a1887f">
+      <circle cx="468" cy="680" r="2.5"/><circle cx="430" cy="866" r="2"/><circle cx="532" cy="864" r="2.5"/><circle cx="584" cy="676" r="2"/>
+    </g>
+    <!-- foot band -->
+    <path d="M330 868 Q515 892 720 868 L720 910 L330 910 Z" fill="#6d4c41"/>
+    <g clip-path="url(#pot-lit)"><path d="M330 868 Q515 892 720 868 L720 910 L330 910 Z" fill="#87726b"/></g>
+    <g clip-path="url(#pot-core)"><path d="M330 868 Q515 892 720 868 L720 910 L330 910 Z" fill="#4e342e"/></g>
+    <path d="M350 870 Q515 893 680 870" fill="none" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>
+    <!-- shadow cast by the rim -->
+    <path d="M300 640 L740 640 L740 664 Q515 690 300 664 Z" fill="#6d4c41"/>
+    <path d="M300 640 L740 640 L740 652 Q515 678 300 652 Z" fill="#5d4037"/>
+    <!-- glaze streaks on the lit side -->
+    <g fill="none" stroke="#d7ccc8" stroke-linecap="round">
+      <path d="M388 690 C384 718 383 742 384 762" stroke-width="9"/>
+      <path d="M387 784 C388 800 390 814 393 826" stroke-width="7"/>
+      <path d="M404 692 L402 708" stroke-width="4"/>
+    </g>
+  </g>
+  <use href="#body-shape" fill="url(#g-cylinder)"/>
+  <use href="#body-shape" fill="url(#g-body-vertical)"/>
+  <use href="#body-shape" fill="none" stroke="#1b5e20" stroke-width="9" stroke-linejoin="round"/>
+
+  <!-- FACE (on the pot) -->
+  <g fill="#000000"><circle cx="447" cy="742" r="27"/><circle cx="588" cy="742" r="27"/></g>
+  <g fill="url(#g-eye)"><circle cx="447" cy="742" r="27"/><circle cx="588" cy="742" r="27"/></g>
+  <g fill="#37474f">
+    <path d="M424 752 A24 24 0 0 0 470 752 A30 22 0 0 1 424 752 Z"/>
+    <path d="M565 752 A24 24 0 0 0 611 752 A30 22 0 0 1 565 752 Z"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="438" cy="732" r="9"/><circle cx="456" cy="752" r="4"/><circle cx="452" cy="728" r="2.5"/>
+    <circle cx="579" cy="732" r="9"/><circle cx="597" cy="752" r="4"/><circle cx="593" cy="728" r="2.5"/>
+  </g>
+  <path d="M492 770 Q517 796 543 770" fill="none" stroke="#1b5e20" stroke-width="7" stroke-linecap="round"/>
+  <g fill="none" stroke="#6d4c41" stroke-width="3" stroke-linecap="round">
+    <path d="M486 764 q-4 4 -3 9"/><path d="M549 764 q4 4 3 9"/>
+  </g>
+
+  <!-- RIM -->
+  <use href="#rim-front" fill="#8d6e63"/>
+  <g clip-path="url(#rim-clip)">
+    <g clip-path="url(#rim-lit)"><rect x="280" y="540" width="60" height="120" fill="#a68e85"/></g>
+    <g clip-path="url(#rim-shade)"><rect x="640" y="540" width="120" height="120" fill="#6d4c41"/></g>
+    <g clip-path="url(#rim-core)"><rect x="690" y="540" width="70" height="120" fill="#5d4037"/></g>
+    <!-- rounded lower edge of the rim turning away from the light -->
+    <path d="M290 626 Q515 652 740 626 L740 680 L290 680 Z" fill="#6d4c41"/>
+    <g clip-path="url(#rim-lit)"><path d="M290 626 Q515 652 740 626 L740 680 L290 680 Z" fill="#87726b"/></g>
+    <g clip-path="url(#rim-core)"><path d="M290 626 Q515 652 740 626 L740 680 L290 680 Z" fill="#4e342e"/></g>
+    <!-- light catching the upper edge of the rim front -->
+    <path d="M300 568 Q515 594 730 568" fill="none" stroke="#a1887f" stroke-width="6"/>
+    <path d="M336 584 Q420 598 500 602" fill="none" stroke="#d7ccc8" stroke-width="6" stroke-linecap="round"/>
+    <path d="M520 604 L540 604" fill="none" stroke="#d7ccc8" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <use href="#rim-front" fill="url(#g-cylinder)"/>
+  <use href="#rim-front" fill="none" stroke="#1b5e20" stroke-width="9" stroke-linejoin="round"/>
+  <!-- rim top surface: lit front, shaded back inside -->
+  <ellipse cx="515" cy="553" rx="225" ry="38" fill="#a1887f" stroke="#1b5e20" stroke-width="9"/>
+  <path d="M296 556 A220 34 0 0 0 734 556 A206 30 0 0 1 296 556 Z" fill="#bcaaa4"/>
+  <path d="M300 548 A214 30 0 0 1 730 548 A200 24 0 0 0 300 548 Z" fill="#8d6e63"/>
+  <path d="M330 568 C400 582 450 586 500 588" fill="none" stroke="#d7ccc8" stroke-width="6" stroke-linecap="round"/>
+  <ellipse cx="515" cy="553" rx="220" ry="34" fill="url(#g-rimtop)"/>
+
+  <!-- OPENING: pot filled with soil up to just below the rim -->
+  <use href="#opening" fill="#795548"/>
+  <g clip-path="url(#opening-clip)">
+    <!-- thin strip of inner wall at the back, soil shade below it -->
+    <path d="M317 553 A198 27 0 0 1 713 553 A198 21 0 0 0 317 553 Z" fill="#6d4c41"/>
+    <path d="M322 556 A193 21 0 0 1 708 556 A193 15 0 0 0 322 556 Z" fill="#66473c"/>
+    <!-- lighter, slightly heaped surface -->
+    <path d="M360 562 C400 550 450 547 515 548 C580 547 636 551 676 562 C630 570 580 574 515 574 C450 574 400 571 360 562 Z" fill="#967a70"/>
+    <path d="M402 560 C440 554 480 552 515 553 C470 557 436 560 402 560 Z" fill="#a68e85"/>
+    <!-- darker clods and furrows -->
+    <g fill="#66473c">
+      <path d="M392 568 q10 -6 22 -2 q-8 6 -22 2 Z"/>
+      <path d="M612 570 q12 -7 26 -1 q-12 6 -26 1 Z"/>
+      <path d="M548 562 q8 -4 18 -1 q-8 4 -18 1 Z"/>
+      <ellipse cx="452" cy="566" rx="9" ry="4"/>
+      <ellipse cx="660" cy="557" rx="7" ry="3"/>
+      <ellipse cx="364" cy="554" rx="7" ry="3"/>
+      <circle cx="430" cy="556" r="4"/>
+      <circle cx="584" cy="555" r="4"/>
+      <circle cx="634" cy="561" r="3.5"/>
+      <circle cx="476" cy="571" r="3.5"/>
+      <circle cx="342" cy="560" r="3"/>
+      <circle cx="688" cy="560" r="3"/>
+    </g>
+    <!-- crumbs catching the light -->
+    <g fill="#b6a29b">
+      <circle cx="420" cy="562" r="3.5"/>
+      <circle cx="465" cy="553" r="3"/>
+      <circle cx="568" cy="568" r="3.5"/>
+      <circle cx="600" cy="558" r="3"/>
+      <circle cx="646" cy="566" r="3"/>
+      <circle cx="380" cy="557" r="3"/>
+      <ellipse cx="540" cy="551" rx="5" ry="2.5"/>
+    </g>
+    <!-- perlite grains and a pebble -->
+    <g fill="#ffffff" stroke="#9e9e9e" stroke-width="2">
+      <circle cx="404" cy="564" r="4"/>
+      <circle cx="626" cy="553" r="3.5"/>
+      <circle cx="498" cy="572" r="3.5"/>
+    </g>
+    <ellipse cx="590" cy="566" rx="8" ry="5" fill="#bdbdbd" stroke="#9e9e9e" stroke-width="2"/>
+    <path d="M585 564 q4 -2 8 -1" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+    <!-- moss tufts, a bark chip and a second pebble -->
+    <g stroke="#33691e" stroke-width="2">
+      <ellipse cx="372" cy="566" rx="14" ry="5" fill="#7cb342"/>
+      <ellipse cx="380" cy="563" rx="6" ry="2.5" fill="#9ccc65" stroke="none"/>
+      <ellipse cx="664" cy="565" rx="11" ry="4" fill="#7cb342"/>
+      <ellipse cx="668" cy="563" rx="4" ry="1.8" fill="#9ccc65" stroke="none"/>
+    </g>
+    <path d="M430 574 l18 -7 l10 4 l-16 7 Z" fill="#a1887f" stroke="#4e342e" stroke-width="2" stroke-linejoin="round"/>
+    <ellipse cx="610" cy="548" rx="6" ry="3.5" fill="#d7ccc8" stroke="#9e9e9e" stroke-width="2"/>
+  </g>
+  <use href="#opening" fill="url(#g-hollow)"/>
+  <use href="#opening" fill="none" stroke="#1b5e20" stroke-width="6"/>
+
+  <!-- STEM -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g stroke="#1b5e20" stroke-width="26">
+      <path d="M515 566 C513 520 510 478 517 442"/>
+      <path d="M517 446 C504 414 488 394 462 374"/>
+      <path d="M517 446 C532 414 548 394 572 372"/>
+    </g>
+    <g stroke="#43a047" stroke-width="15">
+      <path d="M515 566 C513 520 510 478 517 442"/>
+      <path d="M517 446 C504 414 488 394 462 374"/>
+      <path d="M517 446 C532 414 548 394 572 372"/>
+    </g>
+    <g stroke="#7cc47f" stroke-width="4">
+      <path d="M510 548 C508 512 506 482 511 456"/>
+      <path d="M508 428 C500 414 490 404 476 392"/>
+    </g>
+    <path d="M520 470 C521 490 522 512 522 532" stroke="#2e7d32" stroke-width="4"/>
+    <path d="M523 540 C522 520 520 500 520 486" stroke="#1b5e20" stroke-width="3"/>
+    <path d="M512 520 C511 500 511 484 512 470" stroke="#c8f7c5" stroke-width="2"/>
+  </g>
+  <path d="M515 566 C513 520 510 478 517 442" fill="none" stroke="url(#g-stem)" stroke-width="15" stroke-linecap="round"/>
+  <!-- node ring and a closed bud at the fork -->
+  <path d="M506 452 Q517 460 528 452" fill="none" stroke="#2e7d32" stroke-width="4" stroke-linecap="round"/>
+  <path d="M517 446 C510 432 511 420 517 410 C523 420 524 432 517 446 Z" fill="#98ee99" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M517 440 C514 432 514 424 517 418" fill="none" stroke="#66bb6a" stroke-width="3" stroke-linecap="round"/>
+  <!-- soil heaped around the stem base -->
+  <path d="M484 570 C492 558 504 554 515 556 C526 554 538 558 546 570 C530 575 500 575 484 570 Z" fill="#795548"/>
+  <path d="M492 564 C500 559 508 558 514 559" fill="none" stroke="#967a70" stroke-width="3" stroke-linecap="round"/>
+  <path d="M484 570 C500 575 530 575 546 570" fill="none" stroke="#66473c" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- LEAVES -->
+  <use href="#leaf"/>
+  <use href="#leaf" transform="rotate(5 562 388) translate(1030 0) scale(-1 1)"/>
+</svg>

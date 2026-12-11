@@ -1,8 +1,13 @@
-"""Shared KAMI building blocks for composed vector illustrations (errors.py, features.py).
+"""Shared KAMI building blocks for the composed vector illustrations (errors, features, phases, states).
 
-KAMI is built from the base SVG (characters/kami/reference/base/kami-base.svg) with a leaf
-pose (leaves.py), an emotion face and two drawn arms, then placed in a 1024x768 scene. Flat
-palette fills only, outline #1b5e20, transparent background, no lettering.
+KAMI is built from the 3D base SVG (characters/kami/reference/base/kami-base-3d.svg: more
+contours, translucent light/shade gradients, contact shadow) with a leaf pose (leaves.py), an
+emotion face and two drawn arms, then placed in a 1024x768 scene. Palette fills, outline
+#1b5e20, transparent background, no lettering.
+
+`document()` gives every prop the same light: `with_depth()` lays a translucent light/shade
+overlay over each filled shape outside KAMI, and `ground()` adds a contact shadow under a
+standing prop. The gradients are a deliberate exception to reference §8 for all composed series.
 """
 
 from __future__ import annotations
@@ -23,6 +28,7 @@ BASELINE = 700  # scene y of the pot bottom
 EYE_L, EYE_R, MOUTH = (447, 742), (588, 742), (517, 775)
 SHOULDER_L, SHOULDER_R = (340, 736), (690, 736)
 POT_BOTTOM = (515, 905)
+BASE_3D = ROOT / "characters/kami/reference/base/kami-base-3d.svg"
 
 
 # ---------------------------------------------------------------- shapes
@@ -183,11 +189,16 @@ REST_R = Arm((716, 768), (730, 806), (736, 858))
 
 
 def arm_svg(shoulder: tuple[float, float], arm: Arm) -> str:
+    """Arm and ball hand as in kami-base-3d.svg (inner line, shaded sphere)."""
     (sx, sy), (ax, ay), (bx, by), (hx, hy) = shoulder, arm.c1, arm.c2, arm.hand
+    d = f"M{sx} {sy} C{ax} {ay} {bx} {by} {hx} {hy}"
     return (
-        line(f"M{sx} {sy} C{ax} {ay} {bx} {by} {hx} {hy}", 10)
-        + f'<circle cx="{hx}" cy="{hy}" r="21" fill="{OL}"/>'
-        + f'<circle cx="{hx - 7}" cy="{hy - 7}" r="6" fill="#2e7d32"/>'
+        line(d, 12) + line(d, 4, "#2e7d32")
+        + f'<circle cx="{hx}" cy="{hy}" r="22" fill="{OL}"/>'
+        + f'<circle cx="{hx - 4}" cy="{hy - 5}" r="14" fill="#2e7d32"/>'
+        + f'<circle cx="{hx - 8}" cy="{hy - 9}" r="7" fill="#43a047"/>'
+        + f'<circle cx="{hx - 10}" cy="{hy - 11}" r="2.5" fill="#c8f7c5"/>'
+        + f'<circle cx="{hx}" cy="{hy}" r="22" fill="url(#g-ball)"/>'
     )
 
 
@@ -229,17 +240,23 @@ def kami(
     extra: str = "",
     foliage: str | None = None,
 ) -> str:
-    """KAMI in the scene. `foliage` (local coordinates) replaces stem and leaves, e.g. for growth phases."""
-    svg = leaves.render(leaves.BASE.read_text(encoding="utf-8"), pose)
+    """KAMI in the scene. `foliage` (local coordinates) replaces stem and leaves, e.g. for growth phases.
+
+    `extra` and `foliage` get the prop light; the result is fenced by KAMI_START/KAMI_END so that
+    `document()` does not light KAMI a second time.
+    """
+    svg = leaves.render(BASE_3D.read_text(encoding="utf-8"), pose)
     svg = _between(svg, "  <!-- ARMS", "  <!-- POT BODY", "")
-    svg = _between(svg, "  <!-- FACE", "  <!-- RIM", f"  <!-- FACE -->\n  {FACES[face]}\n")
+    # glossy depth over the black eyes, as in the 3D base
+    face_svg = re.sub(r'(<circle [^>]*fill="#000000"/>)', lambda m: m[1] + m[1].replace('fill="#000000"', 'fill="url(#g-eye)"'), FACES[face])
+    svg = _between(svg, "  <!-- FACE", "  <!-- RIM", f"  <!-- FACE -->\n  {face_svg}\n")
     if foliage is not None:
-        svg = _between(svg, "  <!-- STEM", "  <!-- soil heaped", f"  <!-- FOLIAGE -->\n  {foliage}\n")
+        svg = _between(svg, "  <!-- STEM", "  <!-- soil heaped", f"  <!-- FOLIAGE -->\n  {with_depth(foliage)}\n")
         svg = svg[: svg.index("  <!-- LEAVES")] + "</svg>\n"
     body = svg[svg.index(">", svg.index("<svg")) + 1 : svg.rindex("</svg>")]
     body = re.sub(r"\s*<title>.*?</title>", "", body)
     arms = arm_svg(SHOULDER_L, left) + arm_svg(SHOULDER_R, right)
-    return f'<g transform="{place.transform}">{body}  {extra}{arms}\n</g>'
+    return f'{KAMI_START}<g transform="{place.transform}">{body}  {with_depth(extra)}{arms}\n</g>{KAMI_END}'
 
 
 def pose(name: str) -> leaves.Pose:
@@ -351,7 +368,50 @@ def wrench(x: float, y: float, s: float = 1.0, rot: float = 0, fill: str = "#9e9
     )
 
 
+# ---------------------------------------------------------------- 3D look for props
+
+DEPTH_DEFS = (
+    "<defs>"
+    '<linearGradient id="g-prop" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#ffffff" stop-opacity="0.34"/>'
+    '<stop offset="0.42" stop-color="#ffffff" stop-opacity="0"/>'
+    '<stop offset="0.62" stop-color="#000000" stop-opacity="0"/>'
+    '<stop offset="1" stop-color="#000000" stop-opacity="0.3"/>'
+    "</linearGradient>"
+    '<radialGradient id="g-ground">'
+    f'<stop offset="0" stop-color="{OL}" stop-opacity="0.3"/>'
+    f'<stop offset="0.6" stop-color="{OL}" stop-opacity="0.12"/>'
+    f'<stop offset="1" stop-color="{OL}" stop-opacity="0"/>'
+    "</radialGradient>"
+    "</defs>"
+)
+_FILLED = re.compile(r'<(path|circle|ellipse|rect|polygon)\b([^>]*?)\bfill="#[0-9a-fA-F]{3,6}"([^>]*?)/>')
+_STROKE_ATTRS = re.compile(r'\s+stroke(-[a-z]+)?="[^"]*"')
+
+
+def with_depth(fragment: str) -> str:
+    """Lay the g-prop light/shade over every filled shape, right after it (needs DEPTH_DEFS)."""
+    def overlay(m: re.Match) -> str:
+        attrs = _STROKE_ATTRS.sub("", m[2] + m[3])
+        return f'{m[0]}<{m[1]}{attrs} fill="url(#g-prop)"/>'
+    return _FILLED.sub(overlay, fragment)
+
+
+def ground(cx: float, rx: float, y: float = BASELINE) -> str:
+    """Soft contact shadow under a standing prop (needs DEPTH_DEFS)."""
+    return f'<ellipse cx="{cx:g}" cy="{y + 2:g}" rx="{rx:g}" ry="{rx * 0.08 + 6:g}" fill="url(#g-ground)"/>'
+
+
 # ---------------------------------------------------------------- document
+
+
+KAMI_START, KAMI_END = "<!-- KAMI -->", "<!-- /KAMI -->"
+_KAMI_BLOCK = re.compile(f"({re.escape(KAMI_START)}.*?{re.escape(KAMI_END)})", re.S)
+
+
+def lit(body: str) -> str:
+    """The prop light over every filled shape outside the KAMI blocks (which carry their own)."""
+    return "".join(part if part.startswith(KAMI_START) else with_depth(part) for part in _KAMI_BLOCK.split(body))
 
 
 def document(title: str, body: str, source: str, w: int = W, h: int = H) -> str:
@@ -359,7 +419,7 @@ def document(title: str, body: str, source: str, w: int = W, h: int = H) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f"<!-- {title}, generated by scripts/kami/{source} -->\n"
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">\n'
-        f"<title>{title}</title>\n{body}\n</svg>\n"
+        f"<title>{title}</title>\n{DEPTH_DEFS}{lit(body)}\n</svg>\n"
     )
 
 

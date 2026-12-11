@@ -1,6 +1,6 @@
 """Compose the HTTP error illustrations (prompts/illustration-kami-http-errors.md) as vectors.
 
-Each scene puts KAMI (compose.py) next to a hand-drawn prop.
+Each scene puts KAMI (compose.py, 3D look) next to a hand-drawn prop.
 
     uv run python scripts/kami/errors.py [--out-dir DIR] [--only 404,500]
 """
@@ -23,6 +23,7 @@ from compose import (
     SAGGING,
     bolt,
     document,
+    ground,
     helmet,
     kami,
     line,
@@ -285,21 +286,21 @@ def scene_400() -> str:
     place = Placement(340, tilt=-5)
     right = Arm((760, 736), (826, 690), (850, 612))
     hx, hy = place.to_scene(right.hand)
-    return paper(hx + 150, hy - 50, 1.3) + kami(
+    return (paper(hx + 150, hy - 50, 1.3)) + kami(
         "skeptical", Arm((296, 770), (300, 700), (366, 704)), right, pose("asymmetrisch"), place
     ) + question_mark(150, 150, 0.6, "#5c6bc0", -14)
 
 
 def scene_401() -> str:
     place = Placement(300)
-    return door() + kami(
+    return ground(755, 170) + door() + kami(
         "worried", Arm((270, 720), (258, 620), (300, 580)), REST_R, SAGGING, place
     )
 
 
 def scene_403() -> str:
     place = Placement(290)
-    return forbidden_sign() + kami(
+    return ground(790, 84) + forbidden_sign() + kami(
         "sad", REST_L, Arm((760, 732), (830, 700), (884, 692)), pose("haengend"), place
     )
 
@@ -315,9 +316,9 @@ def scene_404() -> str:
 
 
 def scene_408() -> str:
-    place = Placement(300, tilt=-8)
+    place = Placement(300, tilt=-8, baseline=BASELINE - 8)
     top_x, top_y = place.to_scene((560, 120))
-    return hourglass() + kami("sleeping", REST_L, REST_R, SAGGING, place) + zz(
+    return ground(790, 140) + hourglass() + kami("sleeping", REST_L, REST_R, SAGGING, place) + zz(
         top_x + 60, top_y + 20, 0.9
     ) + zz(top_x + 110, top_y - 40, 1.2) + zz(top_x + 175, top_y - 110, 1.55)
 
@@ -338,9 +339,9 @@ def scene_429() -> str:
 
 def scene_500() -> str:
     place = Placement(290)
-    return server() + kami(
+    return ground(762, 140) + server() + kami(
         "sad", REST_L, Arm((760, 744), (820, 720), (860, 712)), pose("haengend"), place
-    ) + warning(600, 220, 0.9, -12) + warning(930, 380, 0.8, 10) + warning(560, 470, 0.7, 6)
+    ) + (warning(600, 220, 0.9, -12) + warning(930, 380, 0.8, 10) + warning(560, 470, 0.7, 6))
 
 
 def scene_502() -> str:
@@ -355,7 +356,8 @@ def scene_502() -> str:
         + cable(f"M{pb[0] + 60:g} {pb[1]:g} C{pb[0] + 120:g} {pb[1] + 20:g} {pb[0] + 60:g} {BASELINE - 40:g} {pb[0] - 30:g} {BASELINE - 12:g}")
         + socket_connector(pb[0] - 4, pb[1], -1)
         + bolt((pa[0] + pb[0]) / 2 - 8, pa[1] - 6, 0.85, 10)
-        + line(f"M{pa[0] + 96:g} {pa[1] - 60:g} l14 -16 M{pb[0] - 96:g} {pb[1] - 56:g} l-14 -16 M{(pa[0] + pb[0]) / 2 - 10:g} {pa[1] + 64:g} l0 22", 6, "#ffb74d")
+    ) + (
+        line(f"M{pa[0] + 96:g} {pa[1] - 60:g} l14 -16 M{pb[0] - 96:g} {pb[1] - 56:g} l-14 -16 M{(pa[0] + pb[0]) / 2 - 10:g} {pa[1] + 64:g} l0 22", 6, "#ffb74d")
         + kami("worried", REST_L, right, pose("asymmetrisch"), place)
     )
 
@@ -364,9 +366,9 @@ def scene_503() -> str:
     place = Placement(300)
     right = Arm((760, 728), (832, 690), (856, 640))
     hx, hy = place.to_scene(right.hand)
-    return maintenance_sign() + kami(
+    return ground(790, 140) + maintenance_sign() + kami(
         "focused", REST_L, right, pose("aufrecht"), place, extra=helmet()
-    ) + wrench(hx + 6, hy - 52, 0.8, 24)
+    ) + (wrench(hx + 6, hy - 52, 0.8, 24))
 
 
 SCENES = {

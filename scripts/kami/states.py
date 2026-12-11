@@ -13,6 +13,7 @@ import argparse
 from pathlib import Path
 
 from compose import (
+    ground,
     OL,
     REST_L,
     REST_R,
@@ -81,7 +82,7 @@ SIDE = Placement(330, scale=0.72, baseline=920)
 
 def scene_empty() -> str:
     right = Arm((770, 720), (860, 690), (910, 660))
-    return box(770, 920) + kami("curious", REST_L, right, CURIOUS, SIDE) + sparkle(790, 560, 16, "#bdbdbd")
+    return ground(770, 146, 920) + box(770, 920) + kami("curious", REST_L, right, CURIOUS, SIDE) + sparkle(790, 560, 16, "#bdbdbd")
 
 
 def scene_loading() -> str:
@@ -93,7 +94,7 @@ def scene_loading() -> str:
 
 
 def scene_dashboard_empty() -> str:
-    return seedling_tray(760, 920) + kami("happy", REST_L, WAVE_UP_R, pose("aufrecht"), SIDE)
+    return ground(760, 160, 920) + seedling_tray(760, 920) + kami("happy", REST_L, WAVE_UP_R, pose("aufrecht"), SIDE)
 
 
 def scene_celebration() -> str:
@@ -111,7 +112,7 @@ def scene_welcome() -> str:
 
 
 def scene_dashboard_welcome() -> str:
-    place = Placement(512, scale=0.72, baseline=710)
+    place = Placement(512, scale=0.72, baseline=698)
     return kami("joyful", OPEN_L, OPEN_R, pose("gespreizt"), place) + sparkle(160, 200, 20) + sparkle(870, 200, 20)
 
 

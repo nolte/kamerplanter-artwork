@@ -219,11 +219,35 @@ specify and is out of this pipeline's scope:
 uv run python scripts/kami/leaves.py
 ```
 
+`leaf_shapes.py` swaps the leaf of `kami-base-3d.svg` for six other outlines (rund, herz,
+lanzett, gezahnt, gelappt, sukkulent) in the same frame and derives the inner detail (lit and
+shaded halves, contours, veins, midrib, tip) from each outline. It writes
+`characters/kami/reference/leaves/shapes/kami-leafshape-<name>.svg`; the leaf poses of
+`leaves.py` work on every variant:
+
+```bash
+uv run python scripts/kami/leaf_shapes.py
+```
+
+`leaf_wilt.py` recolours the leaves for three wilting stages: `vergilbt` (yellow-green),
+`welk` (yellow-brown with spots, olive stem) and `vertrocknet` (brown with a dry edge, brown
+stem). Only the leaf group and the stem change; it works on the base and on every leaf shape,
+and combines with the drooping poses (`SAGGING`, `haengend`). It writes
+`characters/kami/reference/leaves/wilted/kami-leaves-<stage>.svg`:
+
+```bash
+uv run python scripts/kami/leaf_wilt.py
+```
+
 `errors.py` composes the nine HTTP error illustrations of
 `prompts/illustration-kami-http-errors.md` from the same base: leaf pose, emotion face, two
 drawn arms and a hand-drawn prop per status code. It writes
 `exports/illustrations/errors/error-<status>.svg` (1024×768, transparent); no FLUX job is
-involved:
+involved. All four series use the 3D look: `kami()` builds KAMI from `kami-base-3d.svg` (arms
+with an inner line and shaded ball hands), `document()` carries `DEPTH_DEFS` and lays the same
+translucent light/shade over every filled prop shape outside KAMI (`lit()` / `with_depth()`), and
+standing props get a contact shadow (`ground()`). That is a deliberate exception to reference §8
+for the composed series:
 
 ```bash
 uv run python scripts/kami/errors.py [--only 404,500]

@@ -213,3 +213,13 @@ aus dem Manifest entfernt.
 `sources/illustrations/` ist entfernt. Die Skripte `errors.py`, `features.py`, `phases.py` und
 `states.py` schreiben direkt nach `exports/illustrations/`. Die Angaben "Master unter
 `sources/illustrations/…`, Kopie in `exports/…`" in den Nachtraegen oben gelten damit nicht mehr.
+
+## Nachtrag 2026-12-11: Fehlerbilder im 3D-Look
+
+Die neun Fehlerbilder sind neu erzeugt, jetzt auf Basis von `kami-base-3d.svg`: mehr Konturen
+und Farbstufen, halbtransparente Licht- und Schattenverlaeufe, Kontaktschatten; die Requisiten
+tragen dieselbe Auflage. Bewusste Ausnahme von Referenz §8. Groesse je Datei 21–29 KB statt 11–17 KB.
+
+Am selben Tag folgten Features, Phasen, States und Onboarding: Alle 53 Illustrationen nutzen jetzt
+den 3D-Look (20–37 KB je Datei). Stehende Requisiten haben Kontaktschatten; die Pflanzen der
+Phasen tragen dieselbe Lichtauflage. Damit sieht die Serie wieder einheitlich aus.

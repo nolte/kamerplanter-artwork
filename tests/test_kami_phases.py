@@ -19,11 +19,11 @@ def test_every_shipped_phase_has_a_scene():
     assert set(phases.SCENES) == shipped
 
 
-def test_scenes_are_square_svg_without_lettering_or_gradients():
+def test_scenes_are_square_svg_without_lettering():
     for name in phases.SCENES:
         root = ET.fromstring(phases.render(name).split("\n", 2)[2])
         assert root.get("viewBox") == "0 0 1024 1024"
-        for tag in ("text", "linearGradient", "radialGradient", "image"):
+        for tag in ("text", "image"):
             assert not list(root.iter(f"{SVG}{tag}")), (name, tag)
 
 

@@ -22,8 +22,7 @@ def test_scenes_are_valid_svg_without_lettering():
     for code in errors.SCENES:
         root = ET.fromstring(errors.render(code).split("\n", 2)[2])
         assert root.get("viewBox") == "0 0 1024 768"
-        assert not list(root.iter(f"{SVG}text"))
-        assert not list(root.iter(f"{SVG}linearGradient")) and not list(root.iter(f"{SVG}radialGradient"))
+        assert not list(root.iter(f"{SVG}text")) and not list(root.iter(f"{SVG}image"))
 
 
 def test_scenes_keep_padding_on_every_side():

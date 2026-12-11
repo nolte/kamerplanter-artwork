@@ -29,7 +29,9 @@ The quality findings per image are in
 
 The error illustrations (`error-<status>.svg`) do not follow the `<type>-kami-<motif>` naming
 convention yet. They keep their names here, so that they still map to their source files.
-They are the new vector compositions built on `characters/kami/reference/base/kami-base.svg`
-(1024×768, 11–17 KB each); rerun `scripts/kami/errors.py` after a change. The shipped originals from `548cb76d5`
+They are vector compositions in the 3D look, built on
+`characters/kami/reference/base/kami-base-3d.svg` (1024×768, 21–29 KB each, with translucent
+gradients and contact shadows); rerun `scripts/kami/errors.py` after a change. Features, phases,
+states and onboarding use the same look (20–37 KB each). The shipped originals from `548cb76d5`
 were vectorized PNGs, and `error-500.svg` was identical to `error-502.svg`; the new series has
 a scene of its own for every status code.

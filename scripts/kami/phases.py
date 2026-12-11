@@ -15,6 +15,7 @@ import math
 from pathlib import Path
 
 from compose import (
+    ground,
     OL,
     REST_L,
     REST_R,
@@ -39,7 +40,7 @@ from features import WAVE_UP_L, WAVE_UP_R, storage_jar
 OUT_DIR = ROOT / "exports/illustrations/phases"
 SIZE = 1024
 SOIL = (515, 562)  # where the plant leaves the soil, local KAMI coordinates
-CENTER = Placement(512, scale=0.92, baseline=930)
+CENTER = Placement(512, scale=0.92, baseline=922)
 SIDE = Placement(330, scale=0.72, baseline=920)
 
 FLEX_L = Arm((250, 740), (170, 640), (226, 548))
@@ -414,18 +415,18 @@ def scene_short_day_induction() -> str:
     return (
         moon_and_stars(780, 160)
         + kami("skeptical", left, right, pose("asymmetrisch"), SIDE)
-        + hooded_plant(800, 920)
+        + ground(800, 72, 920) + hooded_plant(800, 920)
     )
 
 
 def scene_drying() -> str:
     right = Arm((760, 700), (850, 600), (900, 520))
-    return drying_rack(600, 930, 330, 920) + kami("peaceful", REST_L, right, pose("entspannt"), SIDE)
+    return ground(764, 206, 920) + drying_rack(600, 930, 330, 920) + kami("peaceful", REST_L, right, pose("entspannt"), SIDE)
 
 
 def scene_curing() -> str:
     right = Arm((780, 700), (900, 540), (950, 440))
-    return storage_jar(780, 920, 1.6) + kami("peaceful", REST_L, right, pose("entspannt"), SIDE)
+    return ground(780, 156, 920) + storage_jar(780, 920, 1.6) + kami("peaceful", REST_L, right, pose("entspannt"), SIDE)
 
 
 SCENES = {

@@ -23,11 +23,11 @@ def test_every_shipped_state_and_onboarding_image_has_a_scene():
     assert set(states.SCENES) == shipped
 
 
-def test_scenes_are_valid_svg_without_lettering_or_gradients():
+def test_scenes_are_valid_svg_without_lettering():
     for key, (_, (w, h)) in states.SCENES.items():
         root = ET.fromstring(states.render(key).split("\n", 2)[2])
         assert root.get("viewBox") == f"0 0 {w} {h}"
-        for tag in ("text", "linearGradient", "radialGradient", "image"):
+        for tag in ("text", "image"):
             assert not list(root.iter(f"{SVG}{tag}")), (key, tag)
 
 
