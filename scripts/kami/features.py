@@ -91,6 +91,9 @@ def book(x: float, y: float, s: float = 1.0, sketch: str = "leaf") -> str:
     if sketch == "leaf":
         drawing = g(-96, -40, plant_leaf(80, "none", "#98ee99"), rot=-30) + g(-96, -40, line("M0 0 L-30 30", 5, "#43a047"))
         drawing += g(110, -96, plant_leaf(46, "#98ee99", "#ffffff"), rot=30)
+    elif sketch == "diary":  # entry lines on the left page, photo of the plant on the right
+        lines_ = "".join(line(f"M{x0} {y0} C{x0 + 40} {y0 - 6} {x0 + 80} {y0 - 6} {x0 + 120} {y0 + 2}", 4, "#bdbdbd") for x0, y0 in [(-160, -40), (-160, -64), (-160, -88), (-160, -112)])
+        drawing = g(96, -70, polaroid(), rot=8)
     else:  # flower study
         drawing = g(-96, -30, plant_leaf(60, "none", "#98ee99"), rot=-20) + "".join(
             f'<circle cx="{-96 + 16 * math.cos(math.radians(a)):.1f}" cy="{-110 + 16 * math.sin(math.radians(a)):.1f}" r="11" fill="none" stroke="#ab47bc" stroke-width="4"/>'
@@ -102,6 +105,137 @@ def book(x: float, y: float, s: float = 1.0, sketch: str = "leaf") -> str:
              + '<path d="M0 -144 L0 0" stroke="#bdbdbd" stroke-width="5"/>'
              + '<path d="M-190 -150 C-130 -166 -60 -166 0 -144 L0 -128 C-60 -150 -130 -150 -190 -134 Z" fill="#eeeeee"/>'
              + lines_ + drawing, s)
+
+
+def polaroid() -> str:
+    """Small instant photo of a potted plant, centred on (0, 0)."""
+    return (
+        outlined("M-58 -62 L58 -62 L58 70 L-58 70 Z", "#ffffff", 5)
+        + '<rect x="-46" y="-50" width="92" height="88" fill="#b3e5fc"/>'
+        + '<rect x="-46" y="10" width="92" height="28" fill="#c5e1a5"/>'
+        + outlined("M-18 8 L18 8 L14 34 L-14 34 Z", "#8d6e63", 4)
+        + g(0, 8, plant_leaf(40), rot=-40) + g(0, 8, plant_leaf(40), rot=40) + g(0, 8, plant_leaf(46), rot=0)
+        + f'<rect x="-46" y="-50" width="92" height="88" fill="none" stroke="{OL}" stroke-width="4"/>'
+    )
+
+
+def pencil(hx: float, hy: float) -> str:
+    """Pencil held at (hx, hy), tip pointing down-right onto the page."""
+    return g(hx, hy,
+             outlined("M-60 -10 L60 -10 L60 10 L-60 10 Z", "#ffb74d", 6)
+             + '<path d="M-56 2 L56 2 L56 7 L-56 7 Z" fill="#d69a41"/>'
+             + outlined("M60 -10 L96 0 L60 10 Z", "#ffe0b2", 6)
+             + f'<path d="M86 -3 L96 0 L86 3 Z" fill="{OL}"/>'
+             + outlined("M-80 -10 L-60 -10 L-60 10 L-80 10 Q-88 0 -80 -10 Z", "#f48fb1", 6)
+             + line("M-60 -10 L-60 10", 6, "#bdbdbd"), 1.0, 38)
+
+
+def watering_log(x0: float, y0: float) -> str:
+    """Log card: one row per watering, a drop and an amount bar each."""
+    rows = ""
+    for i, amount in enumerate((110, 70, 130)):
+        yy = y0 + 66 + i * 56
+        rows += water_drop(x0 + 44, yy - 2, 0.55)
+        rows += line(f"M{x0 + 78} {yy} L{x0 + 78 + amount} {yy}", 14) + line(f"M{x0 + 78} {yy} L{x0 + 78 + amount} {yy}", 7, "#4fc3f7")
+    return (
+        f'<rect x="{x0 + 10}" y="{y0 + 10}" width="230" height="230" rx="16" fill="#9fa6d9" stroke="{OL}" stroke-width="7"/>'
+        f'<rect x="{x0}" y="{y0}" width="230" height="230" rx="16" fill="#ffffff" stroke="{OL}" stroke-width="7"/>'
+        f'<path d="M{x0 + 16} {y0} L{x0 + 214} {y0} Q{x0 + 230} {y0} {x0 + 230} {y0 + 16} L{x0 + 230} {y0 + 30} L{x0} {y0 + 30} L{x0} {y0 + 16} Q{x0} {y0} {x0 + 16} {y0} Z" fill="#4fc3f7" stroke="{OL}" stroke-width="7"/>'
+        + rows
+    )
+
+
+def substrate_bag(cx: float, yb: float = BASELINE) -> str:
+    """Open substrate sack, soil heaped in the mouth, perlite flecks, a leaf badge instead of a label."""
+    w, h = 230, 280
+    x0, xr, y0 = cx - w / 2, cx + w / 2, yb - h
+    body = f"M{x0 + 10} {y0} L{xr - 10} {y0} L{xr + 6} {yb - 20} Q{xr + 6} {yb} {xr - 14} {yb} L{x0 + 14} {yb} Q{x0 - 6} {yb} {x0 - 6} {yb - 20} Z"
+    flecks = "".join(f'<circle cx="{cx + dx}" cy="{y0 - 6 + dy}" r="{r}" fill="#fafafa"/>' for dx, dy, r in [(-60, 2, 5), (-20, -14, 4), (24, -4, 6), (62, 4, 4), (0, 6, 3)])
+    return (
+        outlined(body, "#66bb6a")
+        + f'<path d="M{xr - 60} {y0 + 4} L{xr - 12} {y0 + 4} L{xr + 2} {yb - 22} Q{xr + 2} {yb - 4} {xr - 16} {yb - 4} L{xr - 50} {yb - 4} Z" fill="#43a047"/>'
+        + line(f"M{x0 + 24} {y0 + 30} L{x0 + 18} {yb - 40}", 8, "#98ee99")
+        + outlined(f"M{x0 + 6} {y0 + 4} C{x0 + 30} {y0 - 50} {xr - 30} {y0 - 50} {xr - 6} {y0 + 4} Z", "#795548", 6)
+        + flecks
+        + outlined(f"M{x0 - 4} {y0 + 2} L{xr + 4} {y0 + 2} L{xr - 2} {y0 + 34} L{x0 + 2} {y0 + 34} Z", "#2e7d32", 6)
+        + f'<circle cx="{cx}" cy="{y0 + 140}" r="54" fill="#fafafa" stroke="{OL}" stroke-width="6"/>'
+        + g(cx - 4, y0 + 168, plant_leaf(70), rot=20)
+        + line(f"M{x0 + 50} {yb - 50} L{xr - 50} {yb - 50}", 7, "#43a047")
+    )
+
+
+def trowel(hx: float, hy: float) -> str:
+    """Hand trowel held at the grip (hx, hy), blade pointing down-right with a bit of soil."""
+    return g(hx, hy,
+             outlined("M-50 -12 L20 -12 L20 12 L-50 12 Q-62 0 -50 -12 Z", "#8d6e63", 6)
+             + line("M-44 -4 L12 -4", 5, "#a1887f")
+             + line("M20 0 L44 0", 14) + line("M20 0 L44 0", 6, "#bdbdbd")
+             + outlined("M44 -30 C90 -34 128 -14 140 0 C128 14 90 34 44 30 Z", "#bdbdbd", 6)
+             + '<path d="M60 8 C90 10 118 6 136 0 C124 16 90 30 56 26 Z" fill="#9e9e9e"/>'
+             + outlined("M96 -16 C112 -26 132 -14 130 -2 C116 -6 104 -6 92 -6 Z", "#795548", 5), 1.4, 40)
+
+
+def bed_plan(x0: float = 570, y0: float = 130, w: float = 340, h: float = 300) -> str:
+    """Raised bed seen from above: wooden frame, soil, beds split into cells with different crops."""
+    cells = ""
+    cw, ch = (w - 40) / 3, (h - 40) / 2
+    crops = ["leaf", "dots", "flower", "dots", "leaf", "row"]
+    for i, kind in enumerate(crops):
+        cx0, cy0 = x0 + 20 + (i % 3) * cw, y0 + 20 + (i // 3) * ch
+        mx, my = cx0 + cw / 2, cy0 + ch / 2
+        if kind == "leaf":
+            cells += "".join(g(mx + dx, my + dy, plant_leaf(34), rot=r) for dx, dy, r in [(-22, -20, -40), (22, -20, 40), (-22, 26, -40), (22, 26, 40)])
+        elif kind == "dots":
+            cells += "".join(f'<circle cx="{mx + dx}" cy="{my + dy}" r="14" fill="#ffa726" stroke="{OL}" stroke-width="4"/>' for dx, dy in [(-26, -24), (26, -24), (-26, 26), (26, 26), (0, 0)])
+        elif kind == "flower":
+            cells += "".join(f'<circle cx="{mx + dx}" cy="{my + dy}" r="16" fill="#ab47bc" stroke="{OL}" stroke-width="4"/><circle cx="{mx + dx}" cy="{my + dy}" r="6" fill="#ffb74d"/>' for dx, dy in [(-24, -22), (24, 24), (-24, 26), (24, -22)])
+        else:
+            cells += "".join(line(f"M{mx - 34} {my + dy} L{mx + 34} {my + dy}", 12, "#43a047") for dy in (-30, 0, 30))
+    dividers = "".join(line(f"M{x0 + 20 + c * cw} {y0 + 20} L{x0 + 20 + c * cw} {y0 + h - 20}", 10, "#a1887f") for c in (1, 2))
+    dividers += line(f"M{x0 + 20} {y0 + h / 2} L{x0 + w - 20} {y0 + h / 2}", 10, "#a1887f")
+    return (
+        f'<rect x="{x0 + 12}" y="{y0 + 12}" width="{w}" height="{h}" rx="14" fill="#6d4c41" stroke="{OL}" stroke-width="7"/>'
+        f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="14" fill="#8d6e63" stroke="{OL}" stroke-width="7"/>'
+        f'<rect x="{x0 + 20}" y="{y0 + 20}" width="{w - 40}" height="{h - 40}" rx="6" fill="#795548" stroke="{OL}" stroke-width="5"/>'
+        + dividers + cells
+        + line(f"M{x0 + 14} {y0 + 10} L{x0 + w - 60} {y0 + 10}", 5, "#a1887f")
+    )
+
+
+def data_sheet(hx: float, hy: float) -> str:
+    """Sheet with a table and a leaf badge, held at its lower left corner (hx, hy)."""
+    x0, y0 = hx - 10, hy - 200
+    rows = "".join(
+        f'<circle cx="{x0 + 34}" cy="{y0 + 90 + i * 34}" r="9" fill="{c}" stroke="{OL}" stroke-width="3"/>'
+        + line(f"M{x0 + 56} {y0 + 90 + i * 34} L{x0 + 140} {y0 + 90 + i * 34}", 7, "#bdbdbd")
+        for i, c in enumerate(("#66bb6a", "#ffa726", "#ab47bc"))
+    )
+    return (
+        outlined(f"M{x0} {y0} L{x0 + 128} {y0} L{x0 + 170} {y0 + 42} L{x0 + 170} {y0 + 210} L{x0} {y0 + 210} Z", "#ffffff", 6)
+        + outlined(f"M{x0 + 128} {y0} L{x0 + 128} {y0 + 42} L{x0 + 170} {y0 + 42} Z", "#e0e0e0", 5)
+        + g(x0 + 50, y0 + 56, plant_leaf(44), rot=50) + rows
+    )
+
+
+def database(cx: float, yb: float = BASELINE) -> str:
+    """Stacked data cylinder on the ground, three discs."""
+    rx, ry, dh = 120, 34, 70
+    out = ""
+    for i in range(3):
+        top = yb - ry - (i + 1) * dh
+        out += (
+            f'<path d="M{cx - rx} {top} L{cx - rx} {top + dh} A{rx} {ry} 0 0 0 {cx + rx} {top + dh} L{cx + rx} {top} Z" fill="#5c6bc0" stroke="{OL}" stroke-width="7"/>'
+            f'<path d="M{cx + rx - 50} {top + 30} L{cx + rx - 50} {top + dh + 28} A{rx} {ry} 0 0 0 {cx + rx} {top + dh} L{cx + rx} {top} Z" fill="#3f51b5"/>'
+            f'<circle cx="{cx - rx + 34}" cy="{top + dh / 2 + 14}" r="7" fill="#98ee99" stroke="{OL}" stroke-width="3"/>'
+        )
+    top = yb - ry - 3 * dh
+    return out + f'<ellipse cx="{cx}" cy="{top}" rx="{rx}" ry="{ry}" fill="#9fa6d9" stroke="{OL}" stroke-width="7"/>'
+
+
+def import_arrow(x0: float, y0: float, x1: float, y1: float) -> str:
+    d = f"M{x0} {y0} C{x0 + 90} {y0 - 40} {x1} {y1 - 120} {x1} {y1 - 40}"
+    head = f"M{x1 - 30} {y1 - 46} L{x1} {y1} L{x1 + 30} {y1 - 46} Z"
+    return line(d, 26) + line(d, 14, "#66bb6a") + outlined(head, "#66bb6a", 6)
 
 
 def glasses() -> str:
@@ -684,15 +818,63 @@ def scene_glossar() -> str:
     return ground(690, 224) + book(690, BASELINE - 10, 1.05, "leaf") + kami("happy", REST_L, right, pose("aufrecht"), place) + lightbulb(lx, ly, 1.0)
 
 
+def scene_substrates() -> str:
+    place = Placement(300)
+    right = Arm((760, 720), (820, 680), (870, 650))
+    hx, hy = place.to_scene(right.hand)
+    return ground(780, 132) + substrate_bag(780) + kami("happy", REST_L, right, pose("aufrecht"), place) + trowel(hx, hy)
+
+
+def scene_garden_planner() -> str:
+    place = Placement(290)
+    right = Arm((770, 700), (850, 620), (900, 560))
+    return bed_plan() + kami("happy", HIP_L, right, CURIOUS, place) + sparkle(940, 470, 16)
+
+
+def scene_import() -> str:
+    place = Placement(270)
+    right = Arm((760, 720), (820, 640), (850, 570))
+    hx, hy = place.to_scene(right.hand)
+    return (
+        ground(800, 140) + database(800)
+        + import_arrow(hx + 170, hy - 120, 800, BASELINE - 300)
+        + kami("energetic", REST_L, right, pose("aufrecht"), place) + data_sheet(hx, hy)
+    )
+
+
+def scene_watering() -> str:
+    place = Placement(300)
+    right = Arm((760, 700), (830, 620), (860, 540))
+    hx, hy = place.to_scene(right.hand)
+    return (
+        watering_log(660, 90)
+        + ground(hx + 236, 56) + mini_pot(hx + 236, BASELINE, 0.8, "bushy")
+        + kami("happy", REST_L, right, pose("entspannt"), place) + watering_can(hx, hy)
+    )
+
+
+def scene_diary() -> str:
+    place = Placement(280)
+    right = Arm((760, 740), (820, 730), (870, 700))
+    hx, hy = place.to_scene(right.hand)
+    return (
+        ground(700, 224) + book(700, BASELINE - 10, 1.05, "diary")
+        + kami("peaceful", REST_L, right, pose("entspannt"), place) + pencil(hx, hy)
+    )
+
+
 SCENES = {
     "aquaponik": scene_aquaponik,
     "calendar": scene_calendar,
     "care": scene_care,
     "dashboard": scene_dashboard,
+    "diary": scene_diary,
     "environment": scene_environment,
     "fertilizer": scene_fertilizer,
+    "garden-planner": scene_garden_planner,
     "glossar": scene_glossar,
     "harvest": scene_harvest,
+    "import": scene_import,
     "inventree": scene_inventree,
     "ipm": scene_ipm,
     "ki-assistent": scene_ki_assistent,
@@ -704,9 +886,11 @@ SCENES = {
     "plants": scene_plants,
     "post-harvest": scene_post_harvest,
     "propagation": scene_propagation,
+    "substrates": scene_substrates,
     "tanks": scene_tanks,
     "tasks": scene_tasks,
     "ueberwinterung": scene_ueberwinterung,
+    "watering": scene_watering,
 }
 
 

@@ -1,4 +1,4 @@
-"""Every composed series (errors, features, phases, states) renders in the 3D look."""
+"""Every composed series (errors, features, phases, states, devops) renders in the 3D look."""
 
 import re
 import sys
@@ -8,13 +8,14 @@ from pathlib import Path
 import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts/kami"))
+import devops  # noqa: E402
 import errors  # noqa: E402
 import features  # noqa: E402
 import phases  # noqa: E402
 import states  # noqa: E402
 
 
-@pytest.mark.parametrize("series", [errors, features, phases, states], ids=lambda m: m.__name__)
+@pytest.mark.parametrize("series", [errors, features, phases, states, devops], ids=lambda m: m.__name__)
 def test_scenes_use_the_3d_look(series):
     for key in series.SCENES:
         svg = series.render(key)

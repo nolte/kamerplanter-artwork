@@ -243,7 +243,7 @@ uv run python scripts/kami/leaf_wilt.py
 `prompts/illustration-kami-http-errors.md` from the same base: leaf pose, emotion face, two
 drawn arms and a hand-drawn prop per status code. It writes
 `exports/illustrations/errors/error-<status>.svg` (1024×768, transparent); no FLUX job is
-involved. All four series use the 3D look: `kami()` builds KAMI from `kami-base-3d.svg` (arms
+involved. All five series use the 3D look: `kami()` builds KAMI from `kami-base-3d.svg` (arms
 with an inner line and shaded ball hands), `document()` carries `DEPTH_DEFS` and lays the same
 translucent light/shade over every filled prop shape outside KAMI (`lit()` / `with_depth()`), and
 standing props get a contact shadow (`ground()`). That is a deliberate exception to reference §8
@@ -253,10 +253,11 @@ for the composed series:
 uv run python scripts/kami/errors.py [--only 404,500]
 ```
 
-`features.py` does the same for the 22 feature illustrations
-(`prompts/feature-kami-kernfunktionen.md`, `prompts/feature-kami-fachmodule.md`) and writes
+`features.py` does the same for the 27 feature illustrations
+(`prompts/feature-kami-kernfunktionen.md`, `prompts/feature-kami-fachmodule.md`, plus `watering`,
+`diary`, `substrates`, `garden-planner` and `import` for page groups those documents do not cover) and writes
 `exports/illustrations/features/feature-kami-<name>.svg`. Both build on `compose.py`, which holds
-the KAMI builder (base + leaf pose + face + arms), the emotion faces and shared props. All four
+the KAMI builder (base + leaf pose + face + arms), the emotion faces and shared props. All five
 scripts write straight into `exports/illustrations/`; there is no second copy to keep in sync:
 
 ```bash
@@ -271,12 +272,21 @@ leaves of the base drawing (`kami(..., foliage=...)`), pot, face and arms stay.
 uv run python scripts/kami/phases.py [--only germination,flowering]
 ```
 
-`states.py` composes the five state images and the onboarding welcome hero
+`states.py` composes the eight state images (including `login`, `invitation` and `offline` for the
+auth, tenant and offline pages) and the onboarding welcome hero
 (`prompts/illustration-kami-{empty-state,loading,erfolg-celebration,dashboard-willkommen,onboarding-willkommen}.md`).
 Motifs shown at <= 180 px are square, hero motifs 4:3:
 
 ```bash
 uv run python scripts/kami/states.py [--only empty,loading]
+```
+
+`devops.py` composes the nine development-process images (pipeline, failed pipeline, test,
+review, merge, release, container, monitoring, security) for documentation outside the app,
+4:3, into `exports/illustrations/devops/devops-kami-<name>.svg`:
+
+```bash
+uv run python scripts/kami/devops.py [--only pipeline,release]
 ```
 
 ## Logo & app-icons come from brand/, not FLUX
