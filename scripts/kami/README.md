@@ -289,6 +289,15 @@ review, merge, release, container, monitoring, security) for documentation outsi
 uv run python scripts/kami/devops.py [--only pipeline,release]
 ```
 
+`banner.py` composes the repository's README banner (1600x560): KAMI with palette and brush
+paints the potted plant on the stool onto a canvas at an easel. Unlike the series it has a
+soft background card, so it reads on light and dark README themes. It writes
+`exports/banner/kamerplanter-artwork-banner.svg`:
+
+```bash
+uv run python scripts/kami/banner.py
+```
+
 ## Logo & app-icons come from brand/, not FLUX
 
 The app logo and PWA icons are hand-crafted brand marks that already exist under
