@@ -1,6 +1,6 @@
 # Kamerplanter Artwork
 
-![Kami painting a potted plant at an easel](exports/banner/kamerplanter-artwork-banner.svg)
+![Kami painting a landscape outdoors at an easel](exports/banner/kamerplanter-artwork-banner.svg)
 
 Central home for the visual design foundations of [Kamerplanter](https://github.com/nolte/kamerplanter):
 brand values, the character reference for the mascot **Kami**, style rules, prompt documents,
@@ -65,7 +65,7 @@ kamerplanter-artwork/
 | [`analysis/kami-shipped-assets-audit-2026-12.md`](analysis/kami-shipped-assets-audit-2026-12.md) | Quality audit of every shipped icon and illustration against the Kami reference v1.3 |
 | [`brand/logo@2x.png`](brand/logo@2x.png), [`brand/icon@2x.png`](brand/icon@2x.png) | Canonical brand mark (512×512, transparent); app icons and the logo are derived from it |
 | [`exports/icons/`](exports/icons/README.md) | Icons currently shipped by `kamerplanter` (PWA icons, docs logo) with their target paths |
-| [`exports/banner/`](exports/banner/kamerplanter-artwork-banner.svg) | README banner of this repository, composed by `scripts/kami/banner.py` |
+| `exports/banner/` | README banners of this repository and of `kamerplanter-android`, `kamerplanter-ha` and `kamerplanter-goose`, composed by `scripts/kami/banner.py` |
 | [`exports/illustrations/`](exports/illustrations/README.md) | Illustrations currently shipped by the `kamerplanter` frontend (features, phases, states, onboarding, errors) |
 | [`scripts/kami/README.md`](scripts/kami/README.md) | Render pipeline: providers, models, prerequisites, review loop |
 | [`.claude/agents/kami-image-reviewer.md`](.claude/agents/kami-image-reviewer.md) | Reviewer agent that approves or rejects one generated image |
