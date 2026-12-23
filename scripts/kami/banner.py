@@ -5,6 +5,11 @@ kamerplanter-android  – KAMI holds a USB microscope to a leaf; the phone shows
 kamerplanter-ha       – KAMI with a moisture sensor in a smart home; a wall tablet shows the cards
 kamerplanter-goose    – KAMI in a chef's hat asks, a goose with the recipe book answers, fed by
                         Kamerplanter and the house over two cables
+kamerplanter          – from seed to harvest: seed, seedling, plant, flower; KAMI waters, a basket fills
+kamerplanter-appliance – KAMI stands on a mini PC with a boot stick; containers come up, a monitor
+                        shows the heartbeat, an update ring turns
+kamerplanter-infrastructure – KAMI in a hard hat with a wrench builds from a blueprint: the appliance
+                        lands on a server rack, in a cloud and on a mini PC
 
 Wide format (1600x560) on a rounded card, so a banner reads on light and dark README themes. Same
 builder and 3D look as the illustration series (compose.py), no lettering: the README heading
@@ -22,6 +27,7 @@ import math
 from pathlib import Path
 
 from compose import (
+    BASELINE,
     DEPTH_DEFS,
     OL,
     ROOT,
@@ -31,6 +37,7 @@ from compose import (
     REST_R,
     g,
     ground,
+    helmet,
     kami,
     line,
     lit,
@@ -41,8 +48,10 @@ from compose import (
     sparkle,
     sun,
     water_drop,
+    wrench,
 )
-from features import CURIOUS, book, checklist, database, mini_pot
+from devops import GREEN, INDIGO, ORANGE, container, monitor
+from features import CURIOUS, HIP_L, WAVE_UP_R, basket, book, checklist, database, mini_pot, watering_can
 
 W, H = 1600, 560
 FLOOR = 486  # scene y where everything stands
@@ -515,6 +524,206 @@ def goose_scene() -> str:
     )
 
 
+# ---------------------------------------------------------------- shared by the next three
+
+
+def at_floor(x: float, inner: str, s: float) -> str:
+    """Stand a series prop (drawn around x=0 on the series BASELINE) on the banner floor at `x`."""
+    return g(x, FLOOR - BASELINE * s, inner, s)
+
+
+def dotted(d: str, color: str) -> str:
+    """Running dots along `d` on a white track."""
+    return line(d, 12, "#ffffff") + anim("flow", line(d, 12, color))
+
+
+def leaf_badge(x: float, y: float, r: float = 26) -> str:
+    """Round badge with a leaf: Kamerplanter runs here."""
+    return f'<circle cx="{x:g}" cy="{y:g}" r="{r:g}" fill="#fafafa" stroke="{OL}" stroke-width="5"/>' + g(x - 2, y + r * 0.62, plant_leaf(r * 1.3), rot=20)
+
+
+def mini_pc(cx: float, yb: float, s: float = 1.0) -> str:
+    """Mini PC (360x110 at s=1) standing on `yb`: leaf badge, vents, two ports, glowing power button."""
+    vents = "".join(line(f"M{x} -78 L{x} -32", 7, "#37474f") for x in range(-56, 20, 16))
+    ports = "".join(f'<rect x="{x}" y="-62" width="30" height="14" rx="3" fill="#263238"/>' for x in (40, 80))
+    body = (
+        f'<rect x="-150" y="-10" width="44" height="12" rx="4" fill="#263238"/><rect x="106" y="-10" width="44" height="12" rx="4" fill="#263238"/>'
+        f'<rect x="-180" y="-110" width="360" height="104" rx="18" fill="#546e7a" stroke="{OL}" stroke-width="8"/>'
+        + line("M-160 -96 L160 -96", 6, "#78909c")
+        + leaf_badge(-118, -56, 26) + vents + ports
+        + f'<circle cx="140" cy="-56" r="20" fill="#eceff1" stroke="{OL}" stroke-width="5"/>'
+        + anim("glow", '<circle cx="140" cy="-56" r="9" fill="#66bb6a"/>')
+    )
+    return ground(cx, 190 * s, yb) + g(cx, yb, body, s)
+
+
+# ---------------------------------------------------------------- kamerplanter
+
+
+def seed_mound(x: float) -> str:
+    """A seed that has just broken through its mound of soil."""
+    return (
+        ground(x, 76)
+        + outlined(f"M{x - 70} {FLOOR} Q{x} {FLOOR - 76} {x + 70} {FLOOR} Z", "#795548", 6)
+        + line(f"M{x - 34} {FLOOR - 18} Q{x - 10} {FLOOR - 40} {x + 16} {FLOOR - 36}", 5, "#8d6e63")
+        + line(f"M{x} {FLOOR - 40} Q{x - 4} {FLOOR - 58} {x + 2} {FLOOR - 70}", 9) + line(f"M{x} {FLOOR - 40} Q{x - 4} {FLOOR - 58} {x + 2} {FLOOR - 70}", 4, "#43a047")
+        + g(x + 2, FLOOR - 68, plant_leaf(30), rot=40)
+        + f'<ellipse cx="{x - 6}" cy="{FLOOR - 40}" rx="17" ry="11" fill="#d7a86e" stroke="{OL}" stroke-width="5" transform="rotate(-20 {x - 6} {FLOOR - 40})"/>'
+    )
+
+
+def kamerplanter_background() -> str:
+    """A greenhouse arch with its glazing bars behind the scene."""
+    arch = lambda x: (1 - (x - 120) / 1360) ** 2 * 230 + 2 * ((x - 120) / 1360) * (1 - (x - 120) / 1360) * -60 + ((x - 120) / 1360) ** 2 * 230  # noqa: E731
+    bars = "".join(line(f"M{x} {arch(x):.0f} L{x} 560", 8, "#c5e1a5") for x in range(340, 1400, 230))
+    house = (
+        '<path d="M120 560 L120 230 Q800 -60 1480 230 L1480 560 Z" fill="#ffffff" opacity=".55"/>'
+        + bars + line("M120 560 L120 230 Q800 -60 1480 230 L1480 560", 12, "#c5e1a5") + line("M120 300 L1480 300", 8, "#c5e1a5")
+    )
+    return card("#f1f8e9", "#dcedc8", house, "#a5d6a7", "#81c784")
+
+
+def kamerplanter_scene() -> str:
+    place = Placement(880, 0.5, baseline=FLOOR)
+    hand = (880, 470)
+    right = Arm((760, 680), (840, 580), hand)
+    k = blinking(kami("happy", REST_L, right, pose("entspannt"), place, extra=g(*hand, watering_can(0, 0), 1.6)))
+    hx, _ = place.to_scene(hand)
+    watered = hx + 180
+    growth = "M110 410 Q180 290 250 330 Q330 210 410 270 Q500 110 590 160"
+    return (
+        anim("spin", sun(1490, 86, 38)) + dotted(growth, "#43a047")
+        + seed_mound(110)
+        + ground(250, 44) + mini_pot(250, FLOOR, 0.7, "seedling")
+        + ground(410, 56) + mini_pot(410, FLOOR, 0.9, "bushy")
+        + ground(590, 66) + mini_pot(590, FLOOR, 1.05, "flower")
+        + ground(watered, 40) + mini_pot(watered, FLOOR, 0.6, "seedling")
+        + ground(1440, 100) + at_floor(1440, basket(0), 0.6)
+        + anim("rock", k, (880, FLOOR))
+        + sparkle(1200, 110, 16) + sparkle(730, 330, 12)
+    )
+
+
+# ---------------------------------------------------------------- kamerplanter-appliance
+
+
+def boot_stick(x1: float, y: float) -> str:
+    """USB stick plugged in at (x1, y) from the left, its LED glowing."""
+    return (
+        f'<rect x="{x1 - 22}" y="{y - 8}" width="24" height="16" fill="#b0bec5" stroke="{OL}" stroke-width="4"/>'
+        + f'<rect x="{x1 - 84}" y="{y - 15}" width="64" height="30" rx="8" fill="#eceff1" stroke="{OL}" stroke-width="6"/>'
+        + anim("glow", f'<circle cx="{x1 - 64}" cy="{y}" r="6" fill="#ffa726"/>')
+    )
+
+
+def update_ring(x: float, y: float, r: float, color: str) -> str:
+    """Two arrows chasing each other in a circle: the appliance updates itself."""
+    out = ""
+    for a0 in (20, 200):
+        a, b = math.radians(a0), math.radians(a0 + 150)
+        (x0, y0), (x1, y1) = (r * math.cos(a), r * math.sin(a)), (r * math.cos(b), r * math.sin(b))
+        d = f"M{x0:.1f} {y0:.1f} A{r} {r} 0 0 1 {x1:.1f} {y1:.1f}"
+        tx, ty, nx, ny = -math.sin(b), math.cos(b), math.cos(b), math.sin(b)
+        head = f"M{x1 + 17 * nx:.1f} {y1 + 17 * ny:.1f} L{x1 + 26 * tx:.1f} {y1 + 26 * ty:.1f} L{x1 - 17 * nx:.1f} {y1 - 17 * ny:.1f} Z"
+        out += line(d, 16) + line(d, 8, color) + outlined(head, color, 5)
+    return g(x, y, anim("spin", out))
+
+
+def appliance_background() -> str:
+    shelf = "".join(f'<rect x="{x}" y="{y}" width="150" height="10" rx="5" fill="#ffffff" opacity=".6"/>' for x in range(40, 1600, 210) for y in (70, 190))
+    return card("#ede7f6", "#d1c4e9", shelf, "#b39ddb", "#9575cd")
+
+
+def appliance_scene() -> str:
+    top = FLOOR - 110
+    place = Placement(800, 0.4, baseline=top)
+    k = blinking(kami("happy", HIP_L, WAVE_UP_R, pose("aufrecht"), place))
+    up = f"M650 {top - 6} C640 280 520 220 410 280"
+    cable = f"M980 {FLOOR - 44} C1050 {FLOOR - 44} 1040 {FLOOR - 4} 1110 {FLOOR - 4} L1240 {FLOOR - 4}"
+    stack = (
+        ground(305, 230)
+        + container(110, FLOOR - 110, 190, 110, GREEN, leaf=True) + container(310, FLOOR - 110, 190, 110, INDIGO)
+        + container(210, FLOOR - 220, 190, 110, ORANGE)
+    )
+    return (
+        stack + dotted(up, "#7e57c2")
+        + line(cable, 14) + line(cable, 7, "#90a4ae")
+        + ground(1300, 90) + at_floor(1300, monitor(-180, 130), 0.62)
+        + mini_pc(800, FLOOR) + boot_stick(620, FLOOR - 56)
+        + anim("rock", k, (800, top))
+        + update_ring(1070, 200, 40, "#66bb6a")
+        + sparkle(560, 110, 16, "#7e57c2")
+    )
+
+
+# ---------------------------------------------------------------- kamerplanter-infrastructure
+
+
+def blueprint(x0: float, y0: float, w: float, h: float) -> str:
+    """The plan on the easel: a machine, a cloud and the lines between them, white on blue."""
+    grid = "".join(line(f"M{x0 + dx} {y0} L{x0 + dx} {y0 + h}", 2, "#5c6bc0") for dx in range(24, int(w), 24)) + "".join(
+        line(f"M{x0} {y0 + dy} L{x0 + w} {y0 + dy}", 2, "#5c6bc0") for dy in range(24, int(h), 24))
+    bx, by = x0 + 28, y0 + h - 62
+    cx, cy = x0 + w - 62, y0 + 44
+    plan = (
+        f'<rect x="{bx}" y="{by}" width="74" height="40" rx="5" fill="none" stroke="#ffffff" stroke-width="5"/>'
+        + line(f"M{bx + 12} {by + 14} l30 0 M{bx + 12} {by + 27} l20 0", 4, "#ffffff")
+        + line(f"M{cx - 30} {cy + 14} a16 16 0 0 1 8 -30 a22 22 0 0 1 40 -2 a16 16 0 0 1 10 32 Z", 5, "#ffffff")
+        + line(f"M{bx + 74} {by + 20} L{cx} {by + 20} L{cx} {cy + 22}", 4, "#c5cae9")
+        + line(f"M{x0 + 20} {y0 + 30} l60 0 M{x0 + 20} {y0 + 46} l40 0", 4, "#c5cae9")
+    )
+    return (
+        f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="#3f51b5"/>' + grid + plan
+        + f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" fill="none" stroke="{OL}" stroke-width="4"/>'
+    )
+
+
+def server_rack(cx: float, w: float = 170, h: float = 320) -> str:
+    """Server cabinet with four units, each with a glowing status lamp."""
+    x0, y0 = cx - w / 2, FLOOR - h
+    units = ""
+    for i in range(4):
+        uy = y0 + 22 + i * 72
+        units += (
+            f'<rect x="{x0 + 14}" y="{uy}" width="{w - 28}" height="56" rx="6" fill="#78909c" stroke="{OL}" stroke-width="5"/>'
+            + anim("glow", f'<circle cx="{x0 + 34}" cy="{uy + 28}" r="8" fill="#66bb6a"/>', delay=i * 0.4)
+            + f'<circle cx="{x0 + 56}" cy="{uy + 28}" r="6" fill="#ffa726"/>'
+            + line(f"M{x0 + 76} {uy + 20} L{x0 + w - 30} {uy + 20} M{x0 + 76} {uy + 36} L{x0 + w - 30} {uy + 36}", 5, "#546e7a")
+        )
+    return (
+        ground(cx, w * 0.62)
+        + f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="12" fill="#455a64" stroke="{OL}" stroke-width="8"/>'
+        + line(f"M{x0 + 8} {y0 + 16} L{x0 + 8} {FLOOR - 16}", 5, "#607d8b")
+        + units
+    )
+
+
+def infrastructure_background() -> str:
+    grid = "".join(line(f"M{x} 0 L{x} 560", 3, "#ffffff") for x in range(80, 1600, 80)) + "".join(line(f"M0 {y} L1600 {y}", 3, "#ffffff") for y in range(80, 480, 80))
+    return card("#eceff1", "#cfd8dc", f'<g opacity=".5">{grid}</g>', "#b0bec5", "#90a4ae")
+
+
+def infrastructure_scene() -> str:
+    place = Placement(640, 0.5, baseline=FLOOR)
+    right = Arm((780, 700), (860, 620), (900, 560))
+    k = blinking(kami("happy", HIP_L, right, pose("aufrecht"), place, extra=helmet() + wrench(906, 500, 1.5, 18)))
+    to_rack, to_cloud, to_pc = "M412 200 C640 70 900 60 1034 146", "M412 160 C700 -20 1100 -10 1296 104", f"M1380 214 L1380 {FLOOR - 70}"
+    hosted = (
+        cloud(1380, 140, 1.15)
+        + f'<rect x="1326" y="122" width="84" height="34" rx="6" fill="#78909c" stroke="{OL}" stroke-width="5"/>'
+        + anim("glow", '<circle cx="1342" cy="139" r="6" fill="#66bb6a"/>') + line("M1358 139 l38 0", 5, "#546e7a")
+        + leaf_badge(1450, 176, 22)
+    )
+    return (
+        dotted(to_rack, "#5c6bc0") + dotted(to_cloud, "#5c6bc0")
+        + easel(150, 150, 250, 180, blueprint(164, 164, 222, 152))
+        + server_rack(1040) + leaf_badge(1108, FLOOR - 320, 24)
+        + hosted + dotted(to_pc, "#5c6bc0") + mini_pc(1380, FLOOR, 0.5)
+        + anim("rock", k, (640, FLOOR))
+        + sparkle(880, 300, 14, "#5c6bc0")
+    )
+
+
 def document(title: str, background_svg: str, scene_svg: str, source: str = "banner.py") -> str:
     """The banner SVG: animation style, prop light, unlit background card, lit scene."""
     return (
@@ -530,6 +739,9 @@ BANNERS = {
     "kamerplanter-android": ("Kamerplanter Android", android_background, android_scene),
     "kamerplanter-ha": ("Kamerplanter Home Assistant", ha_background, ha_scene),
     "kamerplanter-goose": ("Kamerplanter Goose", goose_background, goose_scene),
+    "kamerplanter": ("Kamerplanter", kamerplanter_background, kamerplanter_scene),
+    "kamerplanter-appliance": ("Kamerplanter Appliance", appliance_background, appliance_scene),
+    "kamerplanter-infrastructure": ("Kamerplanter Infrastructure", infrastructure_background, infrastructure_scene),
 }
 
 

@@ -298,6 +298,9 @@ uv run python scripts/kami/devops.py [--only pipeline,release]
 | `kamerplanter-android` | KAMI holds a USB microscope to a leaf; the phone shows the mite, the photo uploads |
 | `kamerplanter-ha` | KAMI with a moisture sensor in a smart home; a wall tablet shows plant, tank and care cards |
 | `kamerplanter-goose` | KAMI in a chef's hat asks, a goose with the recipe book answers, fed by Kamerplanter and the house |
+| `kamerplanter` | From seed to harvest: seed, seedling, plant and flower in a greenhouse; KAMI waters, a basket fills |
+| `kamerplanter-appliance` | KAMI stands on a mini PC with a boot stick; containers come up, a monitor shows the heartbeat |
+| `kamerplanter-infrastructure` | KAMI in a hard hat builds from a blueprint: the appliance lands on a rack, in a cloud, on a mini PC |
 
 Unlike the series, each banner sits on a rounded background card, so it reads on light and dark
 README themes. A gentle CSS animation inside the SVG is switched off for `prefers-reduced-motion`.
