@@ -214,7 +214,7 @@ def butterfly(x: float, y: float) -> str:
 def vegetable_bed() -> str:
     leaves_ = [(1170, 70, -30), (1185, 80, 20), (1270, 90, -18), (1290, 100, 26), (1380, 96, -24), (1400, 86, 30), (1480, 70, -20), (1495, 74, 24)]
     return (
-        ground(1330, 230)
+        ground(1330, 230, FLOOR)
         + outlined(f"M1110 {FLOOR} Q1330 {FLOOR - 50} 1550 {FLOOR} Z", "#795548", 6)
         + "".join(g(x, FLOOR - 26 + abs(x - 1330) / 12, plant_leaf(ln), rot=r) for x, ln, r in leaves_)
         + "".join(f'<circle cx="{x}" cy="{y}" r="12" fill="#ef5350" stroke="{OL}" stroke-width="4"/>' for x, y in [(1280, 380), (1395, 374)])
@@ -315,7 +315,7 @@ def phone(x0: float, y0: float, w: float, h: float) -> str:
     )
     mx = x0 + w / 2
     return (
-        ground(mx, 130)
+        ground(mx, 130, FLOOR)
         + outlined(f"M{mx - 70} {FLOOR} L{mx - 40} {y0 + h - 20} L{mx + 40} {y0 + h - 20} L{mx + 70} {FLOOR} Z", "#78909c", 6)
         + f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="34" fill="#37474f" stroke="{OL}" stroke-width="8"/>'
         + line(f"M{x0 + 22} {y0 + 30} L{x0 + 22} {y0 + h - 60}", 5, "#546e7a")
@@ -419,7 +419,7 @@ def ha_scene() -> str:
     sx, sy = place.to_scene((580, 300))
     flow = f"M{sx:.0f} {sy:.0f} Q{(sx + 1060) / 2:.0f} {sy - 70:.0f} 1060 {sy + 10:.0f}"
     reservoir = (
-        ground(1360, 110)
+        ground(1360, 110, FLOOR)
         + outlined(f"M1270 {FLOOR - 120} L1450 {FLOOR - 120} L1450 {FLOOR} L1270 {FLOOR} Z", "#e3f2fd", 7)
         + f'<rect x="1280" y="{FLOOR - 74}" width="160" height="66" fill="#4fc3f7"/>'
         + line(f"M1290 {FLOOR - 110} L1290 {FLOOR - 14}", 6, "#ffffff")
@@ -465,7 +465,7 @@ def goose() -> str:
                    + outlined(f"M{x + dx - 16} {FLOOR} L{x + dx + 22} {FLOOR} L{x + dx} {FLOOR - 12} Z", "#ffa726", 4)
                    for x, dx in [(660, -6), (710, 6)])
     return (
-        ground(690, 120) + legs
+        ground(690, 120, FLOOR) + legs
         + outlined("M612 380 L560 346 L590 418 Z", "#fafafa", 7)
         + f'<ellipse cx="686" cy="408" rx="104" ry="62" fill="#fafafa" stroke="{OL}" stroke-width="7"/>'
         + '<path d="M600 420 Q686 480 780 420 Q760 460 686 466 Q620 462 600 420 Z" fill="#eeeeee"/>'
@@ -491,7 +491,7 @@ def mini_house(cx: float) -> str:
         for i, r in enumerate((20, 36, 52))
     )
     return (
-        ground(cx, 80)
+        ground(cx, 80, FLOOR)
         + outlined(f"M{cx - 60} {FLOOR} L{cx - 60} {FLOOR - 90} L{cx + 60} {FLOOR - 90} L{cx + 60} {FLOOR} Z", "#e3f2fd", 7)
         + outlined(f"M{cx - 80} {FLOOR - 86} L{cx} {FLOOR - 150} L{cx + 80} {FLOOR - 86} Z", "#1e88e5", 7)
         + outlined(f"M{cx - 16} {FLOOR} L{cx - 16} {FLOOR - 50} L{cx + 16} {FLOOR - 50} L{cx + 16} {FLOOR} Z", "#8d6e63", 5)
@@ -563,7 +563,7 @@ def mini_pc(cx: float, yb: float, s: float = 1.0) -> str:
 def seed_mound(x: float) -> str:
     """A seed that has just broken through its mound of soil."""
     return (
-        ground(x, 76)
+        ground(x, 76, FLOOR)
         + outlined(f"M{x - 70} {FLOOR} Q{x} {FLOOR - 76} {x + 70} {FLOOR} Z", "#795548", 6)
         + line(f"M{x - 34} {FLOOR - 18} Q{x - 10} {FLOOR - 40} {x + 16} {FLOOR - 36}", 5, "#8d6e63")
         + line(f"M{x} {FLOOR - 40} Q{x - 4} {FLOOR - 58} {x + 2} {FLOOR - 70}", 9) + line(f"M{x} {FLOOR - 40} Q{x - 4} {FLOOR - 58} {x + 2} {FLOOR - 70}", 4, "#43a047")
@@ -594,11 +594,11 @@ def kamerplanter_scene() -> str:
     return (
         anim("spin", sun(1490, 86, 38)) + dotted(growth, "#43a047")
         + seed_mound(110)
-        + ground(250, 44) + mini_pot(250, FLOOR, 0.7, "seedling")
-        + ground(410, 56) + mini_pot(410, FLOOR, 0.9, "bushy")
-        + ground(590, 66) + mini_pot(590, FLOOR, 1.05, "flower")
-        + ground(watered, 40) + mini_pot(watered, FLOOR, 0.6, "seedling")
-        + ground(1440, 100) + at_floor(1440, basket(0), 0.6)
+        + ground(250, 44, FLOOR) + mini_pot(250, FLOOR, 0.7, "seedling")
+        + ground(410, 56, FLOOR) + mini_pot(410, FLOOR, 0.9, "bushy")
+        + ground(590, 66, FLOOR) + mini_pot(590, FLOOR, 1.05, "flower")
+        + ground(watered, 40, FLOOR) + mini_pot(watered, FLOOR, 0.6, "seedling")
+        + ground(1440, 100, FLOOR) + at_floor(1440, basket(0), 0.6)
         + anim("rock", k, (880, FLOOR))
         + sparkle(1200, 110, 16) + sparkle(730, 330, 12)
     )
@@ -641,14 +641,14 @@ def appliance_scene() -> str:
     up = f"M650 {top - 6} C640 280 520 220 410 280"
     cable = f"M980 {FLOOR - 44} C1050 {FLOOR - 44} 1040 {FLOOR - 4} 1110 {FLOOR - 4} L1240 {FLOOR - 4}"
     stack = (
-        ground(305, 230)
+        ground(305, 230, FLOOR)
         + container(110, FLOOR - 110, 190, 110, GREEN, leaf=True) + container(310, FLOOR - 110, 190, 110, INDIGO)
         + container(210, FLOOR - 220, 190, 110, ORANGE)
     )
     return (
         stack + dotted(up, "#7e57c2")
         + line(cable, 14) + line(cable, 7, "#90a4ae")
-        + ground(1300, 90) + at_floor(1300, monitor(-180, 130), 0.62)
+        + ground(1300, 90, FLOOR) + at_floor(1300, monitor(-180, 130), 0.62)
         + mini_pc(800, FLOOR) + boot_stick(620, FLOOR - 56)
         + anim("rock", k, (800, top))
         + update_ring(1070, 200, 40, "#66bb6a")
@@ -691,7 +691,7 @@ def server_rack(cx: float, w: float = 170, h: float = 320) -> str:
             + line(f"M{x0 + 76} {uy + 20} L{x0 + w - 30} {uy + 20} M{x0 + 76} {uy + 36} L{x0 + w - 30} {uy + 36}", 5, "#546e7a")
         )
     return (
-        ground(cx, w * 0.62)
+        ground(cx, w * 0.62, FLOOR)
         + f'<rect x="{x0}" y="{y0}" width="{w}" height="{h}" rx="12" fill="#455a64" stroke="{OL}" stroke-width="8"/>'
         + line(f"M{x0 + 8} {y0 + 16} L{x0 + 8} {FLOOR - 16}", 5, "#607d8b")
         + units
