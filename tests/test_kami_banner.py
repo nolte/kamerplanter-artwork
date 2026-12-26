@@ -51,3 +51,16 @@ def test_ecosystem_table_lists_every_repository_and_is_embedded():
     assert set(banner.ECOSYSTEM) == set(banner.BANNERS)
     assert (banner.OUT_DIR / "ecosystem.md").read_text(encoding="utf-8") == table
     assert banner.ecosystem_table("exports/banner") in (ROOT / "README.md").read_text(encoding="utf-8")
+
+
+def test_every_repository_ships_a_social_preview():
+    from PIL import Image
+
+    shipped = {p.name.removesuffix("-social.png") for p in banner.SOCIAL_DIR.glob("*-social.png")}
+    assert shipped == set(banner.BANNERS)
+    for name in banner.BANNERS:
+        path = banner.SOCIAL_DIR / f"{name}-social.png"
+        assert path.stat().st_size < 1_000_000, name  # GitHub's limit for a social preview
+        with Image.open(path) as img:
+            assert img.size == (1280, 640), name
+    assert banner.render_social("kamerplanter").size == (1280, 640)

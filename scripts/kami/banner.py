@@ -21,7 +21,7 @@ carries the name. Gently animated with CSS inside the SVG (works where GitHub sh
 image). Viewers asking for reduced motion get the still image; renderers without CSS animation
 (cairosvg) draw the first frame.
 
-    uv run python scripts/kami/banner.py [--only kamerplanter-ha,kamerplanter-goose]
+    uv run python scripts/kami/banner.py [--only kamerplanter-ha,kamerplanter-goose] [--social] [--out-dir DIR]
 """
 
 from __future__ import annotations
@@ -239,23 +239,23 @@ def vegetable_bed() -> str:
 # ---------------------------------------------------------------- scene
 
 
-def card(top: str, bottom: str, inner: str, floor: str, edge: str, w: int = W) -> str:
-    """Rounded background card `w` wide: vertical gradient, `inner` (scenery), a floor band (not lit)."""
+def card(top: str, bottom: str, inner: str, floor: str, edge: str, w: int = W, rx: int = 36) -> str:
+    """Background card `w` wide with corner radius `rx`: vertical gradient, `inner` (scenery), a floor band (not lit)."""
     d = f"M0 {FLOOR - 6} Q{w / 4:g} {FLOOR - 22} {w / 2:g} {FLOOR - 8} T{w} {FLOOR - 14}"
     return (
         "<defs>"
         f'<linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
-        f'<clipPath id="c-card"><rect width="{w}" height="{H}" rx="36"/></clipPath>'
+        f'<clipPath id="c-card"><rect width="{w}" height="{H}" rx="{rx}"/></clipPath>'
         "</defs>"
         f'<g clip-path="url(#c-card)"><rect width="{w}" height="{H}" fill="url(#g-card)"/>{inner}'
         f'<path d="{d} L{w} 560 L0 560 Z" fill="{floor}"/><path d="{d}" fill="none" stroke="{edge}" stroke-width="6"/></g>'
     )
 
 
-def card_for(name: str, inner: str = "", w: int = W) -> str:
+def card_for(name: str, inner: str = "", w: int = W, rx: int = 36) -> str:
     """The card of repository `name` in its colours, `w` wide."""
     top, bottom, floor, edge = CARDS[name]
-    return card(top, bottom, inner, floor, edge, w)
+    return card(top, bottom, inner, floor, edge, w, rx)
 
 
 def background() -> str:
@@ -804,7 +804,7 @@ def kamerplanter_tile() -> str:
 
 def appliance_tile() -> str:
     top = FLOOR - 110
-    place = Placement(280, 0.4, baseline=top)
+    place = Placement(280, 0.36, baseline=top)
     k = blinking(kami("happy", HIP_L, WAVE_UP_R, pose("aufrecht"), place))
     return mini_pc(280, FLOOR) + anim("rock", k, (280, top)) + update_ring(488, 96, 34, "#66bb6a")
 
@@ -885,10 +885,74 @@ def render_tile(name: str) -> str:
     return document(f"Kami – {BANNERS[name][0]} tile", card_for(name, w=TILE), TILE_SCENES[name](), w=TILE)
 
 
+# ---------------------------------------------------------------- social preview
+#
+# The card a platform shows for a shared repository link (GitHub "social preview", Open Graph):
+# 1280x640 PNG, full bleed because platforms crop and round the corners themselves. Unlike banner
+# and tile it carries the name, since no README heading stands next to it. Lettering is set with
+# Pillow in the brand typeface, so the result does not depend on the fonts installed.
+
+SOCIAL_DIR = ROOT / "exports/social"
+SOCIAL_W, SOCIAL_H = 1280, 640
+SOCIAL_VIEW = SOCIAL_W * H // SOCIAL_H  # scene units across, at the height of a banner
+FONT = ROOT / "brand/fonts/Quicksand.ttf"
+TEXT_X, TEXT_W = 716, 508  # px: left edge and width of the lettering column
+
+
+def _font(size: int, weight: int):
+    from PIL import ImageFont
+
+    font = ImageFont.truetype(str(FONT), size)
+    font.set_variation_by_axes([weight])
+    return font
+
+
+def _wrap(text: str, font, width: int) -> list[str]:
+    lines: list[str] = []
+    for word in text.split():
+        if lines and font.getlength(f"{lines[-1]} {word}") <= width:
+            lines[-1] += f" {word}"
+        else:
+            lines.append(word)
+    return lines
+
+
+def render_social(name: str):
+    """The social preview of repository `name` as a Pillow image: tile scene left, lettering right."""
+    import io
+
+    import cairosvg
+    from PIL import Image, ImageDraw
+
+    svg = document(f"Kami – {BANNERS[name][0]} social preview", card_for(name, w=SOCIAL_VIEW, rx=0), g(36, 0, TILE_SCENES[name]()), w=SOCIAL_VIEW)
+    img = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=SOCIAL_W, output_height=SOCIAL_H))).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    family, _, product = BANNERS[name][0].partition(" ")
+    headline = product or family
+    size = 92
+    while _font(size, 700).getlength(headline) > TEXT_W:
+        size -= 2
+    body = _font(30, 500)
+    lines = _wrap(ECOSYSTEM[name], body, TEXT_W)
+    block = (56 if product else 0) + size * 1.25 + 24 + len(lines) * 42
+    y = (FLOOR * SOCIAL_H / H - block) / 2 + 10
+    if product:
+        draw.text((TEXT_X, y), family, font=_font(40, 600), fill="#2e7d32")
+        y += 56
+    draw.text((TEXT_X, y), headline, font=_font(size, 700), fill=OL)
+    y += size * 1.25 + 24
+    for text in lines:
+        draw.text((TEXT_X, y), text, font=body, fill="#37474f")
+        y += 42
+    return img
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
     ap.add_argument("--only", help="comma-separated repository names")
+    ap.add_argument("--social", action="store_true", help=f"also write the social previews (PNG) to {SOCIAL_DIR.relative_to(ROOT)}")
     args = ap.parse_args()
     args.out_dir.mkdir(parents=True, exist_ok=True)
     for name in args.only.split(",") if args.only else BANNERS:
@@ -896,6 +960,10 @@ def main() -> None:
             dst = args.out_dir / f"{name}-{kind}.svg"
             dst.write_text(svg, encoding="utf-8")
             print(dst.relative_to(ROOT) if dst.is_relative_to(ROOT) else dst)
+        if args.social:
+            SOCIAL_DIR.mkdir(parents=True, exist_ok=True)
+            render_social(name).save(SOCIAL_DIR / f"{name}-social.png", optimize=True)
+            print((SOCIAL_DIR / f"{name}-social.png").relative_to(ROOT))
     if not args.only:
         (args.out_dir / "ecosystem.md").write_text(ecosystem_table(), encoding="utf-8")
 

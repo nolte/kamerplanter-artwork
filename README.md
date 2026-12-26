@@ -67,6 +67,8 @@ kamerplanter-artwork/
 | [`brand/logo@2x.png`](brand/logo@2x.png), [`brand/icon@2x.png`](brand/icon@2x.png) | Canonical brand mark (512×512, transparent); app icons and the logo are derived from it |
 | [`exports/icons/`](exports/icons/README.md) | Icons currently shipped by `kamerplanter` (PWA icons, docs logo) with their target paths |
 | `exports/banner/` | README banners and square tiles of all Kamerplanter repositories (`kamerplanter`, `-android`, `-ha`, `-goose`, `-appliance`, `-infrastructure`, `-artwork`) and the ecosystem table `ecosystem.md` built from the tiles, composed by `scripts/kami/banner.py` |
+| `exports/social/` | Social previews (1280×640 PNG, with the project name) of all Kamerplanter repositories, to upload under *Settings → Social preview*; rendered by `scripts/kami/banner.py --social` |
+| `brand/fonts/` | Quicksand, the brand typeface for lettering in generated images (SIL Open Font License, see `OFL.txt`) |
 | [`exports/illustrations/`](exports/illustrations/README.md) | Illustrations currently shipped by the `kamerplanter` frontend (features, phases, states, onboarding, errors) |
 | [`scripts/kami/README.md`](scripts/kami/README.md) | Render pipeline: providers, models, prerequisites, review loop |
 | [`.claude/agents/kami-image-reviewer.md`](.claude/agents/kami-image-reviewer.md) | Reviewer agent that approves or rejects one generated image |
