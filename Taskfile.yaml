@@ -11,6 +11,14 @@ tasks:
     cmds:
       - uv run --group docs mkdocs build --strict
 
+  docs:lock:
+    desc: |
+      Regenerate docs/requirements.lock.txt (hashed) from the `docs` dependency
+      group in uv.lock. The release docs deploy installs from this file; CI
+      fails when it drifts from uv.lock.
+    cmds:
+      - uv export --frozen --only-group docs --no-emit-project --format requirements-txt --output-file docs/requirements.lock.txt --quiet
+
   docs:serve:
     desc: Serve the MkDocs site with live reload on localhost:8000.
     cmds:

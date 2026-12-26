@@ -11,6 +11,9 @@ edit_uri: edit/develop/docs/
 copyright: Copyright &copy; 2026 nolte
 
 docs_dir: docs
+# The hashed install set for the docs deploy lives beside the docs but is not a page.
+exclude_docs: |
+  /requirements.lock.txt
 
 theme:
   name: material
