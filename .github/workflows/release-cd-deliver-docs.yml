@@ -1,0 +1,29 @@
+name: release-cd-deliver-docs
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One Pages target per repository, so the group carries no branch identity.
+# A delivery in flight is never cancelled: that could leave the site half
+# published.
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  publish_docs:
+    uses: nolte/gh-plumbing/.github/workflows/reusable-mkdocs.yaml@a4655795b1c9927947db97467d30d9e7c5868384 # v2.4.0
+    with:
+      # Hashed lock exported from uv.lock (`task docs:lock`); pip switches to
+      # hash-checking mode because every requirement carries `--hash`.
+      requirements: docs/requirements.lock.txt
+    secrets:
+      token: ${{ secrets.GITHUB_TOKEN }}
+    # The reusable runs `mkdocs gh-deploy`, a push to the gh-pages branch.
+    permissions:
+      contents: write
