@@ -948,24 +948,34 @@ def render_social(name: str):
     return img
 
 
+def _shown(path: Path) -> Path:
+    return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument(
+        "--out-dir",
+        type=Path,
+        help=f"write everything here instead of {OUT_DIR.relative_to(ROOT)} and {SOCIAL_DIR.relative_to(ROOT)}",
+    )
     ap.add_argument("--only", help="comma-separated repository names")
-    ap.add_argument("--social", action="store_true", help=f"also write the social previews (PNG) to {SOCIAL_DIR.relative_to(ROOT)}")
+    ap.add_argument("--social", action="store_true", help="also write the social previews (PNG)")
     args = ap.parse_args()
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir, social_dir = args.out_dir or OUT_DIR, args.out_dir or SOCIAL_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     for name in args.only.split(",") if args.only else BANNERS:
         for kind, svg in (("banner", render(name)), ("tile", render_tile(name))):
-            dst = args.out_dir / f"{name}-{kind}.svg"
+            dst = out_dir / f"{name}-{kind}.svg"
             dst.write_text(svg, encoding="utf-8")
-            print(dst.relative_to(ROOT) if dst.is_relative_to(ROOT) else dst)
+            print(_shown(dst))
         if args.social:
-            SOCIAL_DIR.mkdir(parents=True, exist_ok=True)
-            render_social(name).save(SOCIAL_DIR / f"{name}-social.png", optimize=True)
-            print((SOCIAL_DIR / f"{name}-social.png").relative_to(ROOT))
+            social_dir.mkdir(parents=True, exist_ok=True)
+            dst = social_dir / f"{name}-social.png"
+            render_social(name).save(dst, optimize=True)
+            print(_shown(dst))
     if not args.only:
-        (args.out_dir / "ecosystem.md").write_text(ecosystem_table(), encoding="utf-8")
+        (out_dir / "ecosystem.md").write_text(ecosystem_table(), encoding="utf-8")
 
 
 if __name__ == "__main__":

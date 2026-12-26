@@ -324,7 +324,7 @@ and round the card themselves. It is the image a platform shows when a repositor
 GitHub offers no API for it, so each file is uploaded by hand under *Settings → Social preview* of
 its repository. The lettering is set in `brand/fonts/Quicksand.ttf`, so it does not depend on the
 fonts installed; the PNG bytes can still differ between cairo versions, which is why the previews
-are only rendered on request and the tests check size and format, not the bytes.
+are only rendered on request and the tests check file size and pixel dimensions, not the bytes.
 
 ## Logo & app-icons come from brand/, not FLUX
 
