@@ -21,6 +21,7 @@ integration, documentation, and social media.
 - [Quality criteria](#quality-criteria)
 - [Naming conventions](#naming-conventions)
 - [Consuming repositories](#consuming-repositories)
+- [Kamerplanter ecosystem](#kamerplanter-ecosystem)
 - [License](#license)
 
 ---
@@ -65,7 +66,7 @@ kamerplanter-artwork/
 | [`analysis/kami-shipped-assets-audit-2026-12.md`](analysis/kami-shipped-assets-audit-2026-12.md) | Quality audit of every shipped icon and illustration against the Kami reference v1.3 |
 | [`brand/logo@2x.png`](brand/logo@2x.png), [`brand/icon@2x.png`](brand/icon@2x.png) | Canonical brand mark (512×512, transparent); app icons and the logo are derived from it |
 | [`exports/icons/`](exports/icons/README.md) | Icons currently shipped by `kamerplanter` (PWA icons, docs logo) with their target paths |
-| `exports/banner/` | README banners of this repository and of the other Kamerplanter repositories (`kamerplanter`, `-android`, `-ha`, `-goose`, `-appliance`, `-infrastructure`), composed by `scripts/kami/banner.py` |
+| `exports/banner/` | README banners and square tiles of all Kamerplanter repositories (`kamerplanter`, `-android`, `-ha`, `-goose`, `-appliance`, `-infrastructure`, `-artwork`) and the ecosystem table `ecosystem.md` built from the tiles, composed by `scripts/kami/banner.py` |
 | [`exports/illustrations/`](exports/illustrations/README.md) | Illustrations currently shipped by the `kamerplanter` frontend (features, phases, states, onboarding, errors) |
 | [`scripts/kami/README.md`](scripts/kami/README.md) | Render pipeline: providers, models, prerequisites, review loop |
 | [`.claude/agents/kami-image-reviewer.md`](.claude/agents/kami-image-reviewer.md) | Reviewer agent that approves or rejects one generated image |
@@ -208,6 +209,22 @@ Dark-mode variants get the suffix `-dark`.
 
 Application repositories take files from `exports/` only and do not modify them
 locally. Corrections happen here and are distributed from here.
+
+## Kamerplanter ecosystem
+
+The repositories that make up Kamerplanter, each with its Kami tile:
+
+<!-- kamerplanter-ecosystem:start -->
+| | Project |
+|---|---|
+| <a href="https://github.com/nolte/kamerplanter"><img src="exports/banner/kamerplanter-tile.svg" width="96" height="96" alt="Kamerplanter"></a> | **[kamerplanter](https://github.com/nolte/kamerplanter)**<br>The plant lifecycle management system itself: plan, grow, care for and harvest plants, from seed to harvest. |
+| <a href="https://github.com/nolte/kamerplanter-ha"><img src="exports/banner/kamerplanter-ha-tile.svg" width="96" height="96" alt="Kamerplanter Home Assistant"></a> | **[kamerplanter-ha](https://github.com/nolte/kamerplanter-ha)**<br>Custom integration that brings plants, tanks and care tasks from Kamerplanter into Home Assistant. |
+| <a href="https://github.com/nolte/kamerplanter-android"><img src="exports/banner/kamerplanter-android-tile.svg" width="96" height="96" alt="Kamerplanter Android"></a> | **[kamerplanter-android](https://github.com/nolte/kamerplanter-android)**<br>Native Android companion app: capture pest photos with a USB/UVC microscope and upload them to Kamerplanter. |
+| <a href="https://github.com/nolte/kamerplanter-goose"><img src="exports/banner/kamerplanter-goose-tile.svg" width="96" height="96" alt="Kamerplanter Goose"></a> | **[kamerplanter-goose](https://github.com/nolte/kamerplanter-goose)**<br>Shareable Goose recipes that wire the Kamerplanter and Home Assistant MCP servers into repeatable plant-care runs. |
+| <a href="https://github.com/nolte/kamerplanter-appliance"><img src="exports/banner/kamerplanter-appliance-tile.svg" width="96" height="96" alt="Kamerplanter Appliance"></a> | **[kamerplanter-appliance](https://github.com/nolte/kamerplanter-appliance)**<br>Bootable, self-updating appliance that runs Kamerplanter on Proxmox VE, hosted servers and mini PCs. |
+| <a href="https://github.com/nolte/kamerplanter-infrastructure"><img src="exports/banner/kamerplanter-infrastructure-tile.svg" width="96" height="96" alt="Kamerplanter Infrastructure"></a> | **[kamerplanter-infrastructure](https://github.com/nolte/kamerplanter-infrastructure)**<br>Terraform modules and scripts that deploy the Kamerplanter appliance on Proxmox VE and hosting providers. |
+| <a href="https://github.com/nolte/kamerplanter-artwork"><img src="exports/banner/kamerplanter-artwork-tile.svg" width="96" height="96" alt="Kamerplanter Artwork"></a> | **[kamerplanter-artwork](https://github.com/nolte/kamerplanter-artwork)**<br>Kami, the mascot: character reference, illustrations, icons and the banners of all Kamerplanter repositories. |
+<!-- kamerplanter-ecosystem:end -->
 
 ## License
 

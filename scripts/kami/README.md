@@ -309,6 +309,14 @@ README themes. A gentle CSS animation inside the SVG is switched off for `prefer
 uv run python scripts/kami/banner.py [--only kamerplanter-ha]
 ```
 
+The same run writes one square tile per repository (`<repository>-tile.svg`, 560x560: KAMI and the
+one prop that stands for the repository, in the card colours of its banner) and, when run without
+`--only`, `exports/banner/ecosystem.md`. That file is the ecosystem table every Kamerplanter README
+embeds between the `kamerplanter-ecosystem` markers: tile in the first column, repository name and
+one-line description in the second. The tiles are loaded from this repository's `develop` branch, so
+a re-rendered tile reaches every README without touching the other repositories; a changed
+description or a new repository means copying the block again.
+
 ## Logo & app-icons come from brand/, not FLUX
 
 The app logo and PWA icons are hand-crafted brand marks that already exist under
