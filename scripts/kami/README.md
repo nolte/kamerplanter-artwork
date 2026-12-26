@@ -309,6 +309,23 @@ README themes. A gentle CSS animation inside the SVG is switched off for `prefer
 uv run python scripts/kami/banner.py [--only kamerplanter-ha]
 ```
 
+The same run writes one square tile per repository (`<repository>-tile.svg`, 560x560: KAMI and the
+one prop that stands for the repository, in the card colours of its banner) and, when run without
+`--only`, `exports/banner/ecosystem.md`. That file is the ecosystem table every Kamerplanter README
+embeds between the `kamerplanter-ecosystem` markers: tile in the first column, repository name and
+one-line description in the second. The tiles are loaded from this repository's `develop` branch, so
+a re-rendered tile reaches every README without touching the other repositories; a changed
+description or a new repository means copying the block again.
+
+`--social` additionally renders the social preview of each repository to
+`exports/social/<repository>-social.png` (1280x640 PNG): the tile scene on the left, the project
+name and the description from the ecosystem table on the right, full bleed because platforms crop
+and round the card themselves. It is the image a platform shows when a repository link is shared.
+GitHub offers no API for it, so each file is uploaded by hand under *Settings → Social preview* of
+its repository. The lettering is set in `brand/fonts/Quicksand.ttf`, so it does not depend on the
+fonts installed; the PNG bytes can still differ between cairo versions, which is why the previews
+are only rendered on request and the tests check file size and pixel dimensions, not the bytes.
+
 ## Logo & app-icons come from brand/, not FLUX
 
 The app logo and PWA icons are hand-crafted brand marks that already exist under

@@ -11,13 +11,17 @@ kamerplanter-appliance – KAMI stands on a mini PC with a boot stick; container
 kamerplanter-infrastructure – KAMI in a hard hat with a wrench builds from a blueprint: the appliance
                         lands on a server rack, in a cloud and on a mini PC
 
+Each repository also gets a square tile (560x560): KAMI and the one prop that stands for it, in the
+card colours of its banner. The tiles illustrate the ecosystem table (ecosystem.md), which every
+Kamerplanter README embeds.
+
 Wide format (1600x560) on a rounded card, so a banner reads on light and dark README themes. Same
 builder and 3D look as the illustration series (compose.py), no lettering: the README heading
 carries the name. Gently animated with CSS inside the SVG (works where GitHub shows the README
 image). Viewers asking for reduced motion get the still image; renderers without CSS animation
 (cairosvg) draw the first frame.
 
-    uv run python scripts/kami/banner.py [--only kamerplanter-ha,kamerplanter-goose]
+    uv run python scripts/kami/banner.py [--only kamerplanter-ha,kamerplanter-goose] [--social] [--out-dir DIR]
 """
 
 from __future__ import annotations
@@ -56,6 +60,17 @@ from features import CURIOUS, HIP_L, WAVE_UP_R, basket, book, checklist, databas
 W, H = 1600, 560
 FLOOR = 486  # scene y where everything stands
 OUT_DIR = ROOT / "exports/banner"
+
+# Card colours per repository: gradient top and bottom, floor band, floor edge.
+CARDS = {
+    "kamerplanter-artwork": ("#81d4fa", "#e1f5fe", "#9ccc65", "#8bc34a"),
+    "kamerplanter-android": ("#e0f2f1", "#b2dfdb", "#80cbc4", "#4db6ac"),
+    "kamerplanter-ha": ("#e3f2fd", "#bbdefb", "#bcaaa4", "#a1887f"),
+    "kamerplanter-goose": ("#fff8e1", "#ffe0b2", "#ffcc80", "#ffb74d"),
+    "kamerplanter": ("#f1f8e9", "#dcedc8", "#a5d6a7", "#81c784"),
+    "kamerplanter-appliance": ("#ede7f6", "#d1c4e9", "#b39ddb", "#9575cd"),
+    "kamerplanter-infrastructure": ("#eceff1", "#cfd8dc", "#b0bec5", "#90a4ae"),
+}
 
 WOOD, WOOD_DARK, WOOD_LIGHT = "#a1887f", "#795548", "#bcaaa4"
 PAINTS = ["#66bb6a", "#ffa726", "#5c6bc0", "#ef5350", "#ffee58", "#4fc3f7"]
@@ -224,17 +239,23 @@ def vegetable_bed() -> str:
 # ---------------------------------------------------------------- scene
 
 
-def card(top: str, bottom: str, inner: str, floor: str, edge: str) -> str:
-    """Rounded background card: vertical gradient, `inner` (scenery), a floor band (not lit)."""
-    d = f"M0 {FLOOR - 6} Q400 {FLOOR - 22} 800 {FLOOR - 8} T1600 {FLOOR - 14}"
+def card(top: str, bottom: str, inner: str, floor: str, edge: str, w: int = W, rx: int = 36) -> str:
+    """Background card `w` wide with corner radius `rx`: vertical gradient, `inner` (scenery), a floor band (not lit)."""
+    d = f"M0 {FLOOR - 6} Q{w / 4:g} {FLOOR - 22} {w / 2:g} {FLOOR - 8} T{w} {FLOOR - 14}"
     return (
         "<defs>"
         f'<linearGradient id="g-card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="{top}"/><stop offset="1" stop-color="{bottom}"/></linearGradient>'
-        f'<clipPath id="c-card"><rect width="{W}" height="{H}" rx="36"/></clipPath>'
+        f'<clipPath id="c-card"><rect width="{w}" height="{H}" rx="{rx}"/></clipPath>'
         "</defs>"
-        f'<g clip-path="url(#c-card)"><rect width="{W}" height="{H}" fill="url(#g-card)"/>{inner}'
-        f'<path d="{d} L1600 560 L0 560 Z" fill="{floor}"/><path d="{d}" fill="none" stroke="{edge}" stroke-width="6"/></g>'
+        f'<g clip-path="url(#c-card)"><rect width="{w}" height="{H}" fill="url(#g-card)"/>{inner}'
+        f'<path d="{d} L{w} 560 L0 560 Z" fill="{floor}"/><path d="{d}" fill="none" stroke="{edge}" stroke-width="6"/></g>'
     )
+
+
+def card_for(name: str, inner: str = "", w: int = W, rx: int = 36) -> str:
+    """The card of repository `name` in its colours, `w` wide."""
+    top, bottom, floor, edge = CARDS[name]
+    return card(top, bottom, inner, floor, edge, w, rx)
 
 
 def background() -> str:
@@ -246,7 +267,7 @@ def background() -> str:
         + "".join(line(f"M{x} {y} L{x} {y + 40}", 6, "#8d6e63") for x, y in [(1060, 296), (1130, 292), (1200, 288), (1270, 284)])
         + line("M1050 306 L1280 294 M1050 322 L1280 310", 4, "#8d6e63")
     )
-    return card("#81d4fa", "#e1f5fe", sky + hills, "#9ccc65", "#8bc34a")
+    return card_for("kamerplanter-artwork", sky + hills)
 
 
 def scene() -> str:
@@ -327,7 +348,7 @@ def phone(x0: float, y0: float, w: float, h: float) -> str:
 
 def android_background() -> str:
     dots = "".join(f'<circle cx="{x}" cy="{y}" r="5" fill="#ffffff" opacity=".7"/>' for x in range(60, 1600, 120) for y in (60, 180, 300))
-    return card("#e0f2f1", "#b2dfdb", dots, "#80cbc4", "#4db6ac")
+    return card_for("kamerplanter-android", dots)
 
 
 def android_scene() -> str:
@@ -409,7 +430,7 @@ def ha_background() -> str:
         + '<rect x="640" y="150" width="120" height="150" rx="10" fill="#e3f2fd" stroke="#90caf9" stroke-width="10"/>'
         + line("M700 150 L700 300 M640 225 L760 225", 8, "#90caf9")
     )
-    return card("#e3f2fd", "#bbdefb", house, "#bcaaa4", "#a1887f")
+    return card_for("kamerplanter-ha", house)
 
 
 def ha_scene() -> str:
@@ -502,7 +523,7 @@ def mini_house(cx: float) -> str:
 
 def goose_background() -> str:
     tiles = "".join(f'<rect x="{x}" y="{y}" width="56" height="56" rx="6" fill="#ffffff" opacity=".45"/>' for x in range(20, 1600, 80) for y in (40, 120))
-    return card("#fff8e1", "#ffe0b2", tiles, "#ffcc80", "#ffb74d")
+    return card_for("kamerplanter-goose", tiles)
 
 
 def goose_scene() -> str:
@@ -580,7 +601,7 @@ def kamerplanter_background() -> str:
         '<path d="M120 560 L120 230 Q800 -60 1480 230 L1480 560 Z" fill="#ffffff" opacity=".55"/>'
         + bars + line("M120 560 L120 230 Q800 -60 1480 230 L1480 560", 12, "#c5e1a5") + line("M120 300 L1480 300", 8, "#c5e1a5")
     )
-    return card("#f1f8e9", "#dcedc8", house, "#a5d6a7", "#81c784")
+    return card_for("kamerplanter", house)
 
 
 def kamerplanter_scene() -> str:
@@ -631,7 +652,7 @@ def update_ring(x: float, y: float, r: float, color: str) -> str:
 
 def appliance_background() -> str:
     shelf = "".join(f'<rect x="{x}" y="{y}" width="150" height="10" rx="5" fill="#ffffff" opacity=".6"/>' for x in range(40, 1600, 210) for y in (70, 190))
-    return card("#ede7f6", "#d1c4e9", shelf, "#b39ddb", "#9575cd")
+    return card_for("kamerplanter-appliance", shelf)
 
 
 def appliance_scene() -> str:
@@ -700,7 +721,7 @@ def server_rack(cx: float, w: float = 170, h: float = 320) -> str:
 
 def infrastructure_background() -> str:
     grid = "".join(line(f"M{x} 0 L{x} 560", 3, "#ffffff") for x in range(80, 1600, 80)) + "".join(line(f"M0 {y} L1600 {y}", 3, "#ffffff") for y in range(80, 480, 80))
-    return card("#eceff1", "#cfd8dc", f'<g opacity=".5">{grid}</g>', "#b0bec5", "#90a4ae")
+    return card_for("kamerplanter-infrastructure", f'<g opacity=".5">{grid}</g>')
 
 
 def infrastructure_scene() -> str:
@@ -724,12 +745,122 @@ def infrastructure_scene() -> str:
     )
 
 
-def document(title: str, background_svg: str, scene_svg: str, source: str = "banner.py") -> str:
+# ---------------------------------------------------------------- tiles
+#
+# One square tile (560x560) per repository for the ecosystem table in the READMEs: the card colours
+# of the banner, KAMI and the one prop that stands for the repository. Shown at about 100 px, so a
+# tile carries no scenery and no detail a banner would.
+
+TILE = H
+
+
+def scaled(inner: str, s: float, dx: float = 0) -> str:
+    """Shrink a prop drawn in scene coordinates about the floor line and shift it by `dx`."""
+    return g(dx, FLOOR * (1 - s), inner, s)
+
+
+def artwork_tile() -> str:
+    place = Placement(272, 0.46, baseline=FLOOR)
+    hand_r = (880, 640)
+    left = Arm((270, 760), (200, 740), (180, 700))
+    right = Arm((780, 700), (850, 660), hand_r)
+    extra = g(84, 700, palette(), 1.0, -12) + g(*hand_r, brush(110, "#ffee58"), 1.3, -38) + sun_hat()
+    k = blinking(kami("happy", left, right, pose("entspannt"), place, extra=extra))
+    return anim("spin", sun(476, 84, 30)) + anim("rock", k, (272, FLOOR))
+
+
+def android_tile() -> str:
+    place = Placement(180, 0.42, baseline=FLOOR)
+    hand = (933, 561)
+    right = Arm((780, 700), (870, 620), hand)
+    k = blinking(kami("curious", REST_L, right, CURIOUS, place, extra=g(*hand, microscope(), 1.0, -20)))
+    return scaled(phone(0, 60, 260, 400), 0.62, 380) + anim("rock", k, (180, FLOOR))
+
+
+def ha_tile() -> str:
+    place = Placement(210, 0.48, baseline=FLOOR)
+    k = blinking(kami("happy", REST_L, REST_R, pose("aufrecht"), place, extra=moisture_sensor()))
+    return mini_house(462) + anim("rock", k, (210, FLOOR))
+
+
+def goose_tile() -> str:
+    place = Placement(160, 0.4, baseline=FLOOR)
+    k = blinking(kami("curious", REST_L, REST_R, CURIOUS, place, extra=chef_hat()))
+    return anim("rock", k, (160, FLOOR)) + scaled(goose(), 0.8, -150)
+
+
+def kamerplanter_tile() -> str:
+    place = Placement(180, 0.46, baseline=FLOOR)
+    hand = (880, 470)
+    right = Arm((760, 680), (840, 580), hand)
+    k = blinking(kami("happy", REST_L, right, pose("entspannt"), place, extra=g(*hand, watering_can(0, 0), 1.6)))
+    watered = place.to_scene(hand)[0] + 110
+    return (
+        anim("spin", sun(482, 80, 28))
+        + ground(watered, 40, FLOOR) + mini_pot(watered, FLOOR, 0.6, "seedling")
+        + anim("rock", k, (180, FLOOR))
+    )
+
+
+def appliance_tile() -> str:
+    top = FLOOR - 110
+    place = Placement(280, 0.36, baseline=top)
+    k = blinking(kami("happy", HIP_L, WAVE_UP_R, pose("aufrecht"), place))
+    return mini_pc(280, FLOOR) + anim("rock", k, (280, top)) + update_ring(488, 96, 34, "#66bb6a")
+
+
+def infrastructure_tile() -> str:
+    place = Placement(190, 0.45, baseline=FLOOR)
+    right = Arm((780, 700), (860, 620), (900, 560))
+    k = blinking(kami("happy", HIP_L, right, pose("aufrecht"), place, extra=helmet() + wrench(906, 500, 1.5, 18)))
+    return server_rack(470, 130, 300) + leaf_badge(520, FLOOR - 300, 22) + anim("rock", k, (190, FLOOR))
+
+
+TILE_SCENES = {
+    "kamerplanter-artwork": artwork_tile,
+    "kamerplanter-android": android_tile,
+    "kamerplanter-ha": ha_tile,
+    "kamerplanter-goose": goose_tile,
+    "kamerplanter": kamerplanter_tile,
+    "kamerplanter-appliance": appliance_tile,
+    "kamerplanter-infrastructure": infrastructure_tile,
+}
+
+
+RAW = "https://raw.githubusercontent.com/nolte/kamerplanter-artwork/develop/exports/banner"
+ECOSYSTEM_START, ECOSYSTEM_END = "<!-- kamerplanter-ecosystem:start -->", "<!-- kamerplanter-ecosystem:end -->"
+
+# Table order and the one-line description of each repository.
+ECOSYSTEM = {
+    "kamerplanter": "The plant lifecycle management system itself: plan, grow, care for and harvest plants, from seed to harvest.",
+    "kamerplanter-ha": "Custom integration that brings plants, tanks and care tasks from Kamerplanter into Home Assistant.",
+    "kamerplanter-android": "Native Android companion app: capture pest photos with a USB/UVC microscope and upload them to Kamerplanter.",
+    "kamerplanter-goose": "Shareable Goose recipes that wire the Kamerplanter and Home Assistant MCP servers into repeatable plant-care runs.",
+    "kamerplanter-appliance": "Bootable, self-updating appliance that runs Kamerplanter on Proxmox VE, hosted servers and mini PCs.",
+    "kamerplanter-infrastructure": "Terraform modules and scripts that deploy the Kamerplanter appliance on Proxmox VE and hosting providers.",
+    "kamerplanter-artwork": "Kami, the mascot: character reference, illustrations, icons and the banners of all Kamerplanter repositories.",
+}
+
+
+def ecosystem_table(base: str = RAW) -> str:
+    """The Markdown block every Kamerplanter README embeds: one row per repository, tile and description.
+
+    `base` is where the tiles are loaded from; this repository's own README uses the relative path.
+    """
+    rows = "".join(
+        f'| <a href="https://github.com/nolte/{name}"><img src="{base}/{name}-tile.svg" width="96" height="96" alt="{BANNERS[name][0]}"></a> '
+        f"| **[{name}](https://github.com/nolte/{name})**<br>{text} |\n"
+        for name, text in ECOSYSTEM.items()
+    )
+    return f"{ECOSYSTEM_START}\n| | Project |\n|---|---|\n{rows}{ECOSYSTEM_END}\n"
+
+
+def document(title: str, background_svg: str, scene_svg: str, source: str = "banner.py", w: int = W) -> str:
     """The banner SVG: animation style, prop light, unlit background card, lit scene."""
     return (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         f"<!-- {title}, generated by scripts/kami/{source} -->\n"
-        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">\n'
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {H}" width="{w}" height="{H}">\n'
         f"<title>{title}</title>\n{STYLE}{DEPTH_DEFS}{background_svg}{lit(scene_svg)}\n</svg>\n"
     )
 
@@ -750,16 +881,101 @@ def render(name: str) -> str:
     return document(f"Kami – {title} banner", back(), front())
 
 
+def render_tile(name: str) -> str:
+    return document(f"Kami – {BANNERS[name][0]} tile", card_for(name, w=TILE), TILE_SCENES[name](), w=TILE)
+
+
+# ---------------------------------------------------------------- social preview
+#
+# The card a platform shows for a shared repository link (GitHub "social preview", Open Graph):
+# 1280x640 PNG, full bleed because platforms crop and round the corners themselves. Unlike banner
+# and tile it carries the name, since no README heading stands next to it. Lettering is set with
+# Pillow in the brand typeface, so the result does not depend on the fonts installed.
+
+SOCIAL_DIR = ROOT / "exports/social"
+SOCIAL_W, SOCIAL_H = 1280, 640
+SOCIAL_VIEW = SOCIAL_W * H // SOCIAL_H  # scene units across, at the height of a banner
+FONT = ROOT / "brand/fonts/Quicksand.ttf"
+TEXT_X, TEXT_W = 716, 508  # px: left edge and width of the lettering column
+
+
+def _font(size: int, weight: int):
+    from PIL import ImageFont
+
+    font = ImageFont.truetype(str(FONT), size)
+    font.set_variation_by_axes([weight])
+    return font
+
+
+def _wrap(text: str, font, width: int) -> list[str]:
+    lines: list[str] = []
+    for word in text.split():
+        if lines and font.getlength(f"{lines[-1]} {word}") <= width:
+            lines[-1] += f" {word}"
+        else:
+            lines.append(word)
+    return lines
+
+
+def render_social(name: str):
+    """The social preview of repository `name` as a Pillow image: tile scene left, lettering right."""
+    import io
+
+    import cairosvg
+    from PIL import Image, ImageDraw
+
+    svg = document(f"Kami – {BANNERS[name][0]} social preview", card_for(name, w=SOCIAL_VIEW, rx=0), g(36, 0, TILE_SCENES[name]()), w=SOCIAL_VIEW)
+    img = Image.open(io.BytesIO(cairosvg.svg2png(bytestring=svg.encode(), output_width=SOCIAL_W, output_height=SOCIAL_H))).convert("RGB")
+    draw = ImageDraw.Draw(img)
+
+    family, _, product = BANNERS[name][0].partition(" ")
+    headline = product or family
+    size = 92
+    while _font(size, 700).getlength(headline) > TEXT_W:
+        size -= 2
+    body = _font(30, 500)
+    lines = _wrap(ECOSYSTEM[name], body, TEXT_W)
+    block = (56 if product else 0) + size * 1.25 + 24 + len(lines) * 42
+    y = (FLOOR * SOCIAL_H / H - block) / 2 + 10
+    if product:
+        draw.text((TEXT_X, y), family, font=_font(40, 600), fill="#2e7d32")
+        y += 56
+    draw.text((TEXT_X, y), headline, font=_font(size, 700), fill=OL)
+    y += size * 1.25 + 24
+    for text in lines:
+        draw.text((TEXT_X, y), text, font=body, fill="#37474f")
+        y += 42
+    return img
+
+
+def _shown(path: Path) -> Path:
+    return path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--out-dir", type=Path, default=OUT_DIR)
+    ap.add_argument(
+        "--out-dir",
+        type=Path,
+        help=f"write everything here instead of {OUT_DIR.relative_to(ROOT)} and {SOCIAL_DIR.relative_to(ROOT)}",
+    )
     ap.add_argument("--only", help="comma-separated repository names")
+    ap.add_argument("--social", action="store_true", help="also write the social previews (PNG)")
     args = ap.parse_args()
-    args.out_dir.mkdir(parents=True, exist_ok=True)
+    out_dir, social_dir = args.out_dir or OUT_DIR, args.out_dir or SOCIAL_DIR
+    out_dir.mkdir(parents=True, exist_ok=True)
     for name in args.only.split(",") if args.only else BANNERS:
-        dst = args.out_dir / f"{name}-banner.svg"
-        dst.write_text(render(name), encoding="utf-8")
-        print(dst.relative_to(ROOT) if dst.is_relative_to(ROOT) else dst)
+        for kind, svg in (("banner", render(name)), ("tile", render_tile(name))):
+            dst = out_dir / f"{name}-{kind}.svg"
+            dst.write_text(svg, encoding="utf-8")
+            print(_shown(dst))
+        if args.social:
+            social_dir.mkdir(parents=True, exist_ok=True)
+            dst = social_dir / f"{name}-social.png"
+            render_social(name).save(dst, optimize=True)
+            print(_shown(dst))
+    if not args.only:
+        (out_dir / "ecosystem.md").write_text(ecosystem_table(), encoding="utf-8")
 
 
 if __name__ == "__main__":
