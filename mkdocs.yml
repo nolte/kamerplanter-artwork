@@ -97,7 +97,18 @@ nav:
   - Home: index.md
   - Getting Started:
       - getting-started/index.md
+      - getting-started/first-asset.md
   - Guides:
       - guides/index.md
+      - guides/use-assets.md
+      - guides/compose-illustrations.md
+      - guides/render-and-review.md
+      - guides/vectorize-and-export.md
+      - guides/banners-and-social.md
+      - guides/build-docs.md
   - References:
       - references/index.md
+      - references/kami-character.md
+      - references/asset-catalog.md
+      - references/naming-conventions.md
+      - references/render-pipeline.md
