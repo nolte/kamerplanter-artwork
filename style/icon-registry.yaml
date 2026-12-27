@@ -1,0 +1,136 @@
+# Kamerplanter icon registry — one visual per concept for every app.
+#
+# Consumers: kamerplanter (web), kamerplanter-ha, kamerplanter-android.
+# Keys are the backend's own identifiers (enum values, phase names), so no app needs a mapping.
+#
+#   mdi           Material Design Icons name (without the `mdi:` prefix). Single-colour glyph for
+#                 entity icons, tabs, chips and buttons.
+#   emoji         Pictogram for plain-text surfaces (Home Assistant calendar event titles).
+#   illustration  Multi-colour Kami artwork, relative to the repository root. For heroes, empty
+#                 states and the phase timeline — never as a small functional icon.
+#   color         Light and dark theme colour. Source: kamerplanter
+#                 `src/frontend/src/theme/domainColors.ts`.
+#
+# Only `mdi` is required. tests/test_icon_registry.py checks the file.
+version: 1
+
+concepts:
+  plant:
+    mdi: flower
+    emoji: "🌱"
+    illustration: exports/illustrations/features/feature-kami-plants.svg
+  location:
+    mdi: map-marker
+    illustration: exports/illustrations/features/feature-kami-locations.svg
+  task:
+    mdi: clipboard-check-outline
+    emoji: "📌"
+    illustration: exports/illustrations/features/feature-kami-tasks.svg
+  overdue:
+    mdi: alert-circle
+  watering:
+    mdi: watering-can
+    emoji: "💧"
+    illustration: exports/illustrations/features/feature-kami-watering.svg
+  fertilizing:
+    mdi: bottle-tonic
+    emoji: "🧪"
+    illustration: exports/illustrations/features/feature-kami-fertilizer.svg
+  tank:
+    mdi: barrel
+    illustration: exports/illustrations/features/feature-kami-tanks.svg
+  humidity:
+    mdi: water-percent
+  repotting:
+    mdi: flower-pollen
+    emoji: "🪴"
+  pruning:
+    mdi: content-cut
+    emoji: "✂️"
+  pest:
+    mdi: bug
+    emoji: "🐛"
+    illustration: exports/illustrations/features/feature-kami-ipm.svg
+
+# Growth phases. `harvest` is also the icon for the harvest feature.
+phases:
+  germination:
+    mdi: seed-outline
+    emoji: "🌱"
+    illustration: exports/illustrations/phases/timeline-kami-phase-germination.svg
+    color: {light: "#81C784", dark: "#A5D6A7"}
+  seedling:
+    mdi: sprout
+    emoji: "🌿"
+    illustration: exports/illustrations/phases/timeline-kami-phase-seedling.svg
+    color: {light: "#66BB6A", dark: "#81C784"}
+  juvenile:
+    mdi: sprout-outline
+    emoji: "🌻"
+    illustration: exports/illustrations/phases/timeline-kami-phase-juvenile.svg
+    color: {light: "#9CCC65", dark: "#AED581"}
+  vegetative:
+    mdi: leaf
+    emoji: "🌾"
+    illustration: exports/illustrations/phases/timeline-kami-phase-vegetative.svg
+    color: {light: "#43A047", dark: "#66BB6A"}
+  leaf_phase:
+    mdi: leaf-maple
+    emoji: "🪴"
+    illustration: exports/illustrations/phases/timeline-kami-phase-leaf-phase.svg
+    color: {light: "#43A047", dark: "#66BB6A"}
+  climbing:
+    mdi: ladder
+    emoji: "🪢"
+    illustration: exports/illustrations/phases/timeline-kami-phase-climbing.svg
+    color: {light: "#C0CA33", dark: "#D4E157"}
+  mature:
+    mdi: tree
+    emoji: "🌳"
+    illustration: exports/illustrations/phases/timeline-kami-phase-mature.svg
+    color: {light: "#2E7D32", dark: "#43A047"}
+  short_day_induction:
+    mdi: weather-night
+    emoji: "🌙"
+    illustration: exports/illustrations/phases/timeline-kami-phase-short-day-induction.svg
+    color: {light: "#7E57C2", dark: "#9575CD"}
+  flowering:
+    mdi: flower
+    emoji: "🌺"
+    illustration: exports/illustrations/phases/timeline-kami-phase-flowering.svg
+    color: {light: "#AB47BC", dark: "#BA68C8"}
+  ripening:
+    mdi: fruit-grapes
+    emoji: "🍇"
+    illustration: exports/illustrations/phases/timeline-kami-phase-ripening.svg
+    color: {light: "#FF8A65", dark: "#FFAB91"}
+  flushing:
+    mdi: water
+    emoji: "💧"
+    illustration: exports/illustrations/phases/timeline-kami-phase-flushing.svg
+    color: {light: "#42A5F5", dark: "#64B5F6"}
+  harvest:
+    mdi: basket
+    emoji: "🧺"
+    illustration: exports/illustrations/phases/timeline-kami-phase-harvest.svg
+    color: {light: "#EF5350", dark: "#E57373"}
+  drying:
+    mdi: weather-windy
+    emoji: "🌬️"
+    illustration: exports/illustrations/phases/timeline-kami-phase-drying.svg
+    color: {light: "#FF7043", dark: "#FF8A65"}
+  curing:
+    mdi: archive-outline
+    emoji: "🏺"
+    illustration: exports/illustrations/phases/timeline-kami-phase-curing.svg
+    color: {light: "#FFA726", dark: "#FFB74D"}
+  senescence:
+    mdi: leaf-off
+    emoji: "🍂"
+    illustration: exports/illustrations/phases/timeline-kami-phase-senescence.svg
+    color: {light: "#8D6E63", dark: "#A1887F"}
+  dormancy:
+    mdi: snowflake
+    emoji: "❄️"
+    illustration: exports/illustrations/phases/timeline-kami-phase-dormancy.svg
+    color: {light: "#78909C", dark: "#90A4AE"}

@@ -57,6 +57,7 @@ kamerplanter-artwork/
 |---|---|
 | [`brand/UI-NFR-009_Visual-Identity-Brand-Design.md`](brand/UI-NFR-009_Visual-Identity-Brand-Design.md) | Requirements for logo, app icon, illustration style, and color system |
 | [`style/design-guide.md`](style/design-guide.md) | Generator-agnostic design guide for all visual assets |
+| [`style/icon-registry.yaml`](style/icon-registry.yaml) | Shared concept-to-icon map for all apps: MDI glyph, emoji, Kami illustration, and color per concept and growth phase |
 | [`characters/kami/KAMI-CHARACTER-REFERENCE.md`](characters/kami/KAMI-CHARACTER-REFERENCE.md) | Binding Kami reference — **must be applied to every generation** |
 | [`prompts/_index.md`](prompts/_index.md) | Register: prompt document ↔ motif ↔ target asset ↔ status ↔ audit gap |
 | [`prompts/_generation-manifest.yaml`](prompts/_generation-manifest.yaml) | Machine-readable render jobs with FLUX-normalised prompts |
