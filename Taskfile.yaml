@@ -44,6 +44,14 @@ tasks:
     cmds:
       - uv run python scripts/kami/render.py generate {{.CLI_ARGS}}
 
+  kami:android-icon:
+    desc: |
+      Derive the Android adaptive launcher icon (foreground and monochrome layer in
+      all densities, background colour, adaptive-icon XML) from brand/icon@2x.png
+      into exports/icons/android/.
+    cmds:
+      - uv run python scripts/kami/android_icon.py {{.CLI_ARGS}}
+
   kami:worklist:
     desc: |
       Emit the review worklist (images awaiting KAMI-conformance review) as JSON

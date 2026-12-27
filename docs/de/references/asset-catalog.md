@@ -67,8 +67,9 @@ Statuscodes 400, 401, 403, 404, 408, 429, 500, 502 und 503.
 | `icons/icon-kami-512.png` | 512×512 | PWA-Manifest |
 | `icons/icon-kami-512-maskable.png` | 512×512 | PWA-Manifest, `purpose: maskable` |
 | `icons/logo-kami.svg` | 514×614 | Logo der Dokumentation |
+| `icons/android/` | 108 bis 432 px je Dichte | adaptives Launcher-Icon der Android-App: Vordergrund, einfarbige Ebene, Hintergrundfarbe |
 
-Die genauen Zielpfade in `kamerplanter` stehen in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). Die kanonischen Markenzeichen, aus denen die Icons abgeleitet sind, heißen `brand/logo@2x.png` und `brand/icon@2x.png`.
+Die genauen Zielpfade in `kamerplanter` stehen in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). Das Android-Icon entsteht mit `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) beschreibt die Ebenen und die Einbindung in die App. Die kanonischen Markenzeichen, aus denen die Icons abgeleitet sind, heißen `brand/logo@2x.png` und `brand/icon@2x.png`.
 
 ## Banner, Kacheln und Social Previews
 
