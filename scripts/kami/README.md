@@ -50,7 +50,7 @@ jobs:
 ```
 
 ```bash
-python3 scripts/kami/render.py generate --model flux-2-klein-4b --only 'hero'
+python3 scripts/kami/render.py generate --model flux-2-klein-4b --only 'ref-usecase'
 ```
 
 ### Reference images (`ref_images:`)
@@ -152,10 +152,10 @@ The `pollinations` provider needs no credentials at all (optional
 ```bash
 # 0. See the plan (no credentials needed)
 python3 scripts/kami/render.py status
-python3 scripts/kami/render.py generate --dry-run --only 'empty-state|app-icon'
+python3 scripts/kami/render.py generate --dry-run --only 'ref-emotion|ref-pose'
 
 # 1. Generate (a subset first is wise — FLUX is fast but quota is finite)
-python3 scripts/kami/render.py generate --only 'empty-state|loading|celebration'
+python3 scripts/kami/render.py generate --only 'ref-emotion'
 
 # 2. Review — hand each pending image to the reviewer agent. From Claude Code:
 python3 scripts/kami/render.py worklist --json
@@ -163,7 +163,7 @@ python3 scripts/kami/render.py worklist --json
 #    id/image/variant/emotion/pose (it calls `render.py verdict` itself).
 
 # 3. Regenerate the rejects (seed auto-bumps each attempt) and re-review
-python3 scripts/kami/render.py generate --only 'empty-state|loading|celebration'
+python3 scripts/kami/render.py generate --only 'ref-emotion'
 
 # repeat 2–3 until:
 python3 scripts/kami/render.py status      # no pending/generated/rejected left
@@ -345,16 +345,11 @@ The manifest's `# G-01/G-02` section documents this; those four ids
 
 ## Manifest coverage
 
-Illustrations are **light-only** (51 jobs total): a transparent KAMI reads on both
-light and dark UI, and FLUX renders a "dark" variant as a near-duplicate, so the
-per-illustration `*-dark` jobs were dropped — one canonical transparent asset per
-motif.
+The manifest holds 48 jobs, all of them the `ref-*` reference set. Renders are
+**light-only**: a transparent KAMI reads on both light and dark UI, and FLUX renders a
+"dark" variant as a near-duplicate, so there is one canonical transparent asset per motif.
 
-- **Batch 1 (inline FLUX prompts):** the #593 single/small-motif *illustration* docs —
-  empty-state, loading, celebration, onboarding, dashboard (welcome+empty),
-  phase (drying+curing). Logo/app-icons are brand-sourced (see above).
-- **Batch 2 (`doc:`+`motif_heading:` references):** feature illustrations (G-06).
-- **Batch 3 (reference set, 48 `ref-*` jobs):** model sheet (turnaround, action poses,
+- **Reference set (48 `ref-*` jobs):** model sheet (turnaround, action poses,
   emotion sheet, size levels) and usecase outfits, rendered with `flux-2-klein-4b` +
   `ref_images:`. Action poses are drawn (`compose:`); each emotion/usecase job takes the
   drawn pose closest to its arm gesture as its only reference, and its prompt does not
@@ -362,7 +357,9 @@ motif.
   arm style instead of adding arms. Approved PNGs are masters under
   `characters/kami/reference/`.
 
-**Not FLUX jobs** (motif doesn't fit a text-to-image model): the **sidebar nav-icons**
+**No longer FLUX jobs:** the state, onboarding, dashboard, phase and feature
+illustrations are composed as vectors (see the composed series above), and the logo and
+app icons are brand-sourced. The **sidebar nav-icons**
 (G-04) need simple glyphs at ~24px, not KAMI scenes — the app keeps its MUI icons; and
 **tank fill-levels** (G-05) are a numeric state that FLUX renders as literal "40%/60%"
 text — better authored as a parametric SVG with a programmatic fill. Both were dropped.
