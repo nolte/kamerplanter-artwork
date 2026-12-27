@@ -40,4 +40,5 @@ which does not suit loading and empty states.
 2. Show a motif with `painterResource(R.drawable.state_kami_empty)`.
 
 The motifs are transparent and have a dark-green outline, so one file serves the light and
-the dark theme. On a dark surface the thin arms and the ground shadow have low contrast. Shown wider than 240 dp, they are scaled up from the `xxxhdpi` file.
+the dark theme. On a dark surface the thin arms and the ground shadow have low contrast. Shown wider than 240 dp, they
+are scaled up from the file of the device's density and lose sharpness.
