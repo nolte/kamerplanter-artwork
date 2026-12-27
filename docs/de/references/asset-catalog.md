@@ -10,6 +10,10 @@ last_updated: 2026-12-26
 
 Alles unter [`exports/`](https://github.com/nolte/kamerplanter-artwork/tree/develop/exports), was Anwendungs-Repositories übernehmen. Die Vorschauen zeigen eine Auswahl; die Ordnerliste auf GitHub zeigt jede Datei.
 
+## 3D-Figur
+
+[`3d/kami-figure.3mf`](https://github.com/nolte/kamerplanter-artwork/tree/develop/exports/3d) ist Kami als mehrfarbige Figur für den 3D-Druck: 100 mm hoch, zehn Teile mit den Palettenfarben, ohne Slicer-Stützen druckbar. Farbzuordnung und Druckeinstellungen stehen in der [README des Ordners](https://github.com/nolte/kamerplanter-artwork/tree/develop/exports/3d/README.md).
+
 ## Illustrationen
 
 | Ordner | Dateien | Muster | Format |

@@ -44,6 +44,14 @@ tasks:
     cmds:
       - uv run python scripts/kami/render.py generate {{.CLI_ARGS}}
 
+  kami:figure3d:
+    desc: |
+      Build the printable KAMI figure exports/3d/kami-figure.3mf from
+      scripts/kami/figure3d.scad. Needs the `openscad` command. Pass options after
+      --, e.g. `task kami:figure3d -- --scale 1.5 --out kami-150.3mf`.
+    cmds:
+      - uv run python scripts/kami/figure3d.py {{.CLI_ARGS}}
+
   kami:worklist:
     desc: |
       Emit the review worklist (images awaiting KAMI-conformance review) as JSON
