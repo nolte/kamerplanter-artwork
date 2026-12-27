@@ -164,7 +164,7 @@ local checkout of the `nolte-media` plugin. Credentials and providers are descri
 ```bash
 task kami:status                          # job states, no credentials needed
 task kami:generate -- --dry-run           # preview the resolved prompts
-task kami:generate -- --only 'empty-state'
+task kami:generate -- --only 'ref-emotion'   # regex over job ids
 task kami:worklist                        # images awaiting review, for kami-image-reviewer
 task test                                 # unit tests
 ```
