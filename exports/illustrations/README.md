@@ -28,6 +28,10 @@ The quality findings per image are in
 | `errors/` | `src/frontend/src/assets/illustrations/errors/` | `src/frontend/src/components/common/ErrorIllustration.tsx` | 9 |
 | `devops/` | — (documentation, READMEs, release notes) | — | 9 |
 
+[`android/`](android/README.md) holds a WebP export of 14 of these motifs for
+[`kamerplanter-android`](https://github.com/nolte/kamerplanter-android), built with
+`task kami:android-illustrations`.
+
 Eight images are new here and not shipped by `kamerplanter` yet; each closes a page group
 that had no fitting illustration of its own:
 

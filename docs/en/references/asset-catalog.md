@@ -59,6 +59,16 @@ Status codes 400, 401, 403, 404, 408, 429, 500, 502, and 503.
 |---|---|---|
 | `devops-kami-pipeline.svg` | `devops-kami-review.svg` | `devops-kami-release.svg` |
 
+### Android export
+
+Android has no native SVG support, so the motifs the Android app has a place for are also exported as WebP: lossy at quality 90 with alpha, 240 dp wide with the height following the source (square or 4:3), one file per density.
+
+| Folder | Files | Pattern | Format |
+|---|---:|---|---|
+| `illustrations/android/drawable-<density>/` | 14 per density | `state_kami_empty.webp`, `error_503.webp`, `feature_kami_care.webp` | WebP, 240 to 960 px wide, transparent |
+
+The densities are `mdpi`, `hdpi`, `xhdpi`, `xxhdpi` and `xxxhdpi`. The files are built from the SVGs with `task kami:android-illustrations`, never converted by hand. A vector drawable was ruled out: the gradients use bounding-box units and elliptical radial gradients, which the format cannot express without loss. [`exports/illustrations/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/illustrations/android/README.md) maps each motif to its app state.
+
 ## Icons
 
 | File | Size | Use |

@@ -18,6 +18,7 @@ Alles, was zur Übernahme gedacht ist, liegt unter [`exports/`](https://github.c
 |---|---|
 | `exports/icons/` | PWA-Icons und das Doku-Logo |
 | `exports/illustrations/` | Features, Wachstumsphasen, Zustände, Onboarding, HTTP-Fehler, Entwicklungsprozess |
+| `exports/illustrations/android/` | die Motive, die die Android-App nutzt, als WebP je Dichte |
 | `exports/banner/` | README-Banner und quadratische Kacheln je Repository |
 | `exports/social/` | Social Previews (1280×640 PNG) je Repository |
 
@@ -26,6 +27,10 @@ Alles, was zur Übernahme gedacht ist, liegt unter [`exports/`](https://github.c
 1. Kopiere die Datei an ihren Zielpfad in deinem Repository. Für die Icons nennt [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md) die genauen Zielpfade in `kamerplanter`.
 2. Lass die Datei byte-identisch. Färbe sie lokal nicht um, beschneide und optimiere sie nicht.
 3. Stimmt etwas mit einem Asset nicht, eröffne ein Issue oder einen Pull Request in diesem Repository. Die Korrektur entsteht hier und wird von hier verteilt.
+
+## Android
+
+Android kann die SVG-Illustrationen nicht darstellen. Kopiere die Ordner `drawable-<density>` aus `exports/illustrations/android/` nach `app/src/main/res/` und sprich ein Motiv als `R.drawable.state_kami_empty` an. [`exports/illustrations/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/illustrations/android/README.md) listet die Motive. Das Launcher-Icon liegt unter `exports/icons/android/`.
 
 ## Verlinken statt kopieren
 

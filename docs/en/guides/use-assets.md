@@ -18,6 +18,7 @@ Everything meant for consumption lives under [`exports/`](https://github.com/nol
 |---|---|
 | `exports/icons/` | PWA icons and the docs logo |
 | `exports/illustrations/` | features, growth phases, states, onboarding, HTTP errors, development process |
+| `exports/illustrations/android/` | the motifs the Android app uses, as WebP per density |
 | `exports/banner/` | README banners and square tiles per repository |
 | `exports/social/` | social previews (1280×640 PNG) per repository |
 
@@ -26,6 +27,10 @@ Everything meant for consumption lives under [`exports/`](https://github.com/nol
 1. Copy the file to its target path in your repository. For the icons, [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md) names the exact target paths in `kamerplanter`.
 2. Keep the file byte-identical. Do not recolour, crop, or optimise it locally.
 3. If something is wrong with an asset, open an issue or pull request in this repository. The correction is made here and distributed from here.
+
+## Android
+
+Android cannot render the SVG illustrations. Copy the `drawable-<density>` folders from `exports/illustrations/android/` into `app/src/main/res/` and reference a motif as `R.drawable.state_kami_empty`. [`exports/illustrations/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/illustrations/android/README.md) lists the motifs. The launcher icon is under `exports/icons/android/`.
 
 ## Link instead of copying
 
