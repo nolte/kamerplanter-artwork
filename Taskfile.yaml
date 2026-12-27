@@ -52,6 +52,14 @@ tasks:
     cmds:
       - uv run python scripts/kami/android_icon.py {{.CLI_ARGS}}
 
+  kami:android-illustrations:
+    desc: |
+      Export the Kami illustrations the Android app uses as transparent WebP in all
+      densities (240 dp wide) from exports/illustrations/**/*.svg into
+      exports/illustrations/android/.
+    cmds:
+      - uv run python scripts/kami/android_illustrations.py {{.CLI_ARGS}}
+
   kami:worklist:
     desc: |
       Emit the review worklist (images awaiting KAMI-conformance review) as JSON
