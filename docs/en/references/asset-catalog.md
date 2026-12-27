@@ -67,8 +67,9 @@ Status codes 400, 401, 403, 404, 408, 429, 500, 502, and 503.
 | `icons/icon-kami-512.png` | 512×512 | PWA manifest |
 | `icons/icon-kami-512-maskable.png` | 512×512 | PWA manifest, `purpose: maskable` |
 | `icons/logo-kami.svg` | 514×614 | documentation logo |
+| `icons/android/` | 108 to 432 px per density | adaptive launcher icon of the Android app: foreground, monochrome layer, background colour |
 
-The exact target paths in `kamerplanter` are listed in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). The canonical brand marks the icons derive from are `brand/logo@2x.png` and `brand/icon@2x.png`.
+The exact target paths in `kamerplanter` are listed in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). The Android icon is built with `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) describes the layers and how the app uses them. The canonical brand marks the icons derive from are `brand/logo@2x.png` and `brand/icon@2x.png`.
 
 ## Banners, tiles, and social previews
 
