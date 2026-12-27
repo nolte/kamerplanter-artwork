@@ -42,7 +42,7 @@ The glyph is the only required field. The keys are the backend's identifiers (en
 | `tank` | :material-barrel:{ .lg } `barrel` | – | <img src="https://raw.githubusercontent.com/nolte/kamerplanter-artwork/develop/exports/illustrations/features/feature-kami-tanks.svg" width="72" alt="tank"> | Barrel. Stands for a tank and its supply, not for watering. |
 | `humidity` | :material-water-percent:{ .lg } `water-percent` | – | – | Drop with a percent sign. Stands for air humidity, not for water or watering. |
 | `repotting` | :material-flower-pollen:{ .lg } `flower-pollen` | 🪴 | – | Blossom with pollen. Stands for repotting and transplanting. |
-| `pruning` | :material-content-cut:{ .lg } `content-cut` | ✂️ | – | Scissors. Stands for pruning, topping and removing side shoots, not for the harvest. |
+| `pruning` | :material-content-cut:{ .lg } `content-cut` | ✂️ | – | Scissors. Stands for pruning and topping, not for the harvest. |
 | `pest` | :material-bug:{ .lg } `bug` | 🐛 | <img src="https://raw.githubusercontent.com/nolte/kamerplanter-artwork/develop/exports/illustrations/features/feature-kami-ipm.svg" width="72" alt="pest"> | Beetle. Stands for pests, pest checks and pest pressure. |
 
 ## Growth phases
@@ -175,7 +175,7 @@ Kinds of sites (`SiteType`).
 
 | Key | Glyph | Meaning |
 |---|---|---|
-| `outdoor` | :material-nature:{ .lg } `nature` | Trees and meadow. Outdoors. |
+| `outdoor` | :material-nature:{ .lg } `nature` | Tree. Outdoors. |
 | `greenhouse` | :material-greenhouse:{ .lg } `greenhouse` | Greenhouse. |
 | `indoor` | :material-home:{ .lg } `home` | House. Indoors. |
 | `windowsill` | :material-window-closed-variant:{ .lg } `window-closed-variant` | Window. Windowsill. |

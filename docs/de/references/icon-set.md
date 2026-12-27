@@ -42,7 +42,7 @@ Die Glyphe ist die einzige Pflichtangabe. Die Schlüssel sind die Bezeichner des
 | `tank` | :material-barrel:{ .lg } `barrel` | – | <img src="https://raw.githubusercontent.com/nolte/kamerplanter-artwork/develop/exports/illustrations/features/feature-kami-tanks.svg" width="72" alt="tank"> | Fass. Steht für einen Tank und seinen Vorrat, nicht für das Gießen. |
 | `humidity` | :material-water-percent:{ .lg } `water-percent` | – | – | Tropfen mit Prozentzeichen. Steht für Luftfeuchte, nicht für Wasser oder Gießen. |
 | `repotting` | :material-flower-pollen:{ .lg } `flower-pollen` | 🪴 | – | Blüte mit Pollen. Steht für Umtopfen und Umpflanzen. |
-| `pruning` | :material-content-cut:{ .lg } `content-cut` | ✂️ | – | Schere. Steht für Rückschnitt, Entspitzen und Ausgeizen, nicht für die Ernte. |
+| `pruning` | :material-content-cut:{ .lg } `content-cut` | ✂️ | – | Schere. Steht für Rückschnitt und Entspitzen, nicht für die Ernte. |
 | `pest` | :material-bug:{ .lg } `bug` | 🐛 | <img src="https://raw.githubusercontent.com/nolte/kamerplanter-artwork/develop/exports/illustrations/features/feature-kami-ipm.svg" width="72" alt="pest"> | Käfer. Steht für Schädlinge, Schädlingskontrolle und Befallsdruck. |
 
 ## Wachstumsphasen
@@ -175,7 +175,7 @@ Arten von Standorten (`SiteType`).
 
 | Schlüssel | Glyphe | Bedeutung |
 |---|---|---|
-| `outdoor` | :material-nature:{ .lg } `nature` | Bäume und Wiese. Freiland. |
+| `outdoor` | :material-nature:{ .lg } `nature` | Baum. Freiland. |
 | `greenhouse` | :material-greenhouse:{ .lg } `greenhouse` | Gewächshaus. |
 | `indoor` | :material-home:{ .lg } `home` | Haus. Innenraum. |
 | `windowsill` | :material-window-closed-variant:{ .lg } `window-closed-variant` | Fenster. Fensterbank. |
