@@ -11,7 +11,7 @@ derived from the brand mark [`brand/icon@2x.png`](../../../brand/icon@2x.png) wi
 | `mipmap-<density>/ic_launcher_monochrome.png` | white stencil of Kami for themed icons (Android 13+) |
 | `values/ic_launcher_background.xml` | background colour `#f5f5f5`, the same as the PWA icons |
 
-Kami fits a circle of 64 dp, inside the 66 dp every launcher mask keeps visible, and is
+Kami fits a circle of 62 dp, inside the 66 dp every launcher mask keeps visible, and is
 centred on the smallest circle around the figure. The PWA icon
 `icon-kami-512-maskable.png` is not suitable as a foreground: its leaf tips reach beyond
 that zone. In the monochrome layer the colour fills are solid and the dark outline is cut

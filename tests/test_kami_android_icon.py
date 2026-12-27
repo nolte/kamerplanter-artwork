@@ -41,12 +41,13 @@ def test_layer_fills_the_safe_zone_without_leaving_it(built, density, factor, na
     image = pixels(built / f"mipmap-{density}" / f"{name}.png")
     size = round(108 * factor)
     assert image.shape == (size, size, 4)
-    ys, xs = np.nonzero(image[..., 3] > 32)
-    reach = np.hypot(xs + 0.5 - size / 2, ys + 0.5 - size / 2).max()
+    ys, xs = np.nonzero(image[..., 3] > 8)
+    # Outermost corner of every visible pixel, not its centre.
+    reach = np.hypot(abs(xs + 0.5 - size / 2) + 0.5, abs(ys + 0.5 - size / 2) + 0.5).max()
     safe = android_icon.SAFE_DP / 2 * factor
     assert reach <= safe
     if name == "ic_launcher_foreground":
-        assert reach >= 0.9 * safe
+        assert reach >= 0.88 * safe
 
 
 def test_monochrome_is_a_white_stencil_of_the_figure(built):

@@ -30,7 +30,7 @@ SOURCE = ROOT / "brand" / "icon@2x.png"
 
 CANVAS_DP = 108
 SAFE_DP = 66          # diameter every launcher mask keeps visible
-FIT_DP = 64           # diameter the figure is fitted to (1 dp margin all round)
+FIT_DP = 62           # diameter the figure is fitted to; 2 dp cover pixel rounding at mdpi
 BACKGROUND = "#f5f5f5"  # brand background of the PWA icons
 DENSITIES = {"mdpi": 1, "hdpi": 1.5, "xhdpi": 2, "xxhdpi": 3, "xxxhdpi": 4}
 
