@@ -1,7 +1,8 @@
 # Kamerplanter icon registry — one visual per concept for every app.
 #
 # Consumers: kamerplanter (web), kamerplanter-ha, kamerplanter-android.
-# Keys are the backend's own identifiers (enum values, phase names), so no app needs a mapping.
+# Keys are the backend's own identifiers (enum values, phase names, module keys), so no app needs a
+# mapping. A key that appears in several groups carries the same glyph in each.
 #
 #   mdi           Material Design Icons name (without the `mdi:` prefix). Single-colour glyph for
 #                 entity icons, tabs, chips and buttons.
@@ -134,3 +135,187 @@ phases:
     emoji: "❄️"
     illustration: exports/illustrations/phases/timeline-kami-phase-dormancy.svg
     color: {light: "#78909C", dark: "#90A4AE"}
+
+# Care reminder types (backend `ReminderType`).
+care:
+  watering: {mdi: watering-can, emoji: "💧"}
+  fertilizing: {mdi: bottle-tonic, emoji: "🧪"}
+  repotting: {mdi: flower-pollen, emoji: "🪴"}
+  pest_check: {mdi: bug, emoji: "🐛"}
+  location_check: {mdi: map-marker}
+  humidity_check: {mdi: water-percent}
+  deadheading: {mdi: flower-outline, emoji: "🌺"}
+  tuber_dig: {mdi: shovel}
+  storage_check: {mdi: package-variant-closed}
+  spring_uncover: {mdi: weather-sunny, emoji: "☀️"}
+  winter_protection: {mdi: snowflake, emoji: "❄️"}
+  dormancy_health_check: {mdi: sleep}
+  quarter_climate_check: {mdi: home-thermometer}
+
+# Task categories (backend `TaskCategory`).
+task_categories:
+  training: {mdi: arrow-expand-horizontal, emoji: "✂️"}
+  pruning: {mdi: content-cut, emoji: "✂️"}
+  ausgeizen: {mdi: scissors-cutting, emoji: "✂️"}
+  transplant: {mdi: flower-pollen, emoji: "🪴"}
+  feeding: {mdi: bottle-tonic, emoji: "🧪"}
+  ipm: {mdi: shield-bug, emoji: "🐛"}
+  harvest: {mdi: basket, emoji: "🧺"}
+  observation: {mdi: eye-outline, emoji: "👁️"}
+  maintenance: {mdi: wrench, emoji: "🔧"}
+  care_reminder: {mdi: bell, emoji: "🪴"}
+  seasonal: {mdi: sun-snowflake-variant, emoji: "🍂"}
+  phenological: {mdi: flower-tulip, emoji: "🌺"}
+  watering: {mdi: watering-can, emoji: "💧"}
+  pest_control: {mdi: spray, emoji: "🐛"}
+  monitoring: {mdi: magnify, emoji: "🔍"}
+  cleaning: {mdi: broom, emoji: "🧹"}
+  mulching: {mdi: grass, emoji: "🍂"}
+  weeding: {mdi: sickle, emoji: "🌿"}
+  soil_loosening: {mdi: pitchfork, emoji: "🪱"}
+  sowing: {mdi: seed, emoji: "🌱"}
+  pricking_out: {mdi: sprout, emoji: "🌱"}
+  soil_amendment: {mdi: shovel, emoji: "🪱"}
+  liming: {mdi: shaker-outline, emoji: "🪱"}
+  ph_adjustment: {mdi: ph, emoji: "🧪"}
+  ec_check: {mdi: flash, emoji: "🧪"}
+  flush: {mdi: water, emoji: "💧"}
+  thinning: {mdi: seed-off-outline, emoji: "✂️"}
+  hilling: {mdi: image-filter-hdr, emoji: "🪱"}
+  tillage: {mdi: tractor, emoji: "🪱"}
+  covering: {mdi: layers-plus, emoji: "❄️"}
+  uncovering: {mdi: layers-minus, emoji: "☀️"}
+  ventilating: {mdi: fan, emoji: "🌬️"}
+  clearing: {mdi: rake, emoji: "🧹"}
+  soil_analysis: {mdi: test-tube, emoji: "🔍"}
+  rainfall: {mdi: weather-rainy, emoji: "🌧️"}
+  pollinating: {mdi: bee-flower, emoji: "🐝"}
+
+# Calendar event categories (backend `CalendarEventCategory`).
+calendar_categories:
+  training: {mdi: arrow-expand-horizontal, emoji: "✂️", color: {light: "#4CAF50", dark: "#81C784"}}
+  pruning: {mdi: content-cut, emoji: "✂️", color: {light: "#8BC34A", dark: "#AED581"}}
+  transplanting: {mdi: flower-pollen, emoji: "🪴", color: {light: "#795548", dark: "#A1887F"}}
+  feeding: {mdi: bottle-tonic, emoji: "🧪", color: {light: "#2196F3", dark: "#64B5F6"}}
+  ipm: {mdi: shield-bug, emoji: "🐛", color: {light: "#FF9800", dark: "#FFB74D"}}
+  harvest: {mdi: basket, emoji: "🧺", color: {light: "#F44336", dark: "#E57373"}}
+  maintenance: {mdi: wrench, emoji: "🔧", color: {light: "#9E9E9E", dark: "#BDBDBD"}}
+  phase_transition: {mdi: timeline-clock-outline, emoji: "📅", color: {light: "#9C27B0", dark: "#BA68C8"}}
+  tank_maintenance: {mdi: barrel, emoji: "🔧", color: {light: "#00BCD4", dark: "#4DD0E1"}}
+  watering_forecast: {mdi: watering-can, emoji: "💧", color: {light: "#42A5F5", dark: "#90CAF9"}}
+  custom: {mdi: calendar-star, emoji: "📌", color: {light: "#607D8B", dark: "#90A4AE"}}
+
+# Sensor metrics (keys of `METRIC_COLOR_KEYS` in `domainColors.ts`).
+metrics:
+  ph: {mdi: ph, color: {light: "#4CAF50", dark: "#81C784"}}
+  ec_ms: {mdi: flash, color: {light: "#FF9800", dark: "#FFB74D"}}
+  water_temp_celsius: {mdi: thermometer-water, color: {light: "#2196F3", dark: "#64B5F6"}}
+  temperature_celsius: {mdi: thermometer, color: {light: "#F44336", dark: "#E57373"}}
+  humidity_percent: {mdi: water-percent, color: {light: "#9C27B0", dark: "#BA68C8"}}
+  fill_level_percent: {mdi: waves-arrow-up, color: {light: "#00BCD4", dark: "#4DD0E1"}}
+  co2_ppm: {mdi: molecule-co2, color: {light: "#795548", dark: "#A1887F"}}
+  vpd_kpa: {mdi: gauge, color: {light: "#607D8B", dark: "#90A4AE"}}
+  ppfd: {mdi: white-balance-sunny, color: {light: "#FFC107", dark: "#FFD54F"}}
+  tds_ppm: {mdi: water-opacity, color: {light: "#FF5722", dark: "#FF8A65"}}
+  dissolved_oxygen_mgl: {mdi: chart-bubble, color: {light: "#03A9F4", dark: "#4FC3F7"}}
+  orp_mv: {mdi: sine-wave, color: {light: "#8BC34A", dark: "#AED581"}}
+  other: {mdi: chart-line, color: {light: "#1976D2", dark: "#90CAF9"}}
+
+# Site types (backend `SiteType`).
+site_types:
+  outdoor: {mdi: nature}
+  greenhouse: {mdi: greenhouse}
+  indoor: {mdi: home}
+  windowsill: {mdi: window-closed-variant}
+  balcony: {mdi: balcony}
+  grow_tent: {mdi: tent}
+
+# Urgency and severity (backend `TaskPriority`, `PestPressureLevel`). Always shown with a label.
+levels:
+  none: {mdi: check-circle-outline}
+  low: {mdi: information-outline}
+  medium: {mdi: alert-outline}
+  high: {mdi: alert}
+  critical: {mdi: alert-octagon}
+
+# Application modules (frontend `ModuleKey`). The illustration is the module's page hero.
+modules:
+  dashboard:
+    mdi: view-dashboard
+    illustration: exports/illustrations/features/feature-kami-dashboard.svg
+  plants:
+    mdi: flower
+    illustration: exports/illustrations/features/feature-kami-plants.svg
+  locations:
+    mdi: map-marker
+    illustration: exports/illustrations/features/feature-kami-locations.svg
+  garden_planner:
+    mdi: floor-plan
+    illustration: exports/illustrations/features/feature-kami-garden-planner.svg
+  calendar:
+    mdi: calendar-month
+    illustration: exports/illustrations/features/feature-kami-calendar.svg
+  tasks:
+    mdi: clipboard-check-outline
+    illustration: exports/illustrations/features/feature-kami-tasks.svg
+  watering:
+    mdi: watering-can
+    illustration: exports/illustrations/features/feature-kami-watering.svg
+  nutrition:
+    mdi: bottle-tonic
+    illustration: exports/illustrations/features/feature-kami-fertilizer.svg
+  tanks:
+    mdi: barrel
+    illustration: exports/illustrations/features/feature-kami-tanks.svg
+  aquaponics:
+    mdi: fish
+    illustration: exports/illustrations/features/feature-kami-aquaponik.svg
+  substrates:
+    mdi: layers
+    illustration: exports/illustrations/features/feature-kami-substrates.svg
+  phases: {mdi: timeline-clock-outline}
+  runs:
+    mdi: playlist-check
+    illustration: exports/illustrations/features/feature-kami-planting-runs.svg
+  propagation:
+    mdi: source-branch
+    illustration: exports/illustrations/features/feature-kami-propagation.svg
+  ipm:
+    mdi: shield-bug
+    illustration: exports/illustrations/features/feature-kami-ipm.svg
+  harvest:
+    mdi: basket
+    illustration: exports/illustrations/features/feature-kami-harvest.svg
+  post_harvest:
+    mdi: archive-outline
+    illustration: exports/illustrations/features/feature-kami-post-harvest.svg
+  overwintering:
+    mdi: snowflake
+    illustration: exports/illustrations/features/feature-kami-ueberwinterung.svg
+  diary:
+    mdi: notebook-edit-outline
+    illustration: exports/illustrations/features/feature-kami-diary.svg
+  inventory:
+    mdi: package-variant-closed
+    illustration: exports/illustrations/features/feature-kami-inventree.svg
+  master_data:
+    mdi: database
+    illustration: exports/illustrations/features/feature-kami-masterdata.svg
+  companion: {mdi: handshake}
+  calculators: {mdi: calculator}
+  automation:
+    mdi: tune-variant
+    illustration: exports/illustrations/features/feature-kami-environment.svg
+  ai:
+    mdi: creation
+    illustration: exports/illustrations/features/feature-kami-ki-recognition.svg
+  ai_assistant:
+    mdi: robot-happy-outline
+    illustration: exports/illustrations/features/feature-kami-ki-assistent.svg
+  glossary:
+    mdi: book-open-variant
+    illustration: exports/illustrations/features/feature-kami-glossar.svg
+  onboarding:
+    mdi: rocket-launch
+    illustration: exports/illustrations/onboarding/illustration-kami-willkommen.svg
+  settings: {mdi: cog}
