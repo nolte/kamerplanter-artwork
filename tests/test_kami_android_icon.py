@@ -64,7 +64,8 @@ def test_adaptive_icon_references_resolve(built):
     assert xml == (built / "mipmap-anydpi-v26" / "ic_launcher_round.xml").read_text()
     assert set(re.findall(r"@mipmap/(\w+)", xml)) == set(LAYERS)
     colors = (built / "values" / "ic_launcher_background.xml").read_text()
-    assert f'name="{re.search(r"@color/(\w+)", xml).group(1)}"' in colors
+    background = re.search(r"@color/(\w+)", xml).group(1)
+    assert f'name="{background}"' in colors
     assert android_icon.BACKGROUND in colors
 
 
