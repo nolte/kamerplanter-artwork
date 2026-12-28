@@ -21,6 +21,8 @@ Which visual stands for which concept in every Kamerplanter application: the web
 
 The glyph is the only required field. The keys are the backend's identifiers (enum values and phase names), so no application needs a mapping of its own.
 
+The Android app draws its icons from Google's Material Icons, a different set. It takes each glyph as a vector drawable from [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` is `ic_mdi_watering_can`.
+
 ## Rules
 
 - **One concept, one glyph.** Watering is the watering can everywhere, never a drop or a shower.
@@ -236,4 +238,5 @@ Areas of the application (`ModuleKey`) for navigation and page headers. The illu
 2. Choose a glyph that no other concept of the same group carries, and enter it under `mdi`.
 3. Add emoji, illustration and color where they exist. Phases need all three.
 4. Add the row on this page in both languages.
-5. Run `task test`. The test checks that the glyph exists, the illustration is present and this page names the key.
+5. Run `task kami:android-glyphs` to regenerate the Android drawables.
+6. Run `task test`. The test checks that the glyph exists, the illustration is present, this page names the key and the Android drawable is up to date.

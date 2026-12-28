@@ -78,8 +78,9 @@ The densities are `mdpi`, `hdpi`, `xhdpi`, `xxhdpi` and `xxxhdpi`. The files are
 | `icons/icon-kami-512-maskable.png` | 512×512 | PWA manifest, `purpose: maskable` |
 | `icons/logo-kami.svg` | 514×614 | documentation logo |
 | `icons/android/` | 108 to 432 px per density | adaptive launcher icon of the Android app: foreground, monochrome layer, background colour |
+| `icons/android/drawable/ic_mdi_<name>.xml` | 24 dp | one vector drawable per glyph of the [icon set](icon-set.md), tinted by the app |
 
-The exact target paths in `kamerplanter` are listed in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). The Android icon is built with `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) describes the layers and how the app uses them. The canonical brand marks the icons derive from are `brand/logo@2x.png` and `brand/icon@2x.png`.
+The exact target paths in `kamerplanter` are listed in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). The Android icon is built with `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) describes the layers and how the app uses them. The glyph drawables are built with `task kami:android-glyphs` from `style/icon-registry.yaml`; the same README states the naming rule and the license. The canonical brand marks the icons derive from are `brand/logo@2x.png` and `brand/icon@2x.png`.
 
 ## Banners, tiles, and social previews
 
