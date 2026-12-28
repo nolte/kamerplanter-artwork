@@ -67,7 +67,7 @@ kamerplanter-artwork/
 | [`analysis/kami-shipped-assets-audit-2026-12.md`](analysis/kami-shipped-assets-audit-2026-12.md) | Quality audit of every shipped icon and illustration against the Kami reference v1.3 |
 | [`brand/logo@2x.png`](brand/logo@2x.png), [`brand/icon@2x.png`](brand/icon@2x.png) | Canonical brand mark (512×512, transparent); app icons and the logo are derived from it |
 | [`exports/icons/`](exports/icons/README.md) | Icons currently shipped by `kamerplanter` (PWA icons, docs logo) with their target paths |
-| [`exports/icons/android/`](exports/icons/android/README.md) | Adaptive launcher icon for `kamerplanter-android` (foreground, monochrome layer, background colour) |
+| [`exports/icons/android/`](exports/icons/android/README.md) | Adaptive launcher icon for `kamerplanter-android` (foreground, monochrome layer, background colour) and the registry glyphs as vector drawables |
 | `exports/banner/` | README banners and square tiles of all Kamerplanter repositories (`kamerplanter`, `-android`, `-ha`, `-goose`, `-appliance`, `-infrastructure`, `-artwork`) and the ecosystem table `ecosystem.md` built from the tiles, composed by `scripts/kami/banner.py` |
 | `exports/social/` | Social previews (1280×640 PNG, with the project name) of all Kamerplanter repositories, to upload under *Settings → Social preview*; rendered by `scripts/kami/banner.py --social` |
 | `brand/fonts/` | Quicksand, the brand typeface for lettering in generated images (SIL Open Font License, see `OFL.txt`) |

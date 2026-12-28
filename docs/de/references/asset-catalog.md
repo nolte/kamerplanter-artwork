@@ -78,8 +78,9 @@ Die Dichten sind `mdpi`, `hdpi`, `xhdpi`, `xxhdpi` und `xxxhdpi`. Die Dateien en
 | `icons/icon-kami-512-maskable.png` | 512×512 | PWA-Manifest, `purpose: maskable` |
 | `icons/logo-kami.svg` | 514×614 | Logo der Dokumentation |
 | `icons/android/` | 108 bis 432 px je Dichte | adaptives Launcher-Icon der Android-App: Vordergrund, einfarbige Ebene, Hintergrundfarbe |
+| `icons/android/drawable/ic_mdi_<name>.xml` | 24 dp | ein Vector Drawable je Glyphe des [Icon-Sets](icon-set.md), von der App eingefärbt |
 
-Die genauen Zielpfade in `kamerplanter` stehen in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). Das Android-Icon entsteht mit `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) beschreibt die Ebenen und die Einbindung in die App. Die kanonischen Markenzeichen, aus denen die Icons abgeleitet sind, heißen `brand/logo@2x.png` und `brand/icon@2x.png`.
+Die genauen Zielpfade in `kamerplanter` stehen in [`exports/icons/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/README.md). Das Android-Icon entsteht mit `task kami:android-icon`; [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) beschreibt die Ebenen und die Einbindung in die App. Die Glyphen-Drawables entstehen mit `task kami:android-glyphs` aus `style/icon-registry.yaml`; dasselbe README nennt die Namensregel und die Lizenz. Die kanonischen Markenzeichen, aus denen die Icons abgeleitet sind, heißen `brand/logo@2x.png` und `brand/icon@2x.png`.
 
 ## Banner, Kacheln und Social Previews
 

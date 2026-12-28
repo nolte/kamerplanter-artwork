@@ -17,6 +17,7 @@ Everything meant for consumption lives under [`exports/`](https://github.com/nol
 | Folder | Content |
 |---|---|
 | `exports/icons/` | PWA icons and the docs logo |
+| `exports/icons/android/` | launcher icon and the glyphs of the icon set as vector drawables for the Android app |
 | `exports/illustrations/` | features, growth phases, states, onboarding, HTTP errors, development process |
 | `exports/illustrations/android/` | the motifs the Android app uses, as WebP per density |
 | `exports/banner/` | README banners and square tiles per repository |
@@ -31,6 +32,8 @@ Everything meant for consumption lives under [`exports/`](https://github.com/nol
 ## Android
 
 Android cannot render the SVG illustrations. Copy the `drawable-<density>` folders from `exports/illustrations/android/` into `app/src/main/res/` and reference a motif as `R.drawable.state_kami_empty`. [`exports/illustrations/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/illustrations/android/README.md) lists the motifs. The launcher icon is under `exports/icons/android/`.
+
+The app also cannot use the Material Design Icons names of the [icon set](../references/icon-set.md). Copy `exports/icons/android/drawable/` into `app/src/main/res/`: the glyph `watering-can` is `R.drawable.ic_mdi_watering_can`. [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) states the rule and the license.
 
 ## Link instead of copying
 

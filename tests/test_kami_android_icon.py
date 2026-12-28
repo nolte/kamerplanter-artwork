@@ -71,7 +71,9 @@ def test_adaptive_icon_references_resolve(built):
 
 def test_shipped_icon_is_current(built):
     fresh = sorted(p.relative_to(built) for p in built.rglob("*") if p.is_file())
-    assert fresh == sorted(p.relative_to(SHIPPED) for p in SHIPPED.rglob("*") if p.is_file() and p.name != "README.md")
+    shipped = (p.relative_to(SHIPPED) for p in SHIPPED.rglob("*") if p.is_file() and p.name != "README.md")
+    # drawable/ holds the registry glyphs, see test_android_glyphs.py
+    assert fresh == sorted(rel for rel in shipped if rel.parts[0] != "drawable")
     for rel in fresh:
         if rel.suffix == ".png":
             assert np.abs(pixels(built / rel) - pixels(SHIPPED / rel)).max() <= 2, rel

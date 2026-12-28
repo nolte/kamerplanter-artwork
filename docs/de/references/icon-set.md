@@ -21,6 +21,8 @@ Welche Darstellung für welches Konzept gilt, in jeder Kamerplanter-Anwendung: W
 
 Die Glyphe ist die einzige Pflichtangabe. Die Schlüssel sind die Bezeichner des Backends (Enum-Werte und Phasennamen), sodass keine Anwendung eine eigene Zuordnung braucht.
 
+Die Android-App zeichnet ihre Icons aus einer anderen Icon-Bibliothek, der die meisten dieser Glyphen fehlen. Sie übernimmt jede Glyphe als Vector Drawable aus [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` heißt dort `ic_mdi_watering_can`.
+
 ## Regeln
 
 - **Ein Konzept, eine Glyphe.** Gießen ist überall die Gießkanne, nie ein Tropfen oder eine Dusche.
@@ -236,4 +238,5 @@ Bereiche der Anwendung (`ModuleKey`) für Navigation und Seitenköpfe. Die Illus
 2. Eine Glyphe wählen, die noch kein anderes Konzept derselben Gruppe trägt, und unter `mdi` eintragen.
 3. Emoji, Illustration und Farbe ergänzen, soweit vorhanden. Phasen brauchen alle drei.
 4. Die Zeile auf dieser Seite in beiden Sprachen nachtragen.
-5. `task test` ausführen. Der Test prüft, dass die Glyphe existiert, die Illustration vorliegt und diese Seite den Schlüssel nennt.
+5. `task kami:android-glyphs` ausführen, damit die Android-Drawables neu entstehen.
+6. `task test` ausführen. Der Test prüft, dass die Glyphe existiert, die Illustration vorliegt, diese Seite den Schlüssel nennt und das Android-Drawable aktuell ist.

@@ -17,6 +17,7 @@ Alles, was zur Übernahme gedacht ist, liegt unter [`exports/`](https://github.c
 | Ordner | Inhalt |
 |---|---|
 | `exports/icons/` | PWA-Icons und das Doku-Logo |
+| `exports/icons/android/` | Launcher-Icon und die Glyphen des Icon-Sets als Vector Drawables für die Android-App |
 | `exports/illustrations/` | Features, Wachstumsphasen, Zustände, Onboarding, HTTP-Fehler, Entwicklungsprozess |
 | `exports/illustrations/android/` | die Motive, die die Android-App nutzt, als WebP je Dichte |
 | `exports/banner/` | README-Banner und quadratische Kacheln je Repository |
@@ -31,6 +32,8 @@ Alles, was zur Übernahme gedacht ist, liegt unter [`exports/`](https://github.c
 ## Android
 
 Android kann die SVG-Illustrationen nicht darstellen. Kopiere die Ordner `drawable-<density>` aus `exports/illustrations/android/` nach `app/src/main/res/` und sprich ein Motiv als `R.drawable.state_kami_empty` an. [`exports/illustrations/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/illustrations/android/README.md) listet die Motive. Das Launcher-Icon liegt unter `exports/icons/android/`.
+
+Auch die Material-Design-Icons-Namen des [Icon-Sets](../references/icon-set.md) kann die App nicht verwenden. Kopiere `exports/icons/android/drawable/` nach `app/src/main/res/`: Die Glyphe `watering-can` heißt dort `R.drawable.ic_mdi_watering_can`. [`exports/icons/android/README.md`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md) nennt die Regel und die Lizenz.
 
 ## Verlinken statt kopieren
 

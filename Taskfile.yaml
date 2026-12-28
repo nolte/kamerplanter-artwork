@@ -60,6 +60,14 @@ tasks:
     cmds:
       - uv run python scripts/kami/android_illustrations.py {{.CLI_ARGS}}
 
+  kami:android-glyphs:
+    desc: |
+      Export every Material Design Icons glyph named in style/icon-registry.yaml as
+      an Android vector drawable (ic_mdi_<name>.xml) into
+      exports/icons/android/drawable/. The `docs` group provides the source SVGs.
+    cmds:
+      - uv run --group docs python scripts/kami/android_glyphs.py {{.CLI_ARGS}}
+
   kami:worklist:
     desc: |
       Emit the review worklist (images awaiting KAMI-conformance review) as JSON
