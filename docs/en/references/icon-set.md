@@ -21,7 +21,7 @@ Which visual stands for which concept in every Kamerplanter application: the web
 
 The glyph is the only required field. The keys are the backend's identifiers (enum values and phase names), so no application needs a mapping of its own.
 
-The Android app draws its icons from another icon library, which lacks most of these glyphs. It takes each glyph as a vector drawable from [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` is `ic_mdi_watering_can`.
+The Android app draws its icons from Google's Material Icons, a different set. It takes each glyph as a vector drawable from [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` is `ic_mdi_watering_can`.
 
 ## Rules
 

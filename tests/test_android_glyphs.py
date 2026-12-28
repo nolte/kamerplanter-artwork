@@ -65,7 +65,7 @@ def icons():
 
 
 def test_every_registry_glyph_has_an_export_and_vice_versa():
-    assert {p.name for p in SHIPPED.glob("ic_mdi_*.xml")} == {resource_file(g) for g in GLYPHS}
+    assert {p.name for p in SHIPPED.iterdir()} == {resource_file(g) for g in GLYPHS}
 
 
 def test_resource_names_are_valid_and_unique():
@@ -127,7 +127,7 @@ def test_normalise_rejects_unexpected_path_data(path):
 
 def test_shipped_glyphs_are_current(icons, tmp_path):
     written = android_glyphs.build(tmp_path)
-    assert written == sorted(tmp_path.iterdir())
+    assert sorted(written) == sorted(tmp_path.iterdir())
     fresh = {path.name: path.read_bytes() for path in written}
     assert fresh == {path.name: path.read_bytes() for path in SHIPPED.glob("ic_mdi_*.xml")}
 

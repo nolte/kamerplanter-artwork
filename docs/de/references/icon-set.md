@@ -21,7 +21,7 @@ Welche Darstellung für welches Konzept gilt, in jeder Kamerplanter-Anwendung: W
 
 Die Glyphe ist die einzige Pflichtangabe. Die Schlüssel sind die Bezeichner des Backends (Enum-Werte und Phasennamen), sodass keine Anwendung eine eigene Zuordnung braucht.
 
-Die Android-App zeichnet ihre Icons aus einer anderen Icon-Bibliothek, der die meisten dieser Glyphen fehlen. Sie übernimmt jede Glyphe als Vector Drawable aus [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` heißt dort `ic_mdi_watering_can`.
+Die Android-App zeichnet ihre Icons aus Googles Material Icons, einem anderen Satz. Sie übernimmt jede Glyphe als Vector Drawable aus [`exports/icons/android/drawable/`](https://github.com/nolte/kamerplanter-artwork/blob/develop/exports/icons/android/README.md): `watering-can` heißt dort `ic_mdi_watering_can`.
 
 ## Regeln
 
