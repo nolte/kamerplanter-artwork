@@ -17,14 +17,13 @@ repository:
   allow_rebase_merge: false
   delete_branch_on_merge: true
 
-# Entries merge by `name` into the commons, which ship `contexts: []` for
-# develop and expect each consumer to declare its own required checks.
+# The commons declare no `branches:` key, on purpose: every consumer declares
+# each protected branch as a complete entry (all four keys below).
 # Context strings are the check-run names as GitHub reports them; the single
 # job in .github/workflows/ci.yml has no `name:`, so it reports its id `docs`.
 #
-# `restrictions: null` is load-bearing: the commons declare push restrictions,
-# which GitHub rejects on a personal-account repository, dropping the entire
-# protection update.
+# `restrictions: null` is a required field of the protection update; push
+# restrictions themselves exist only on organisation-owned repositories.
 branches:
   - name: develop
     protection:
